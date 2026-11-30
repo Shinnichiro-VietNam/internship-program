@@ -10,17 +10,19 @@ export function CartTotals() {
   const total = subtotal(lines);
 
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-6">
-      <h2 className="m-0 mb-4 text-xl font-semibold">Cart totals</h2>
+    <div className="rounded-2xl border border-neutral-200 bg-white px-7.5 pb-10 pt-7.5">
+      <h2 className="m-0 mb-3.75 text-xl font-semibold text-[28px]">
+        Cart totals
+      </h2>
 
-      <div className="mb-3 flex items-center justify-between border-b border-neutral-100 pb-3">
-        <span>Subtotal</span>
-        <span>{formatPrice(total)}</span>
+      <div className="mb-3 flex items-center justify-between border-b border-neutral-200 pb-3">
+        <span className="text-[18px] py-4.5">Subtotal</span>
+        <span className="text-[18px] py-4.5">{formatPrice(total)}</span>
       </div>
 
       <div className="mb-6 flex items-center justify-between">
-        <span className="font-semibold">Total</span>
-        <span className="text-xl font-bold">{formatPrice(total)}</span>
+        <span className="text-[18px] py-4.5">Total</span>
+        <span className="text-[18px] py-4.5">{formatPrice(total)}</span>
       </div>
 
       {token ? (

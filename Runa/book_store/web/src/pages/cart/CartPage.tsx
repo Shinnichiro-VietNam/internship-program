@@ -12,7 +12,7 @@ export function CartPage() {
   return (
     <div>
       <div className="w-full bg-mist">
-        <section className="mx-auto flex w-full max-w-370 flex-col items-center justify-center px-3.75 py-5 text-center md:px-7.5 lg:h-50 lg:flex-row lg:justify-between lg:text-left">
+        <section className="mx-auto flex w-full max-w-370 flex-col items-center justify-center  text-center md:px-7.5 lg:h-50 lg:flex-row lg:justify-between lg:text-left">
           <h1 className="mb-2.5 text-[40px] font-semibold text-ink lg:mb-0 lg:text-[64px]">
             Cart
           </h1>
@@ -20,7 +20,7 @@ export function CartPage() {
         </section>
       </div>
 
-      <div className="mx-auto max-w-370 px-4 py-10 md:px-7.5">
+      <div className="mx-auto max-w-370 md:px-7.5 mt-15 mb-10">
         {lines.length === 0 ? (
           <div className="py-16 text-center">
             <div className="mb-7.5 pb-4.5 pt-5.75 px-7.5">
@@ -43,10 +43,18 @@ export function CartPage() {
                   <thead>
                     <tr className="border-b border-neutral-200 text-xs tracking-wide text-neutral-500 uppercase">
                       <th className="px-2 py-3 font-normal" />
-                      <th className="px-2 py-3 font-normal">Product</th>
-                      <th className="px-2 py-3 font-normal">Price</th>
-                      <th className="px-2 py-3 font-normal">Quantity</th>
-                      <th className="px-2 py-3 font-normal">Subtotal</th>
+                      <th className="px-2 py-3 font-normal text-center">
+                        Product
+                      </th>
+                      <th className="px-2 py-3 font-normal text-center">
+                        Price
+                      </th>
+                      <th className="px-2 py-3 font-normal text-center">
+                        Quantity
+                      </th>
+                      <th className="px-2 py-3 font-normal text-center">
+                        Subtotal
+                      </th>
                     </tr>
                   </thead>
                   <tbody>

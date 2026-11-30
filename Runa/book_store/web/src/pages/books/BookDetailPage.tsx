@@ -22,6 +22,8 @@ import { TwitterIcon } from '../../components/icons/TwitterIcon';
 import { PinterestIcon } from '../../components/icons/PinterestIcon';
 import { LinkedinIcon } from '../../components/icons/LinkedinIcon';
 import { useCartStore } from '../../stores/cartStore';
+import { getBookCover } from '../../helper/bookCover';
+import { BookCover } from '../../components/books/BookCover';
 
 export function BookDetailPage() {
   const { id } = useParams();
@@ -111,13 +113,14 @@ export function BookDetailPage() {
   const remaining = book.stock_qty - inCartQty;
   const atMax = inStock && remaining <= 0;
   const canAdd = inStock && !atMax;
+  const src = getBookCover(book.id);
 
   return (
     <div className="mx-auto px-7.5 py-10">
       <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: book.title }]} />
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-neutral-200 bg-white p-7.5">
-          <div className="aspect-3/4 w-full rounded-4 bg-neutral-200" />
+        <div className="rounded-2xl overflow-hidden border border-neutral-200 bg-white p-7.5 mx-auto w-full max-w-150">
+          <BookCover src={src} className="rounded-none" />
         </div>
         <div className="mb-2.5 rounded-2xl border border-neutral-200 bg-white p-7.5">
           <div className="mb-5 flex items-center justify-between">

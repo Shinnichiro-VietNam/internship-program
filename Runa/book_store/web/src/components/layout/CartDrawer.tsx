@@ -4,6 +4,8 @@ import { Button } from '../ui/Button';
 import { formatPrice } from '../../helper/format';
 import { useAuthStore } from '../../stores/authStore';
 import { useCartStore, subtotal } from '../../stores/cartStore';
+import { getBookCover } from '../../helper/bookCover';
+import { BookCover } from '../books/BookCover';
 
 export function CartDrawer() {
   const lines = useCartStore((s) => s.lines);
@@ -69,37 +71,42 @@ export function CartDrawer() {
             </p>
           ) : (
             <ul className="m-0 flex list-none flex-col gap-4 pt-3.5 pr-7.5 pb-3.75 pl-3.75">
-              {lines.map((line) => (
-                <li
-                  key={line.bookId}
-                  className="relative flex gap-3 border-b border-neutral-100 pb-4"
-                >
-                  <div className="h-20 w-14 shrink-0 rounded bg-neutral-200" />
-                  <div className="min-w-0 flex-1 pr-6">
-                    <Link
-                      to={`/books/${line.bookId}`}
-                      className="block truncate font-semibold text-ink no-underline hover:text-accent"
-                      onClick={closeDrawer}
-                    >
-                      {line.title}
-                    </Link>
-                    <p className="m-0 mt-1 text-sm text-neutral-500">
-                      {line.author}
-                    </p>
-                    <p className="m-0 mt-2 text-sm text-ink text-[18px]">
-                      {line.quantity} × {formatPrice(line.price)}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    className="absolute top-0 right-0 text-lighter hover:text-ink text-[18px]"
-                    aria-label={`Remove ${line.title}`}
-                    onClick={() => remove(line.bookId)}
+              {lines.map((line) => {
+                const src = getBookCover(line.bookId);
+                return (
+                  <li
+                    key={line.bookId}
+                    className="relative flex gap-3 border-b border-neutral-100 pb-4"
                   >
-                    ×
-                  </button>
-                </li>
-              ))}
+                    <div className="h-20 w-14 shrink-0">
+                      <BookCover src={src} className="rounded-md" />
+                    </div>
+                    <div className="min-w-0 flex-1 pr-6">
+                      <Link
+                        to={`/books/${line.bookId}`}
+                        className="block truncate font-semibold text-ink no-underline hover:text-accent"
+                        onClick={closeDrawer}
+                      >
+                        {line.title}
+                      </Link>
+                      <p className="m-0 mt-1 text-sm text-neutral-500">
+                        {line.author}
+                      </p>
+                      <p className="m-0 mt-2 text-sm text-ink text-[18px]">
+                        {line.quantity} × {formatPrice(line.price)}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      className="absolute top-0 right-0 text-lighter hover:text-ink text-[18px]"
+                      aria-label={`Remove ${line.title}`}
+                      onClick={() => remove(line.bookId)}
+                    >
+                      ×
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>

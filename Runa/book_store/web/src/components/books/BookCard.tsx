@@ -4,23 +4,21 @@ import type { Book } from '../../types/book';
 import { BookActions } from './BookActions';
 import { BookCover } from './BookCover';
 import { BookStars } from '../icons/BookStars';
+import { getBookCover } from '../../helper/bookCover';
 
 type BookCardProps = {
   book: Book & { cover?: string; rating?: number };
 };
 
 export function BookCard({ book }: BookCardProps) {
+  const src = book.cover ?? getBookCover(book.id);
   const price = formatPrice(book.price);
 
   return (
     <article className="book-card">
       <div className="group relative">
         <Link to={`/books/${book.id}`} aria-label={book.title}>
-          {book.cover ? (
-            <BookCover src={book.cover} />
-          ) : (
-            <div className="aspect-3/4 w-full rounded-2xl bg-neutral-200" />
-          )}
+          <BookCover src={src} />
         </Link>
         <BookActions />
       </div>
