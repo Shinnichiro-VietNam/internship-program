@@ -116,7 +116,7 @@ export function BookDetailPage() {
   const src = getBookCover(book.id);
 
   return (
-    <div className="mx-auto px-7.5 py-10">
+    <div className="page-container">
       <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: book.title }]} />
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl overflow-hidden border border-neutral-200 bg-white p-7.5 mx-auto w-full max-w-150">

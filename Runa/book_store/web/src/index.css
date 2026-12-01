@@ -40,6 +40,24 @@
   color: var(--color-background);
 }
 
+.page-container {
+  padding-left: calc(16px + (100% - 32px) * 0.08 + 72px);
+  padding-right: 2px;
+}
+
+@media (min-width: 1952px) {
+  .page-container {
+    padding-left: calc((100% - 1920px) / 2 + 225.6px);
+  }
+}
+
+@media (max-width: 900px) {
+  .page-container {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
 .loader {
   --size: 0.5px;
   position: absolute;
