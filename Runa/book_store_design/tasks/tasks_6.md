@@ -2,7 +2,7 @@
 
 **Duration:** ~25 hours · **Prerequisite:** `tasks_5.md` complete. `/` reads `Book.index()`. `/books/:id` renders from `sampleBooks`. `QuantityInput` works.
 
-Finish the detail screen pieces, then put the real book behind it with `GET /api/books/{book}`. The rest of the week is the cart: a Zustand store in the browser, the “Add to cart” button that opens a cart drawer, the header badge, and the cart page. Placing the order is week 7.
+Finish the detail screen pieces, then put the real book behind it with `GET /api/books/{book}`. The rest of the week is the cart: a Zustand store in the browser, the “Add to cart” button that opens a cart drawer, the header badge, and the cart page. Placing the order is week 9.
 
 Continue in `../../book_store/`. Write `../task_1/notes_week6.md`.
 
@@ -13,7 +13,7 @@ BookCard → /books/:id → Book.show(id) → GET /api/books/{book} → detail
                               ↓
                  Add to cart → useCartStore (localStorage "cart") → CartDrawer opens, header badge
                               ↓
-                 View cart  → /cart → lines, totals, checkout button (disabled until week 7)
+                 View cart  → /cart → lines, totals, checkout button (disabled until week 9)
 ```
 
 ---
