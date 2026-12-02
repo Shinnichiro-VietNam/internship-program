@@ -10,10 +10,10 @@ import { HomePage } from '../pages/home/HomePage';
 import { BookDetailPage } from '../pages/books/BookDetailPage';
 import { CartPage } from '../pages/cart/CartPage';
 import { AdminLayout } from '../components/admin/AdminLayout';
-import { DashboardPage } from '../components/admin/DashboardPage';
 import { AdminBooksPage } from '../components/admin/AdminBooksPage';
 import { BookEditPage } from '../components/admin/BookEditPage';
 import { BookCreatePage } from '../components/admin/BookCreatePage';
+import { DashboardPage } from '../pages/admin/DashboardPage';
 
 export const routes: RouteObject[] = [
   {

@@ -12,6 +12,9 @@ import { BookDetailSkeleton } from '../components/books/BookDetailSkeleton';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { StockBadge } from '../components/ui/StockBadge';
 import type { Book } from '../types/book';
+import { PageHeader } from '../components/admin/PageHeader';
+import { StatCard } from '../components/admin/StatCard';
+import { DataTable } from '../components/admin/DataTable';
 
 const previewBooks: Book[] = [
   {
@@ -168,6 +171,41 @@ export function UiPreviewPage() {
           <StockBadge stockQty={0} />
         </div>
         <BookDetailSkeleton />
+      </section>
+
+      <section className="mx-auto max-w-6xl space-y-6 p-8">
+        <h2 className="text-2xl font-bold">Admin</h2>
+
+        <PageHeader
+          title="Books"
+          description="All books in the store"
+          action={<Button variant="secondary">Add book</Button>}
+        />
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <StatCard label="Books" value="42" />
+          <StatCard label="Out of stock" value="3" />
+          <StatCard label="Orders" value="—" hint="Week 9" />
+        </div>
+
+        <DataTable
+          columns={[
+            { key: 'id', header: 'ID' },
+            { key: 'title', header: 'Title' },
+            { key: 'price', header: 'Price', align: 'right' },
+          ]}
+        >
+          <tr>
+            <td className="px-4 py-3">1</td>
+            <td className="px-4 py-3">Preview Book One</td>
+            <td className="px-4 py-3 text-right">150000</td>
+          </tr>
+          <tr>
+            <td className="px-4 py-3">2</td>
+            <td className="px-4 py-3">Preview Book Two</td>
+            <td className="px-4 py-3 text-right">200000</td>
+          </tr>
+        </DataTable>
       </section>
     </>
   );
