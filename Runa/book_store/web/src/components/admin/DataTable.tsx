@@ -26,7 +26,7 @@ export function DataTable({ columns, children }: DataTableProps) {
             {columns.map((col) => (
               <th
                 key={col.key}
-                className={`px-4 py-3 font-medium ${
+                className={`px-4 py-3 font-normal uppercase tracking-wide text-neutral-500 ${
                   alignmentClasses[col.align ?? 'left']
                 }`}
               >
@@ -35,7 +35,9 @@ export function DataTable({ columns, children }: DataTableProps) {
             ))}
           </tr>
         </thead>
-        <tbody>{children}</tbody>
+        <tbody className="[&>tr:nth-child(even)]:bg-neutral-50 [&>tr:hover]:bg-neutral-100">
+          {children}
+        </tbody>
       </table>
     </div>
   );

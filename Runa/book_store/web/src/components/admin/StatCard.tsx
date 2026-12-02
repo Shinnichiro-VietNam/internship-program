@@ -12,7 +12,7 @@ export function StatCard({
   className = '',
 }: StatCardProps) {
   return (
-    <div className={`rounded-xl border bg-border p-4 shadow-sm ${className}`}>
+    <div className={`rounded-xl border bg-white p-4 shadow-sm ${className}`}>
       <p className="text-sm text-lighter">{label}</p>
 
       <p className="mt-2 text-2xl font-bold">{value}</p>
