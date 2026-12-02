@@ -21,6 +21,9 @@ import { FooterFacebookIcon } from '../../components/icons/FooterFacebookIcon';
 import { TwitterIcon } from '../../components/icons/TwitterIcon';
 import { PinterestIcon } from '../../components/icons/PinterestIcon';
 import { LinkedinIcon } from '../../components/icons/LinkedinIcon';
+import { useCartStore } from '../../stores/cartStore';
+import { getBookCover } from '../../helper/bookCover';
+import { BookCover } from '../../components/books/BookCover';
 
 export function BookDetailPage() {
   const { id } = useParams();
@@ -33,6 +36,9 @@ export function BookDetailPage() {
   const [tab, setTab] = useState<'description' | 'details'>('description');
   const [quantity, setQuantity] = useState(1);
   const [related, setRelated] = useState<Book[]>([]);
+  const add = useCartStore((s) => s.add);
+  const openDrawer = useCartStore((s) => s.openDrawer);
+  const lines = useCartStore((s) => s.lines);
 
   useEffect(() => {
     if (!id) return;
@@ -102,13 +108,19 @@ export function BookDetailPage() {
 
   const inStock = book.stock_qty > 0;
   const year = book.published_year ?? '—';
+  const inCart = lines.find((line) => line.bookId === book.id);
+  const inCartQty = inCart?.quantity ?? 0;
+  const remaining = book.stock_qty - inCartQty;
+  const atMax = inStock && remaining <= 0;
+  const canAdd = inStock && !atMax;
+  const src = getBookCover(book.id);
 
   return (
     <div className="mx-auto px-7.5 py-10">
       <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: book.title }]} />
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-neutral-200 bg-white p-7.5">
-          <div className="aspect-3/4 w-full rounded-4 bg-neutral-200" />
+        <div className="rounded-2xl overflow-hidden border border-neutral-200 bg-white p-7.5 mx-auto w-full max-w-150">
+          <BookCover src={src} className="rounded-none" />
         </div>
         <div className="mb-2.5 rounded-2xl border border-neutral-200 bg-white p-7.5">
           <div className="mb-5 flex items-center justify-between">
@@ -174,13 +186,25 @@ export function BookDetailPage() {
                     />
                   </div>
                 </div>
-                <div className="flex items-end">
-                  <Button size="lg" disabled>
+                <div className="flex flex-col items-start">
+                  <Button
+                    size="lg"
+                    disabled={!canAdd}
+                    onClick={() => {
+                      add(book, quantity);
+                      openDrawer();
+                    }}
+                  >
                     <span className="mr-2">
                       <CartIcon />
                     </span>
                     Add to cart
                   </Button>
+                  {atMax ? (
+                    <p className="mt-2 text-sm text-neutral-500">
+                      Maximum in cart
+                    </p>
+                  ) : null}
                 </div>
               </div>
               <button type="button" className="wishlist-button">
