@@ -111,6 +111,15 @@ export function MainHeader() {
             {user ? <UserAvatar /> : <UserIcon />}
             {user ? <span className="text-[14px]">{user.name}</span> : null}
           </Link>
+          {user ? (
+            <Link
+              to="/admin"
+              className="header-admin inline-flex items-center gap-2 hover:text-accent"
+              aria-label="Admin"
+            >
+              Admin
+            </Link>
+          ) : null}
           <span
             className="header-wish inline-flex hover:text-accent"
             aria-hidden="true"
