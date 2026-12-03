@@ -10,7 +10,7 @@ import { HomePage } from '../pages/home/HomePage';
 import { BookDetailPage } from '../pages/books/BookDetailPage';
 import { CartPage } from '../pages/cart/CartPage';
 import { AdminLayout } from '../components/admin/AdminLayout';
-import { AdminBooksPage } from '../components/admin/AdminBooksPage';
+import { AdminBooksPage } from '../pages/admin/AdminBooksPage';
 import { BookEditPage } from '../components/admin/BookEditPage';
 import { BookCreatePage } from '../components/admin/BookCreatePage';
 import { DashboardPage } from '../pages/admin/DashboardPage';
