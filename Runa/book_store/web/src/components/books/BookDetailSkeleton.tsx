@@ -1,6 +1,6 @@
 export function BookDetailSkeleton() {
   return (
-    <div className="mx-auto animate-pulse px-7.5 py-10">
+    <div className="page-container animate-pulse">
       <div className="mb-6 h-3 w-40 rounded bg-neutral-200" />
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border border-neutral-200 bg-white p-7.5">

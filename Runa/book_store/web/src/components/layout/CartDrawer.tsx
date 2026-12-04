@@ -144,9 +144,7 @@ export function CartDrawer() {
                   className="block text-center text-accent no-underline"
                   onClick={closeDrawer}
                 >
-                  <Button variant="primary" fullWidth uppercase>
-                    Checkout
-                  </Button>
+                  Log in to checkout
                 </Link>
               )}
             </div>

@@ -9,11 +9,13 @@ const pageItems = [
   '404 page',
 ];
 
-type MenuId = 'home' | 'shop' | 'vendor' | 'pages' | 'blog' | 'contact';
+type MenuId =
+  'home' | 'shop' | 'cart' | 'vendor' | 'pages' | 'blog' | 'contact';
 
 const menuClass: Record<MenuId, string> = {
   home: 'header-menu-parent',
   shop: 'header-menu-parent',
+  cart: 'header-menu-parent',
   vendor: 'header-menu-parent',
   pages: 'header-menu-parent header-menu-pages',
   blog: 'header-menu-parent',
@@ -30,6 +32,7 @@ type MenuItem = {
 const menu: MenuItem[] = [
   { id: 'home', label: 'Home', to: '/', caret: false },
   { id: 'shop', label: 'Shop', caret: false },
+  { id: 'cart', label: 'Cart', to: '/cart', caret: false },
   { id: 'vendor', label: 'Vendor', caret: false },
   { id: 'pages', label: 'Pages', caret: true },
   { id: 'blog', label: 'Blog', caret: false },
