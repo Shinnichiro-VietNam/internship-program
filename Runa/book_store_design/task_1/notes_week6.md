@@ -38,3 +38,44 @@ Total 2. StrictMode may run the effect twice in dev
 | 16  | `/dev/ui`                               | breadcrumb, badges, detail skeleton render; `sampleBooks` no longer exists         | ✅️  |
 
 ---
+
+## Bookory
+
+### Drawer
+
+| Part    | Bookory                                                                                | This week                                                                                 |
+| ------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Opening | Slides in from the right over a dark overlay after Add to cart or the header cart icon | `CartDrawer`, same triggers                                                               |
+| Header  | “Shopping cart” left, “CLOSE ×” right                                                  | Same                                                                                      |
+| Empty   | “No products in the cart.”                                                             | Same                                                                                      |
+| Line    | Small cover, title, vendor, “1 × $289.38”, ×                                           | Cover, title link, author, “2 × 150.000đ”, ×. No vendor                                   |
+| Footer  | Subtotal, VIEW CART, CHECKOUT                                                          | View cart → `/cart`. Logged in: disabled Checkout. Guest: “Log in to checkout” → `/login` |
+| Closing | × and overlay click                                                                    | Same, plus Escape. Body scroll is locked while open                                       |
+
+### Cart page
+
+| Part            | Bookory                                                                | This week                                                                     |
+| --------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Title band      | Light gray, “Cart”, “HOME → CART”                                      | Same band as auth, `Breadcrumb` Home → Cart                                   |
+| Empty           | Gray cart icon, “Your cart is currently empty.”, “Return to shop”      | Inline SVG, link to `/`                                                       |
+| Table           | PRODUCT, PRICE, QUANTITY, SUBTOTAL. ×, thumbnail, title, vendor, stock | Cover, title link, author, `StockBadge`, `QuantityInput`. No vendor           |
+| Under the table | Coupon, Apply coupon, Update cart                                      | Skipped. “Continue shopping” → `/`. Quantity saves immediately                |
+| Totals          | Subtotal, Total, “Proceed to checkout”                                 | Same. Logged in: disabled, “Available next week”. Guest: “Log in to checkout” |
+| Below           | “You may be interested in…”                                            | Skipped                                                                       |
+
+## Cart store
+
+Manual `localStorage`, same pattern as `authStore`. `persist` was not used because `isDrawerOpen` must not be saved. Lines are read on startup and written on `add`, `setQuantity`, `remove`, and `clear`. The key is `cart`.
+
+## Edge cases
+
+| Case                            | Result                                                                             |
+| ------------------------------- | ---------------------------------------------------------------------------------- |
+| Add the same book twice         | One line, quantities summed, capped at `stockQty`                                  |
+| Quantity above stock            | `QuantityInput` stops at `stockQty`                                                |
+| Remove the last line            | Empty cart page and “No products in the cart.” in the drawer                       |
+| Reload `/cart`                  | Lines come back, drawer stays closed                                               |
+| Logout with lines               | Lines stay. Checkout becomes “Log in to checkout” in the drawer and in Cart totals |
+| `stock_qty` 0                   | Add to cart stays disabled                                                         |
+| Escape while the drawer is open | Drawer closes and the page scrolls again                                           |
+| Click a title in the drawer     | Drawer closes, `/books/:id` opens                                                  |

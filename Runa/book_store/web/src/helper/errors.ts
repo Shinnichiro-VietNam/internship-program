@@ -20,3 +20,7 @@ export function parseApiError(error: unknown): {
     message: 'Something wrong.',
   };
 }
+
+export function isNotFoundError(error: unknown): boolean {
+  return axios.isAxiosError(error) && error.response?.status === 404;
+}

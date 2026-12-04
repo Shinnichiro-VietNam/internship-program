@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import axios from 'axios';
+import { isNotFoundError, parseApiError } from '../../helper/errors';
 import { BookCard } from '../../components/books/BookCard';
 import { BookDetailSkeleton } from '../../components/books/BookDetailSkeleton';
 import { Button } from '../../components/ui/Button';
@@ -9,7 +9,6 @@ import { ErrorState } from '../../components/ui/ErrorState';
 import { QuantityInput } from '../../components/forms/QuantityInput';
 import { SectionHeader } from '../../components/ui/SectionHeader';
 import { formatPrice } from '../../helper/format';
-import { parseApiError } from '../../helper/errors';
 import { Book as BookModel } from '../../models/Book';
 import type { ApiSuccess } from '../../types/api';
 import type { Book, BookListData } from '../../types/book';
@@ -66,7 +65,7 @@ export function BookDetailPage() {
           setRelated([]);
         }
       } catch (error) {
-        if (axios.isAxiosError(error) && error.response?.status === 404) {
+        if (isNotFoundError(error)) {
           setStatus('notfound');
           return;
         }
@@ -116,7 +115,7 @@ export function BookDetailPage() {
   const src = getBookCover(book.id);
 
   return (
-    <div className="mx-auto px-7.5 py-10">
+    <div className="page-container">
       <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: book.title }]} />
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl overflow-hidden border border-neutral-200 bg-white p-7.5 mx-auto w-full max-w-150">

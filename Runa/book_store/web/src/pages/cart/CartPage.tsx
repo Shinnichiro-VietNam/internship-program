@@ -12,7 +12,7 @@ export function CartPage() {
   return (
     <div>
       <div className="w-full bg-mist">
-        <section className="mx-auto flex w-full max-w-370 flex-col items-center justify-center  text-center md:px-7.5 lg:h-50 lg:flex-row lg:justify-between lg:text-left">
+        <section className="page-container flex w-full max-w-370 flex-col items-center justify-center  text-center md:px-7.5 lg:h-50 lg:flex-row lg:justify-between lg:text-left">
           <h1 className="mb-2.5 text-[40px] font-semibold text-ink lg:mb-0 lg:text-[64px]">
             Cart
           </h1>
