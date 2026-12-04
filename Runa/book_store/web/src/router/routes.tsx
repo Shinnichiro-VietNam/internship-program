@@ -9,6 +9,11 @@ import { AppLayout } from '../components/layout/AppLayout';
 import { HomePage } from '../pages/home/HomePage';
 import { BookDetailPage } from '../pages/books/BookDetailPage';
 import { CartPage } from '../pages/cart/CartPage';
+import { AdminLayout } from '../components/admin/AdminLayout';
+import { AdminBooksPage } from '../components/admin/AdminBooksPage';
+import { BookEditPage } from '../components/admin/BookEditPage';
+import { BookCreatePage } from '../components/admin/BookCreatePage';
+import { DashboardPage } from '../pages/admin/DashboardPage';
 
 export const routes: RouteObject[] = [
   {
@@ -36,6 +41,21 @@ export const routes: RouteObject[] = [
             <RegisterPage />
           </GuestOnly>
         ),
+      },
+    ],
+  },
+  {
+    element: <RequireAuth />,
+    children: [
+      {
+        path: 'admin',
+        element: <AdminLayout />,
+        children: [
+          { index: true, element: <DashboardPage /> },
+          { path: 'books', element: <AdminBooksPage /> },
+          { path: 'books/new', element: <BookCreatePage /> },
+          { path: 'books/:id/edit', element: <BookEditPage /> },
+        ],
       },
     ],
   },
