@@ -15,7 +15,10 @@ export type BookFormValues = {
 
 type BookFormProps = {
   initialValues: BookFormValues;
-  onSubmit: (values: BookFormValues) => void | Promise<void>;
+  onSubmit: (
+    values: BookFormValues,
+    helpers: FormikHelpers<BookFormValues>,
+  ) => void | Promise<void>;
   submitLabel: string;
   submitting?: boolean;
   formError?: string | null;
@@ -67,7 +70,7 @@ export function BookForm({
     helpers: FormikHelpers<BookFormValues>,
   ) => {
     try {
-      await onSubmit(values);
+      await onSubmit(values, helpers);
     } finally {
       helpers.setSubmitting(false);
     }

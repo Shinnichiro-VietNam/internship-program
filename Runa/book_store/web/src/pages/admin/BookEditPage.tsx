@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import type { FormikHelpers } from 'formik';
 import { PageHeader } from '../../components/admin/PageHeader';
 import { Button } from '../../components/ui/Button';
 import { EmptyState } from '../../components/ui/EmptyState';
@@ -18,6 +19,9 @@ export function BookEditPage() {
   >('loading');
   const [errorMessage, setErrorMessage] = useState('');
   const [retryCount, setRetryCount] = useState(0);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -41,14 +45,44 @@ export function BookEditPage() {
     load();
   }, [id, retryCount]);
 
-  const handleSubmit = (values: BookFormValues) => {
-    // Exercise 5 only: log
+  const handleSubmit = async (
+    values: BookFormValues,
+    helpers: FormikHelpers<BookFormValues>,
+  ) => {
+    if (!id) return;
+
+    setFormError(null);
+    setSaved(false);
+    setSubmitting(true);
+
     const payload = {
-      ...values,
+      title: values.title,
+      author: values.author,
+      price: values.price,
+      stock_qty: values.stock_qty,
       published_year:
         values.published_year === '' ? null : values.published_year,
     };
-    console.log(payload);
+
+    try {
+      const response = await Book.update<ApiSuccess<BookType>>(id, payload);
+      setBook(response.data);
+      setSaved(true);
+    } catch (error) {
+      const parsed = parseApiError(error);
+
+      if (parsed.fields) {
+        const fieldErrors: Record<string, string> = {};
+        for (const [key, messages] of Object.entries(parsed.fields)) {
+          fieldErrors[key] = messages[0];
+        }
+        helpers.setErrors(fieldErrors);
+      } else {
+        setFormError(parsed.message);
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (status === 'loading') {
@@ -99,10 +133,16 @@ export function BookEditPage() {
     <div>
       <PageHeader title="Edit book" description={`Books / ${book.title}`} />
 
+      {saved ? (
+        <p className="mt-4 text-sm font-medium text-green-700">Saved</p>
+      ) : null}
+
       <div className="mt-6">
         <BookForm
           initialValues={initialValues}
           submitLabel="Save changes"
+          submitting={submitting}
+          formError={formError}
           onSubmit={handleSubmit}
         />
       </div>
