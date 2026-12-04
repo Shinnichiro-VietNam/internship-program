@@ -122,7 +122,7 @@ export function LoginPage() {
             >
               {isSubmitting ? 'Logging in…' : 'Log in'}
             </Button>
-            <p className="mt-[30px] text-center font-light">
+            <p className="mt-7.5 text-center font-light">
               No account yet?{' '}
               <Link to="/register" className="text-accent">
                 Register

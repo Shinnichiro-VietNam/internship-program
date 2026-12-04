@@ -11,9 +11,9 @@ import { BookDetailPage } from '../pages/books/BookDetailPage';
 import { CartPage } from '../pages/cart/CartPage';
 import { AdminLayout } from '../components/admin/AdminLayout';
 import { AdminBooksPage } from '../pages/admin/AdminBooksPage';
-import { BookEditPage } from '../components/admin/BookEditPage';
-import { BookCreatePage } from '../components/admin/BookCreatePage';
+import { BookEditPage } from '../pages/admin/BookEditPage';
 import { DashboardPage } from '../pages/admin/DashboardPage';
+import { BookCreatePage } from '../pages/admin/BookCreatePage';
 
 export const routes: RouteObject[] = [
   {

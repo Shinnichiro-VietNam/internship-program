@@ -29,3 +29,8 @@ Api change that would make it exact:
 
 - Add a filter like `?stock_qty=0` and use `total`
 - Add a stats endpoint that returns `out_of_stock_count`
+
+## published_year conversion
+
+- API → form: `published_year: book.published_year ?? ''`
+- form → submit: `published_year: values.published_year === '' ? null : values.published_year`
