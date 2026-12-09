@@ -15,8 +15,12 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'user']);
+
+    Route::post('/books', [BookController::class, 'store']);
+    Route::put('/books/{book}', [BookController::class, 'update']);
 });
 
 Route::get('/books', [BookController::class, 'index']);
 
 Route::get('/books/{book}', [BookController::class, 'show']);
+
