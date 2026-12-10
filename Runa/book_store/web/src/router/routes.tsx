@@ -14,6 +14,7 @@ import { AdminBooksPage } from '../pages/admin/AdminBooksPage';
 import { BookEditPage } from '../pages/admin/BookEditPage';
 import { DashboardPage } from '../pages/admin/DashboardPage';
 import { BookCreatePage } from '../pages/admin/BookCreatePage';
+import { AdminLoginPage } from '../pages/admin/AdminLoginPage';
 
 export const routes: RouteObject[] = [
   {
@@ -42,10 +43,18 @@ export const routes: RouteObject[] = [
           </GuestOnly>
         ),
       },
+      {
+        path: 'admin/login',
+        element: (
+          <GuestOnly>
+            <AdminLoginPage />
+          </GuestOnly>
+        ),
+      },
     ],
   },
   {
-    element: <RequireAuth />,
+    element: <RequireAuth redirectTo="/admin/login" />,
     children: [
       {
         path: 'admin',
