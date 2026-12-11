@@ -1,9 +1,10 @@
-import { create } from "zustand";
+import { create } from 'zustand';
 
 type User = {
   id: number;
   name: string;
   email: string;
+  role: string;
 };
 
 type AuthState = {
@@ -14,11 +15,11 @@ type AuthState = {
 };
 
 export const useAuthStore = create<AuthState>((set) => ({
-  token: localStorage.getItem("token"),
+  token: localStorage.getItem('token'),
   user: null,
   setToken: (token) => {
-    if (token) localStorage.setItem("token", token);
-    else localStorage.removeItem("token");
+    if (token) localStorage.setItem('token', token);
+    else localStorage.removeItem('token');
     set({ token });
   },
   setUser: (user) => set({ user }),

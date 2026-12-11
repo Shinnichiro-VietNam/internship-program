@@ -4,7 +4,7 @@ namespace App\Policies;
 
 use App\Models\Book;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
+
 
 class BookPolicy
 {
@@ -23,15 +23,19 @@ class BookPolicy
     {
         return true;
     }
-
-    public function create(?User $user): bool
+    public function create(User $user): bool
     {
-        return $user !== null;
+        return $user->isAdmin();
     }
 
     public function update(User $user, Book $book): bool
     {
-        return $user !== null;
+        return $user->isAdmin();
+    }
+
+    public function delete(User $user, Book $book): bool
+    {
+        return $user->isAdmin();
     }
 
 }

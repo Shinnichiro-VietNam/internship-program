@@ -14,7 +14,7 @@ use App\Http\Requests\Book\UpdateBookRequest;
 use App\Actions\Book\CreateBookAction;
 use App\Actions\Book\UpdateBookAction;
 use Illuminate\Http\Request;
-
+use App\Actions\Book\DeleteBookAction;
 
 class BookController extends Controller
 {
@@ -68,5 +68,23 @@ class BookController extends Controller
         $updated = $update->handle($found, $request->validated());
 
         return $this->httpOk(new BookResource($updated));
+    }
+
+    public function destroy(
+        int $book,
+        FindBookQuery $query,
+        DeleteBookAction $delete,
+    ): ResponseData {
+        $found = $query->handle($book);
+
+        if ($found === null) {
+            abort(404);
+        }
+
+        $this->authorize('delete', $found);
+
+        $delete->handle($found);
+
+        return $this->httpNoContent();
     }
 }
