@@ -5,7 +5,7 @@
 
 ## Test checklist (`notes_week8.md`)
 
-| #   | Check                                 | Expect                                                  | OK? |
+| #   | Check list                            | Expect                                                  | OK? |
 | --- | ------------------------------------- | ------------------------------------------------------- | --- |
 | 1   | Guest opens `/admin`                  | `/admin/login`, title “Admin”                           | ✅️  |
 | 2   | Empty submit                          | Yup errors, no request                                  | ✅️  |
