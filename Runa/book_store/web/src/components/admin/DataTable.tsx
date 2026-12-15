@@ -20,13 +20,13 @@ const alignmentClasses = {
 export function DataTable({ columns, children }: DataTableProps) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse">
+      <table className="w-full min-w-[980px] border-collapse">
         <thead>
           <tr>
             {columns.map((col) => (
               <th
                 key={col.key}
-                className={`px-4 py-3 font-normal uppercase tracking-wide text-neutral-500 ${
+                className={`border-b border-white/10 px-4 py-3 text-xs font-medium uppercase tracking-wide text-white/50 ${
                   alignmentClasses[col.align ?? 'left']
                 }`}
               >
@@ -35,7 +35,7 @@ export function DataTable({ columns, children }: DataTableProps) {
             ))}
           </tr>
         </thead>
-        <tbody className="[&>tr:nth-child(even)]:bg-neutral-50 [&>tr:hover]:bg-neutral-100">
+        <tbody className="[&>tr>td]:border-b [&>tr>td]:border-white/10 [&>tr:hover]:bg-white/[0.04] [&>tr>td]:text-white/90">
           {children}
         </tbody>
       </table>

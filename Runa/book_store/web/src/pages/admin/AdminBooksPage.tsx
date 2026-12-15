@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Book } from '../../models/Book';
 import type { ApiSuccess } from '../../types/api';
 import type { Book as BookType, BookListData } from '../../types/book';
-import { PageHeader } from '../../components/admin/PageHeader';
 import { DataTable } from '../../components/admin/DataTable';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/forms/Input';
@@ -21,10 +20,10 @@ const columns = [
   { key: 'price', header: 'Price', align: 'right' as const },
   { key: 'stock', header: 'Stock' },
   { key: 'published', header: 'Published' },
-  { key: 'actions', header: 'Actions' },
+  { key: 'actions', header: '' },
 ];
 
-const PER_PAGE = 15;
+const PER_PAGE = 7;
 
 export function AdminBooksPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -109,129 +108,222 @@ export function AdminBooksPage() {
 
   return (
     <div>
-      <PageHeader
-        title="Books"
-        description="All books in the store"
-        action={
-          <Link to="/admin/books/new">
-            <Button type="button" variant="secondary">
-              Add book
-            </Button>
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <h1 className="m-0 text-2xl font-semibold text-white">Books</h1>
+        <p className="m-0 text-sm text-white/50">
+          <Link to="/admin" className="text-white/50 no-underline hover:text-white">
+            Home
           </Link>
-        }
-      />
-
-      <form
-        className="mt-6 flex flex-wrap items-end gap-3"
-        onSubmit={handleSearch}
-      >
-        <Input
-          key={title}
-          name="title"
-          placeholder="Search by title..."
-          defaultValue={title}
-        />
-        <Button type="submit" variant="secondary">
-          Search
-        </Button>
-        <Button type="button" variant="secondary" onClick={handleClear}>
-          Clear
-        </Button>
-      </form>
-
-      <div className="mt-4">
-        <DataTable columns={columns}>
-          {status === 'loading'
-            ? Array.from({ length: 5 }).map((_, i) => (
-                <tr key={i}>
-                  <td colSpan={6} className="px-4 py-3">
-                    <div className="h-4 animate-pulse rounded bg-neutral-200" />
-                  </td>
-                </tr>
-              ))
-            : null}
-
-          {status === 'empty' ? (
-            <tr>
-              <td colSpan={6} className="px-4 py-6">
-                <EmptyState
-                  message="No books yet"
-                  action={
-                    <Link to="/admin/books/new">
-                      <Button type="button" variant="secondary">
-                        Add book
-                      </Button>
-                    </Link>
-                  }
-                />
-              </td>
-            </tr>
-          ) : null}
-
-          {status === 'error' ? (
-            <tr>
-              <td colSpan={6} className="px-4 py-6">
-                <ErrorState
-                  message={errorMessage}
-                  onRetry={() => setRetryCount((c) => c + 1)}
-                />
-              </td>
-            </tr>
-          ) : null}
-
-          {status === 'ready'
-            ? books.map((book) => (
-                <tr key={book.id}>
-                  <td className="px-4 py-3 text-neutral-500">{book.id}</td>
-                  <td className="px-4 py-3">
-                    <div className="font-semibold">{book.title}</div>
-                    <div className="text-sm text-neutral-500">
-                      {book.author}
-                    </div>
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    {formatPrice(book.price)}
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-2">
-                      <StockBadge stockQty={book.stock_qty} />
-                      <span>{book.stock_qty}</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-3">{book.published_year ?? '—'}</td>
-                  <td className="px-4 py-3">
-                    <div className="flex gap-2">
-                      <Link to={`/admin/books/${book.id}/edit`}>
-                        <Button type="button" variant="secondary" size="sm">
-                          Edit
-                        </Button>
-                      </Link>
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => handleDelete(book)}
-                      >
-                        Delete
-                      </Button>
-                    </div>
-                  </td>
-                </tr>
-              ))
-            : null}
-        </DataTable>
+          <span className="mx-2" aria-hidden="true">
+            ›
+          </span>
+          Books
+        </p>
       </div>
 
-      {status === 'ready' || status === 'empty' ? (
-        <div className="mt-4 flex flex-col items-center gap-2">
-          <p className="text-sm text-neutral-500">
-            Showing {from}–{to} of {total}
-          </p>
-          <Pagination
-            currentPage={page}
-            lastPage={lastPage}
-            onChange={changePage}
-          />
+      <section className="admin-book-list rounded-2xl border border-white/10 bg-[#1c2434] p-5 md:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 className="m-0 text-lg font-semibold text-white">Books</h2>
+            <p className="mt-1 text-sm text-white/50">All books in the store</p>
+          </div>
+          <Link to="/admin/books/new" className="no-underline">
+            <Button type="button" className="admin-add-button">
+              + Add book
+            </Button>
+          </Link>
+        </div>
+
+        <form
+          className="mt-5 flex flex-wrap items-center gap-3"
+          onSubmit={handleSearch}
+        >
+          <div className="min-w-[220px] flex-1">
+            <Input
+              key={title}
+              name="title"
+              placeholder="Search by title..."
+              defaultValue={title}
+            />
+          </div>
+          <Button type="submit" variant="secondary" className="admin-square-button">
+            Search
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            className="admin-square-button"
+            onClick={handleClear}
+          >
+            Clear
+          </Button>
+        </form>
+
+        <div className="mt-4">
+          <DataTable columns={columns}>
+            {status === 'loading'
+              ? Array.from({ length: 5 }).map((_, i) => (
+                  <tr key={i}>
+                    <td colSpan={6} className="px-4 py-3">
+                      <div className="h-4 animate-pulse rounded bg-white/10" />
+                    </td>
+                  </tr>
+                ))
+              : null}
+
+            {status === 'empty' ? (
+              <tr>
+                <td colSpan={6} className="px-4 py-6">
+                  <EmptyState
+                    message="No books yet"
+                    action={
+                      <Link to="/admin/books/new" className="no-underline">
+                        <Button
+                          type="button"
+                          className="admin-add-button"
+                        >
+                          + Add book
+                        </Button>
+                      </Link>
+                    }
+                  />
+                </td>
+              </tr>
+            ) : null}
+
+            {status === 'error' ? (
+              <tr>
+                <td colSpan={6} className="px-4 py-6">
+                  <ErrorState
+                    message={errorMessage}
+                    onRetry={() => setRetryCount((c) => c + 1)}
+                  />
+                </td>
+              </tr>
+            ) : null}
+
+            {status === 'ready'
+              ? books.map((book) => (
+                  <tr key={book.id}>
+                    <td className="px-4 py-3 text-white/50">{book.id}</td>
+                    <td className="px-4 py-3">
+                      <div className="font-semibold text-white">{book.title}</div>
+                      <div className="text-sm text-white/50">{book.author}</div>
+                    </td>
+                    <td className="px-4 py-3 text-right whitespace-nowrap">
+                      {formatPrice(book.price)}
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      <div className="flex items-center gap-2 whitespace-nowrap">
+                        <StockBadge stockQty={book.stock_qty} />
+                        <span>{book.stock_qty}</span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      {book.published_year ?? '—'}
+                    </td>
+                    <td className="px-4 py-3">
+                      <BookRowMenu book={book} onDelete={handleDelete} />
+                    </td>
+                  </tr>
+                ))
+              : null}
+          </DataTable>
+        </div>
+
+        {total > 0 && (status === 'ready' || status === 'empty') ? (
+          <div className="mt-5 flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="m-0 text-sm text-white/50">
+              Showing {from} to {to} of {total}
+            </p>
+            <Pagination
+              variant="pages"
+              currentPage={page}
+              lastPage={lastPage}
+              onChange={changePage}
+            />
+          </div>
+        ) : null}
+      </section>
+    </div>
+  );
+}
+
+function BookRowMenu({
+  book,
+  onDelete,
+}: {
+  book: BookType;
+  onDelete: (book: BookType) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState({ top: 0, left: 0 });
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onPointerDown = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div className="relative flex justify-end" ref={rootRef}>
+      <button
+        type="button"
+        aria-label={`Actions for ${book.title}`}
+        aria-expanded={open}
+        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-white/70 hover:bg-white/10"
+        onClick={(event) => {
+          const rect = event.currentTarget.getBoundingClientRect();
+          setPos({ top: rect.bottom + 8, left: rect.right - 176 });
+          setOpen((value) => !value);
+        }}
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <circle cx="3.2" cy="8" r="1.3" />
+          <circle cx="8" cy="8" r="1.3" />
+          <circle cx="12.8" cy="8" r="1.3" />
+        </svg>
+      </button>
+      {open ? (
+        <div
+          role="menu"
+          className="fixed z-50 w-44 rounded-xl border border-white/10 bg-[#1c2434] py-2 shadow-xl"
+          style={{ top: pos.top, left: pos.left }}
+        >
+          <Link
+            to={`/admin/books/${book.id}/edit`}
+            role="menuitem"
+            className="block px-4 py-2.5 text-sm text-white no-underline hover:bg-white/5"
+            onClick={() => setOpen(false)}
+          >
+            Edit
+          </Link>
+          <div className="px-4 py-2.5 text-sm text-white/80">Duplicate</div>
+          <div className="my-2 h-px bg-white/15" />
+          <button
+            type="button"
+            role="menuitem"
+            className="block w-full px-4 py-2.5 text-left text-sm text-[#f97066] hover:bg-white/5"
+            onClick={() => {
+              setOpen(false);
+              onDelete(book);
+            }}
+          >
+            Delete
+          </button>
         </div>
       ) : null}
     </div>

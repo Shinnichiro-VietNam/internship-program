@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { FormikHelpers } from 'formik';
-import { PageHeader } from '../../components/admin/PageHeader';
 import { Button } from '../../components/ui/Button';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { ErrorState } from '../../components/ui/ErrorState';
@@ -137,13 +136,30 @@ export function BookEditPage() {
 
   return (
     <div>
-      <PageHeader title="Edit book" description={`Books / ${book.title}`} />
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <h1 className="m-0 text-2xl font-semibold text-white">Edit book</h1>
+        <p className="m-0 text-sm text-white/50">
+          <Link to="/admin" className="text-white/50 no-underline hover:text-white">
+            Home
+          </Link>
+          <span className="mx-2" aria-hidden="true">
+            ›
+          </span>
+          <Link to="/admin/books" className="text-white/50 no-underline hover:text-white">
+            Books
+          </Link>
+          <span className="mx-2" aria-hidden="true">
+            ›
+          </span>
+          Edit
+        </p>
+      </div>
 
       {saved ? (
-        <p className="mt-4 text-sm font-medium text-green-700">Saved</p>
+        <p className="mb-4 text-sm font-medium text-emerald-400">Saved</p>
       ) : null}
 
-      <div className="mt-6">
+      <div>
         <BookForm
           initialValues={initialValues}
           submitLabel="Save changes"
