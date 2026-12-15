@@ -54,7 +54,7 @@ export const routes: RouteObject[] = [
     ],
   },
   {
-    element: <RequireAuth redirectTo="/admin/login" />,
+    element: <RequireAuth redirectTo="/admin/login" requireAdmin />,
     children: [
       {
         path: 'admin',

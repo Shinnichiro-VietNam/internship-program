@@ -13,6 +13,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { ErrorState } from '../../components/ui/ErrorState';
 import { formatPrice } from '../../helper/format';
 import { parseApiError } from '../../helper/errors';
+import axios from 'axios';
 
 const columns = [
   { key: 'id', header: 'ID' },
@@ -88,6 +89,23 @@ export function AdminBooksPage() {
 
   const from = total === 0 ? 0 : (page - 1) * PER_PAGE + 1;
   const to = Math.min(page * PER_PAGE, total);
+
+  async function handleDelete(book: BookType) {
+    const ok = window.confirm(`Delete ${book.title}?`);
+    if (!ok) return;
+
+    try {
+      await Book.destroy(book.id);
+      setRetryCount((c) => c + 1);
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 403) {
+        setErrorMessage('You are not allowed to change books.');
+      } else {
+        setErrorMessage(parseApiError(error).message);
+      }
+      setStatus('error');
+    }
+  }
 
   return (
     <div>
@@ -192,8 +210,7 @@ export function AdminBooksPage() {
                         type="button"
                         variant="secondary"
                         size="sm"
-                        disabled
-                        title="Week 8"
+                        onClick={() => handleDelete(book)}
                       >
                         Delete
                       </Button>

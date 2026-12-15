@@ -6,7 +6,11 @@ import { Formik, Form, type FormikHelpers } from 'formik';
 import * as Yup from 'yup';
 import { FormError } from '../../components/forms/FormError';
 import { formErrorMessages } from '../../helper/formErrorMessages';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Auth } from '../../models/Auth';
+import { useAuthStore } from '../../stores/authStore';
+import { parseApiError } from '../../helper/errors';
 
 type AdminLoginValues = {
   email: string;
@@ -14,24 +18,47 @@ type AdminLoginValues = {
 };
 
 export function AdminLoginPage() {
+  const navigate = useNavigate();
+  const [formError, setFormError] = useState<string | null>(null);
+
   const validationSchema = Yup.object({
     email: Yup.string().email('Invalid email').required('Required'),
     password: Yup.string().min(8, 'At least 8 characters').required('Required'),
   });
 
+  const handleSubmit = async (
+    values: AdminLoginValues,
+    { setSubmitting, setErrors }: FormikHelpers<AdminLoginValues>,
+  ) => {
+    setFormError(null);
+    try {
+      const res = await Auth.adminLogin(values);
+      useAuthStore.getState().setToken(res.data.token);
+      const me = await Auth.me();
+      useAuthStore.getState().setUser(me.data);
+      navigate('/admin');
+    } catch (err) {
+      const parsed = parseApiError(err);
+      if (parsed.fields) {
+        const fieldErrors: Record<string, string> = {};
+        for (const [key, messages] of Object.entries(parsed.fields)) {
+          fieldErrors[key] = messages[0];
+        }
+        setErrors(fieldErrors);
+      } else {
+        setFormError(parsed.message);
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
   return (
     <AuthLayout title="Admin">
       <Formik
         initialValues={{ email: '', password: '' }}
         validationSchema={validationSchema}
         validateOnMount
-        onSubmit={(
-          values: AdminLoginValues,
-          { setSubmitting }: FormikHelpers<AdminLoginValues>,
-        ) => {
-          console.log(values);
-          setSubmitting(false);
-        }}
+        onSubmit={handleSubmit}
       >
         {({
           values,
@@ -45,7 +72,7 @@ export function AdminLoginPage() {
         }) => (
           <Form noValidate>
             <FormError
-              messages={formErrorMessages(errors, submitCount, null)}
+              messages={formErrorMessages(errors, submitCount, formError)}
             />
             <Input
               label="Email address"

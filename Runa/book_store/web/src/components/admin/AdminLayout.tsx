@@ -44,7 +44,7 @@ export function AdminLayout() {
     } finally {
       useAuthStore.getState().setToken(null);
       useAuthStore.getState().setUser(null);
-      navigate('/login');
+      navigate('/admin/login');
     }
   };
 

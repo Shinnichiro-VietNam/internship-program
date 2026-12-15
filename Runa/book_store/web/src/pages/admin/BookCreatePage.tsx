@@ -5,6 +5,7 @@ import { PageHeader } from '../../components/admin/PageHeader';
 import { parseApiError } from '../../helper/errors';
 import { Book } from '../../models/Book';
 import { BookForm, type BookFormValues } from './BookForm';
+import axios from 'axios';
 
 const emptyValues: BookFormValues = {
   title: '',
@@ -39,6 +40,11 @@ export function BookCreatePage() {
       await Book.store(payload);
       navigate('/admin/books');
     } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 403) {
+        setFormError('You are not allowed to change books.');
+        return;
+      }
+
       const parsed = parseApiError(error);
 
       if (parsed.fields) {

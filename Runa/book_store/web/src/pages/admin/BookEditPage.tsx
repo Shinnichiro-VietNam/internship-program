@@ -10,6 +10,7 @@ import { Book } from '../../models/Book';
 import type { ApiSuccess } from '../../types/api';
 import type { Book as BookType } from '../../types/book';
 import { BookForm, type BookFormValues } from './BookForm';
+import axios from 'axios';
 
 export function BookEditPage() {
   const { id } = useParams();
@@ -69,6 +70,11 @@ export function BookEditPage() {
       setBook(response.data);
       setSaved(true);
     } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 403) {
+        setFormError('You are not allowed to change books.');
+        return;
+      }
+
       const parsed = parseApiError(error);
 
       if (parsed.fields) {
