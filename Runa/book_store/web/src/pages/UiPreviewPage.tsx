@@ -15,6 +15,7 @@ import type { Book } from '../types/book';
 import { PageHeader } from '../components/admin/PageHeader';
 import { StatCard } from '../components/admin/StatCard';
 import { DataTable } from '../components/admin/DataTable';
+import { BookForm } from './admin/BookForm';
 
 const previewBooks: Book[] = [
   {
@@ -206,6 +207,20 @@ export function UiPreviewPage() {
             <td className="px-4 py-3 text-right">200000</td>
           </tr>
         </DataTable>
+
+        <BookForm
+          initialValues={{
+            title: '',
+            author: '',
+            price: '',
+            stock_qty: '',
+            published_year: '',
+          }}
+          submitLabel="Create book"
+          onSubmit={(values) => {
+            console.log(values);
+          }}
+        />
       </section>
     </>
   );

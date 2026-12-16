@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { ShopNow } from '../ShopNow';
+import { paths } from '../../../../constants/paths';
 
 export function SaleBanner() {
   return (
     <Link
-      to="/"
+      to={paths.home}
       className="mb-12 flex min-h-47.5 items-center overflow-hidden rounded-2xl bg-[#fdf3f1] px-9 py-7 text-ink no-underline"
     >
       <span>

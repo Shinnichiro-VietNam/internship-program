@@ -23,17 +23,17 @@ import { LinkedinIcon } from '../../components/icons/LinkedinIcon';
 import { useCartStore } from '../../stores/cartStore';
 import { getBookCover } from '../../helper/bookCover';
 import { BookCover } from '../../components/books/BookCover';
+import { STATUS, type Status } from '../../constants/status';
+import { paths } from '../../constants/paths';
 
 export function BookDetailPage() {
   const { id } = useParams();
   const [book, setBook] = useState<Book | null>(null);
-  const [status, setStatus] = useState<
-    'loading' | 'error' | 'notfound' | 'ready'
-  >('loading');
-  const [errorMessage, setErrorMessage] = useState('');
-  const [retryCount, setRetryCount] = useState(0);
+  const [status, setStatus] = useState<Status>(STATUS.LOADING);
+  const [errorMessage, setErrorMessage] = useState<string>('');
+  const [retryCount, setRetryCount] = useState<number>(0);
   const [tab, setTab] = useState<'description' | 'details'>('description');
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState<number>(1);
   const [related, setRelated] = useState<Book[]>([]);
   const add = useCartStore((s) => s.add);
   const openDrawer = useCartStore((s) => s.openDrawer);
@@ -43,12 +43,12 @@ export function BookDetailPage() {
     if (!id) return;
 
     const load = async () => {
-      setStatus('loading');
+      setStatus(STATUS.LOADING);
       try {
         const response = await BookModel.show<ApiSuccess<Book>>(id);
         const fetched = response.data;
         setBook(fetched);
-        setStatus('ready');
+        setStatus(STATUS.READY);
         window.scrollTo({ top: 0 });
 
         try {
@@ -66,27 +66,27 @@ export function BookDetailPage() {
         }
       } catch (error) {
         if (isNotFoundError(error)) {
-          setStatus('notfound');
+          setStatus(STATUS.NOTFOUND);
           return;
         }
         setErrorMessage(parseApiError(error).message);
-        setStatus('error');
+        setStatus(STATUS.ERROR);
       }
     };
 
     load();
   }, [id, retryCount]);
 
-  if (status === 'loading') {
+  if (status === STATUS.LOADING) {
     return <BookDetailSkeleton />;
   }
 
-  if (status === 'notfound') {
+  if (status === STATUS.NOTFOUND) {
     return (
       <EmptyState
         message="Book not found"
         action={
-          <Link to="/" className="text-accent no-underline">
+          <Link to={paths.home} className="text-accent no-underline">
             Home
           </Link>
         }
@@ -94,7 +94,7 @@ export function BookDetailPage() {
     );
   }
 
-  if (status === 'error') {
+  if (status === STATUS.ERROR) {
     return (
       <ErrorState
         message={errorMessage}
@@ -116,7 +116,9 @@ export function BookDetailPage() {
 
   return (
     <div className="page-container">
-      <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: book.title }]} />
+      <Breadcrumb
+        items={[{ label: 'Home', to: paths.home }, { label: book.title }]}
+      />
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl overflow-hidden border border-neutral-200 bg-white p-7.5 mx-auto w-full max-w-150">
           <BookCover src={src} className="rounded-none" />
@@ -199,11 +201,11 @@ export function BookDetailPage() {
                     </span>
                     Add to cart
                   </Button>
-                  {atMax ? (
+                  {atMax && (
                     <p className="mt-2 text-sm text-neutral-500">
                       Maximum in cart
                     </p>
-                  ) : null}
+                  )}
                 </div>
               </div>
               <button type="button" className="wishlist-button">
