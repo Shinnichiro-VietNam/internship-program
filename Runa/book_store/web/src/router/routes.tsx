@@ -15,6 +15,7 @@ import { BookEditPage } from '../pages/admin/BookEditPage';
 import { DashboardPage } from '../pages/admin/DashboardPage';
 import { BookCreatePage } from '../pages/admin/BookCreatePage';
 import { AdminLoginPage } from '../pages/admin/AdminLoginPage';
+import { AdminOrdersPage } from '../pages/admin/AdminOrdersPage';
 
 export const routes: RouteObject[] = [
   {
@@ -64,6 +65,7 @@ export const routes: RouteObject[] = [
           { path: 'books', element: <AdminBooksPage /> },
           { path: 'books/new', element: <BookCreatePage /> },
           { path: 'books/:id/edit', element: <BookEditPage /> },
+          { path: 'orders', element: <AdminOrdersPage /> },
         ],
       },
     ],
