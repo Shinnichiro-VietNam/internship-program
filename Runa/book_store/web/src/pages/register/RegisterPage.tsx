@@ -12,6 +12,7 @@ import { formErrorMessages } from '../../helper/formErrorMessages';
 import { Auth } from '../../models/Auth';
 import { useAuthStore } from '../../stores/authStore';
 import { parseApiError } from '../../helper/errors';
+import { paths } from '../../constants/paths';
 
 const validationSchema = Yup.object({
   name: Yup.string().required('Required'),
@@ -52,7 +53,7 @@ export function RegisterPage() {
             useAuthStore.getState().setToken(res.data.token);
             const me = await Auth.me();
             useAuthStore.getState().setUser(me.data);
-            navigate('/');
+            navigate(paths.home);
           } catch (err) {
             const parsed = parseApiError(err);
             if (parsed.fields) {
@@ -177,7 +178,7 @@ export function RegisterPage() {
             </Button>
             <p className="mt-[30px] text-center font-light">
               Already have an account?{' '}
-              <Link to="/login" className="text-accent">
+              <Link to={paths.login} className="text-accent">
                 Login
               </Link>
             </p>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { Book } from '../../../../types/book';
 import { BookCover } from '../../../../components/books/BookCover';
+import { paths } from '../../../../constants/paths';
 
 const rankColors = [
   'bg-[#d0d3e3]',
@@ -40,7 +41,7 @@ export function TopWeek({ books }: TopWeekProps) {
             </span>
             <span className="flex min-w-0 flex-col gap-1">
               <Link
-                to={`/books/${book.id}`}
+                to={paths.book(book.id)}
                 className="line-clamp-2 text-[15px] leading-[1.3] font-bold text-[#111] no-underline"
               >
                 {book.title}

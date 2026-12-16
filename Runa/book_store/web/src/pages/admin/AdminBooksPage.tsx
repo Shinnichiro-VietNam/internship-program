@@ -13,6 +13,8 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { ErrorState } from '../../components/ui/ErrorState';
 import { formatPrice } from '../../helper/format';
 import { parseApiError } from '../../helper/errors';
+import { paths } from '../../constants/paths';
+import { STATUS, type Status } from '../../constants/status';
 
 const columns = [
   { key: 'id', header: 'ID' },
@@ -29,19 +31,16 @@ export function AdminBooksPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const title = searchParams.get('title') ?? '';
   const page = Number(searchParams.get('page')) || 1;
-
+  const [status, setStatus] = useState<Status>(STATUS.LOADING);
   const [books, setBooks] = useState<BookType[]>([]);
-  const [status, setStatus] = useState<'loading' | 'empty' | 'error' | 'ready'>(
-    'loading',
-  );
-  const [errorMessage, setErrorMessage] = useState('');
-  const [lastPage, setLastPage] = useState(1);
-  const [total, setTotal] = useState(0);
-  const [retryCount, setRetryCount] = useState(0);
+  const [errorMessage, setErrorMessage] = useState<string>('');
+  const [lastPage, setLastPage] = useState<number>(1);
+  const [total, setTotal] = useState<number>(0);
+  const [retryCount, setRetryCount] = useState<number>(0);
 
   useEffect(() => {
     const load = async () => {
-      setStatus('loading');
+      setStatus(STATUS.LOADING);
       try {
         const response = await Book.index<ApiSuccess<BookListData>>({
           page,
@@ -52,10 +51,10 @@ export function AdminBooksPage() {
         setBooks(items);
         setLastPage(response.data.last_page);
         setTotal(response.data.total);
-        setStatus(items.length === 0 ? 'empty' : 'ready');
+        setStatus(items.length === 0 ? STATUS.EMPTY : STATUS.READY);
       } catch (error) {
         setErrorMessage(parseApiError(error).message);
-        setStatus('error');
+        setStatus(STATUS.ERROR);
       }
     };
 
@@ -95,7 +94,7 @@ export function AdminBooksPage() {
         title="Books"
         description="All books in the store"
         action={
-          <Link to="/admin/books/new">
+          <Link to={paths.adminBookNew}>
             <Button type="button" variant="secondary">
               Add book
             </Button>
@@ -123,23 +122,22 @@ export function AdminBooksPage() {
 
       <div className="mt-4">
         <DataTable columns={columns}>
-          {status === 'loading'
-            ? Array.from({ length: 5 }).map((_, i) => (
-                <tr key={i}>
-                  <td colSpan={6} className="px-4 py-3">
-                    <div className="h-4 animate-pulse rounded bg-neutral-200" />
-                  </td>
-                </tr>
-              ))
-            : null}
+          {status === STATUS.LOADING &&
+            Array.from({ length: 5 }).map((_, i) => (
+              <tr key={i}>
+                <td colSpan={6} className="px-4 py-3">
+                  <div className="h-4 animate-pulse rounded bg-neutral-200" />
+                </td>
+              </tr>
+            ))}
 
-          {status === 'empty' ? (
+          {status === STATUS.EMPTY && (
             <tr>
               <td colSpan={6} className="px-4 py-6">
                 <EmptyState
                   message="No books yet"
                   action={
-                    <Link to="/admin/books/new">
+                    <Link to={paths.adminBookNew}>
                       <Button type="button" variant="secondary">
                         Add book
                       </Button>
@@ -148,9 +146,9 @@ export function AdminBooksPage() {
                 />
               </td>
             </tr>
-          ) : null}
+          )}
 
-          {status === 'error' ? (
+          {status === STATUS.ERROR && (
             <tr>
               <td colSpan={6} className="px-4 py-6">
                 <ErrorState
@@ -159,53 +157,50 @@ export function AdminBooksPage() {
                 />
               </td>
             </tr>
-          ) : null}
+          )}
 
-          {status === 'ready'
-            ? books.map((book) => (
-                <tr key={book.id}>
-                  <td className="px-4 py-3 text-neutral-500">{book.id}</td>
-                  <td className="px-4 py-3">
-                    <div className="font-semibold">{book.title}</div>
-                    <div className="text-sm text-neutral-500">
-                      {book.author}
-                    </div>
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    {formatPrice(book.price)}
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-2">
-                      <StockBadge stockQty={book.stock_qty} />
-                      <span>{book.stock_qty}</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-3">{book.published_year ?? '—'}</td>
-                  <td className="px-4 py-3">
-                    <div className="flex gap-2">
-                      <Link to={`/admin/books/${book.id}/edit`}>
-                        <Button type="button" variant="secondary" size="sm">
-                          Edit
-                        </Button>
-                      </Link>
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        size="sm"
-                        disabled
-                        title="Week 8"
-                      >
-                        Delete
+          {status === STATUS.READY &&
+            books.map((book) => (
+              <tr key={book.id}>
+                <td className="px-4 py-3 text-neutral-500">{book.id}</td>
+                <td className="px-4 py-3">
+                  <div className="font-semibold">{book.title}</div>
+                  <div className="text-sm text-neutral-500">{book.author}</div>
+                </td>
+                <td className="px-4 py-3 text-right">
+                  {formatPrice(book.price)}
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-2">
+                    <StockBadge stockQty={book.stock_qty} />
+                    <span>{book.stock_qty}</span>
+                  </div>
+                </td>
+                <td className="px-4 py-3">{book.published_year ?? '—'}</td>
+                <td className="px-4 py-3">
+                  <div className="flex gap-2">
+                    <Link to={paths.adminBookEdit(book.id)}>
+                      <Button type="button" variant="secondary" size="sm">
+                        Edit
                       </Button>
-                    </div>
-                  </td>
-                </tr>
-              ))
-            : null}
+                    </Link>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      disabled
+                      title="Week 8"
+                    >
+                      Delete
+                    </Button>
+                  </div>
+                </td>
+              </tr>
+            ))}
         </DataTable>
       </div>
 
-      {status === 'ready' || status === 'empty' ? (
+      {(status === STATUS.READY || status === STATUS.EMPTY) && (
         <div className="mt-4 flex flex-col items-center gap-2">
           <p className="text-sm text-neutral-500">
             Showing {from}–{to} of {total}
@@ -216,7 +211,7 @@ export function AdminBooksPage() {
             onChange={changePage}
           />
         </div>
-      ) : null}
+      )}
     </div>
   );
 }
