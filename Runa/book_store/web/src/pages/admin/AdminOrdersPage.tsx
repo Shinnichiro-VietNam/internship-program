@@ -19,10 +19,10 @@ type InvoiceRow = {
 const SAMPLE_ORDERS: InvoiceRow[] = [
   {
     id: 1,
-    created_at: '2026-12-01T09:30:00',
+    created_at: '2026-12-01T10:10:10',
     status: 'paid',
-    total: 3200,
-    user: { id: 2, name: 'Hana Oka', email: 'hanako@example.com' },
+    total: 3000,
+    user: { id: 2, name: 'Hana Oka', email: 'hana@example.com' },
   },
   {
     id: 2,
