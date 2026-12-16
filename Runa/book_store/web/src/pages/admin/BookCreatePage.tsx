@@ -17,7 +17,7 @@ const emptyValues: BookFormValues = {
 export function BookCreatePage() {
   const navigate = useNavigate();
   const [formError, setFormError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
+  const [submitting, setSubmitting] = useState<boolean>(false);
 
   const handleSubmit = async (
     values: BookFormValues,
