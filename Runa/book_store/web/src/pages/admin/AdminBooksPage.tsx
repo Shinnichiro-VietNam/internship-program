@@ -13,6 +13,8 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { ErrorState } from '../../components/ui/ErrorState';
 import { formatPrice } from '../../helper/format';
 import { parseApiError } from '../../helper/errors';
+import { paths } from '../../constants/paths';
+import { STATUS, type Status } from '../../constants/status';
 
 const columns = [
   { key: 'id', header: 'ID' },
@@ -22,15 +24,6 @@ const columns = [
   { key: 'published', header: 'Published' },
   { key: 'actions', header: 'Actions' },
 ];
-
-const STATUS = {
-  LOADING: 'loading',
-  EMPTY: 'empty',
-  ERROR: 'error',
-  READY: 'ready',
-} as const;
-
-type Status = (typeof STATUS)[keyof typeof STATUS];
 
 const PER_PAGE = 15;
 
@@ -101,7 +94,7 @@ export function AdminBooksPage() {
         title="Books"
         description="All books in the store"
         action={
-          <Link to="/admin/books/new">
+          <Link to={paths.adminBookNew}>
             <Button type="button" variant="secondary">
               Add book
             </Button>
@@ -144,7 +137,7 @@ export function AdminBooksPage() {
                 <EmptyState
                   message="No books yet"
                   action={
-                    <Link to="/admin/books/new">
+                    <Link to={paths.adminBookNew}>
                       <Button type="button" variant="secondary">
                         Add book
                       </Button>
@@ -186,7 +179,7 @@ export function AdminBooksPage() {
                 <td className="px-4 py-3">{book.published_year ?? '—'}</td>
                 <td className="px-4 py-3">
                   <div className="flex gap-2">
-                    <Link to={`/admin/books/${book.id}/edit`}>
+                    <Link to={paths.adminBookEdit(book.id)}>
                       <Button type="button" variant="secondary" size="sm">
                         Edit
                       </Button>

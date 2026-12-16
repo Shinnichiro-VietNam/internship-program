@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Book } from '../../../../types/book';
+import { paths } from '../../../../constants/paths';
 
 type MostViewedProps = {
   books: Book[];
@@ -8,7 +9,7 @@ type MostViewedProps = {
 export function MostViewed({ books }: MostViewedProps) {
   return (
     <aside
-      className="rounded-[20px] bg-[#f7f7f7] px-6 py-7"
+      className="rounded-[20px] bg-tertiary] px-6 py-7"
       aria-label="Most Viewed"
     >
       <h2 className="m-0 mb-4.5 text-[22px] font-bold">Most Viewed</h2>
@@ -20,7 +21,7 @@ export function MostViewed({ books }: MostViewedProps) {
             </span>
             <span>
               <Link
-                to={`/books/${book.id}`}
+                to={paths.book(book.id)}
                 className="block text-[14px] leading-[1.3] font-bold text-ink no-underline"
               >
                 {book.title}

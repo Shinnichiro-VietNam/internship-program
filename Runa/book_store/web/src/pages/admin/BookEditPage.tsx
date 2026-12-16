@@ -10,15 +10,8 @@ import { Book } from '../../models/Book';
 import type { ApiSuccess } from '../../types/api';
 import type { Book as BookType } from '../../types/book';
 import { BookForm, type BookFormValues } from './BookForm';
-
-const STATUS = {
-  LOADING: 'loading',
-  ERROR: 'error',
-  NOTFOUND: 'notfound',
-  READY: 'ready',
-} as const;
-
-type Status = (typeof STATUS)[keyof typeof STATUS];
+import { paths } from '../../constants/paths';
+import { STATUS, type Status } from '../../constants/status';
 
 export function BookEditPage() {
   const { id } = useParams();
@@ -107,7 +100,7 @@ export function BookEditPage() {
       <EmptyState
         message="Book not found"
         action={
-          <Link to="/admin/books">
+          <Link to={paths.adminBooks}>
             <Button type="button" variant="secondary">
               Back to books
             </Button>

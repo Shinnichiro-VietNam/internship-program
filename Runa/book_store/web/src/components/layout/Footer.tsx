@@ -6,6 +6,7 @@ import { FooterFacebookIcon } from '../icons/FooterFacebookIcon';
 import { InstagramIcon } from '../icons/InstagramIcon';
 import { PinterestIconButton } from '../icons/PinterestIconButton';
 import { TwitterIcon } from '../icons/TwitterIcon';
+import { paths } from '../../constants/paths';
 
 const socials: { label: string; icon: ComponentType }[] = [
   { label: 'Facebook', icon: FooterFacebookIcon },
@@ -46,7 +47,7 @@ export function Footer() {
       <div className="px-7.5 pt-20 pb-17.5 max-[767px]:px-3.75 max-[767px]:pt-15 max-[767px]:pb-12.5">
         <div className="footer-columns mx-auto max-w-370">
           <div className="footer-brand">
-            <Link to="/" className="mb-8.75 inline-flex">
+            <Link to={paths.home} className="mb-8.75 inline-flex">
               <img src={footerLogo} alt="Bookory" className="h-auto w-37.5" />
             </Link>
             <p className="mb-5 text-lighter">
@@ -90,7 +91,7 @@ export function Footer() {
                 {items.map((item) => (
                   <li key={item}>
                     {item === 'Sign in/Join' ? (
-                      <Link to="/login">{item}</Link>
+                      <Link to={paths.login}>{item}</Link>
                     ) : (
                       <a href="#footer" onClick={stop}>
                         {item}

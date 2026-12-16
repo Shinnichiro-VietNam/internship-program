@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Input } from '../../components/forms/Input';
 import { FormError } from '../../components/forms/FormError';
 import { Button } from '../../components/ui/Button';
+import { paths } from '../../constants/paths';
 
 export type BookFormValues = {
   title: string;
@@ -92,7 +93,7 @@ export function BookForm({
         isSubmitting,
       }) => (
         <Form noValidate className="space-y-4">
-          {formError ? <FormError messages={[formError]} /> : null}
+          {formError && <FormError messages={[formError]} />}
 
           <div className="grid gap-4 md:grid-cols-2">
             <div className="md:col-span-2">
@@ -161,7 +162,7 @@ export function BookForm({
           </div>
 
           <div className="flex items-center gap-3">
-            <Link to="/admin/books">
+            <Link to={paths.adminBooks}>
               <Button type="button" variant="secondary">
                 Cancel
               </Button>

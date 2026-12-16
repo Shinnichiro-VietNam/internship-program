@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
+import { paths } from '../../constants/paths';
 
 type SidebarLinkProps = {
   to: string;
@@ -12,7 +13,7 @@ export function SidebarLink({ to, icon, label, onNavigate }: SidebarLinkProps) {
   return (
     <NavLink
       to={to}
-      end={to === '/admin'}
+      end={to === paths.admin}
       onClick={onNavigate}
       className={({ isActive }) =>
         [

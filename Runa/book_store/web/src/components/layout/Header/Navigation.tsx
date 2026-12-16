@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { ChevronIcon } from '../../icons/ChevronIcon';
+import { paths } from '../../../constants/paths';
 
 const pageItems = [
   'All Authors',
@@ -30,9 +31,9 @@ type MenuItem = {
 };
 
 const menu: MenuItem[] = [
-  { id: 'home', label: 'Home', to: '/', caret: false },
+  { id: 'home', label: 'Home', to: paths.home, caret: false },
   { id: 'shop', label: 'Shop', caret: false },
-  { id: 'cart', label: 'Cart', to: '/cart', caret: false },
+  { id: 'cart', label: 'Cart', to: paths.cart, caret: false },
   { id: 'vendor', label: 'Vendor', caret: false },
   { id: 'pages', label: 'Pages', caret: true },
   { id: 'blog', label: 'Blog', caret: false },

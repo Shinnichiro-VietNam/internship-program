@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { paths } from '../../constants/paths';
 
 type AuthLayoutProps = {
   title: string;
@@ -20,7 +21,7 @@ export function AuthLayout({ title, children }: AuthLayoutProps) {
               className="text-[12px] leading-3.75 font-normal tracking-wide uppercase"
             >
               <Link
-                to="/"
+                to={paths.home}
                 className="text-lighter transition-colors hover:text-text"
               >
                 Home

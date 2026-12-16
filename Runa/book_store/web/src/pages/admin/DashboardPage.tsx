@@ -5,6 +5,7 @@ import type { ApiSuccess } from '../../types/api';
 import type { BookListData } from '../../types/book';
 import { PageHeader } from '../../components/admin/PageHeader';
 import { StatCard } from '../../components/admin/StatCard';
+import { paths } from '../../constants/paths';
 
 export function DashboardPage() {
   const [bookTotal, setBookTotal] = useState<string>('—');
@@ -52,7 +53,7 @@ export function DashboardPage() {
         <ul className="mt-3 list-none space-y-2 p-0">
           <li>
             <Link
-              to="/admin/books/new"
+              to={paths.adminBookNew}
               className="text-accent no-underline hover:underline"
             >
               Add a book
@@ -60,14 +61,17 @@ export function DashboardPage() {
           </li>
           <li>
             <Link
-              to="/admin/books"
+              to={paths.adminBooks}
               className="text-accent no-underline hover:underline"
             >
               Manage books
             </Link>
           </li>
           <li>
-            <Link to="/" className="text-accent no-underline hover:underline">
+            <Link
+              to={paths.home}
+              className="text-accent no-underline hover:underline"
+            >
               View store
             </Link>
           </li>

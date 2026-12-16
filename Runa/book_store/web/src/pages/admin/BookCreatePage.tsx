@@ -5,6 +5,7 @@ import { PageHeader } from '../../components/admin/PageHeader';
 import { parseApiError } from '../../helper/errors';
 import { Book } from '../../models/Book';
 import { BookForm, type BookFormValues } from './BookForm';
+import { paths } from '../../constants/paths';
 
 const emptyValues: BookFormValues = {
   title: '',
@@ -37,7 +38,7 @@ export function BookCreatePage() {
 
     try {
       await Book.store(payload);
-      navigate('/admin/books');
+      navigate(paths.adminBooks);
     } catch (error) {
       const parsed = parseApiError(error);
 
