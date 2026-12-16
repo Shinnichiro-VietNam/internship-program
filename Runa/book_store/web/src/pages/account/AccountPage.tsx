@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { Auth } from '../../models/Auth';
 import { useAuthStore } from '../../stores/authStore';
+import { paths } from '../../constants/paths';
 
 export function AccountPage() {
   const navigate = useNavigate();
@@ -36,7 +37,7 @@ export function AccountPage() {
     } finally {
       useAuthStore.getState().setToken(null);
       useAuthStore.getState().setUser(null);
-      navigate('/login');
+      navigate(paths.login);
     }
   };
 

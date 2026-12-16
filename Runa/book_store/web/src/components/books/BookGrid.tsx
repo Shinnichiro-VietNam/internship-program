@@ -4,10 +4,11 @@ import { BookCard } from './BookCard';
 import { BookCardSkeleton } from './BookCardSkeleton';
 import { EmptyState } from '../ui/EmptyState';
 import { ErrorState } from '../ui/ErrorState';
+import { STATUS, type Status } from '../../constants/status';
 
 type BookGridProps = {
   books: Book[];
-  status: 'loading' | 'error' | 'empty' | 'ready';
+  status: Status;
   errorMessage: string;
   onRetry: () => void;
   emptyMessage?: string;
@@ -22,7 +23,7 @@ export function BookGrid({
   emptyMessage,
   emptyAction,
 }: BookGridProps) {
-  if (status === 'loading') {
+  if (status === STATUS.LOADING) {
     return (
       <div className="grid grid-cols-2 gap-6 md:grid-cols-3 xl:grid-cols-5">
         {Array.from({ length: 8 }, (_, index) => (
@@ -32,11 +33,11 @@ export function BookGrid({
     );
   }
 
-  if (status === 'error') {
+  if (status === STATUS.ERROR) {
     return <ErrorState message={errorMessage} onRetry={onRetry} />;
   }
 
-  if (status === 'empty') {
+  if (status === STATUS.EMPTY) {
     return (
       <EmptyState
         message={emptyMessage ?? 'No books found.'}

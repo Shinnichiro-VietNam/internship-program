@@ -5,6 +5,7 @@ import { CartLine } from '../../components/cart/CartLine';
 import { CartTotals } from '../../components/cart/CartTotals';
 import { useCartStore } from '../../stores/cartStore';
 import { EmptyCartIcon } from '../../components/icons/EmptyCartIcon';
+import { paths } from '../../constants/paths';
 
 export function CartPage() {
   const lines = useCartStore((s) => s.lines);
@@ -16,7 +17,9 @@ export function CartPage() {
           <h1 className="mb-2.5 text-[40px] font-semibold text-ink lg:mb-0 lg:text-[64px]">
             Cart
           </h1>
-          <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Cart' }]} />
+          <Breadcrumb
+            items={[{ label: 'Home', to: paths.home }, { label: 'Cart' }]}
+          />
         </section>
       </div>
 
@@ -29,7 +32,7 @@ export function CartPage() {
                 Your cart is currently empty.
               </p>
             </div>
-            <Link to="/" className="inline-block no-underline">
+            <Link to={paths.home} className="inline-block no-underline">
               <Button variant="primary" size="lg">
                 Return to shop
               </Button>
@@ -65,7 +68,7 @@ export function CartPage() {
                 </table>
               </div>
               <Link
-                to="/"
+                to={paths.home}
                 className="mt-6 inline-block text-accent no-underline hover:underline"
               >
                 Continue shopping

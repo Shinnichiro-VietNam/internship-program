@@ -4,9 +4,10 @@ import { Auth } from '../../models/Auth';
 import { useAuthStore } from '../../stores/authStore';
 import { Button } from '../ui/Button';
 import { SidebarLink } from './SidebarLink';
+import { paths } from '../../constants/paths';
 
 export function AdminLayout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const user = useAuthStore((s) => s.user);
   const token = useAuthStore((s) => s.token);
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ export function AdminLayout() {
     } finally {
       useAuthStore.getState().setToken(null);
       useAuthStore.getState().setUser(null);
-      navigate('/login');
+      navigate(paths.login);
     }
   };
 
@@ -68,7 +69,7 @@ export function AdminLayout() {
       >
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-4">
           <Link
-            to="/admin"
+            to={paths.admin}
             className="font-semibold text-white no-underline"
             onClick={closeSidebar}
           >
@@ -86,13 +87,13 @@ export function AdminLayout() {
 
         <nav className="flex flex-col gap-1 p-3">
           <SidebarLink
-            to="/admin"
+            to={paths.admin}
             label="Dashboard"
             icon={<span aria-hidden="true">▣</span>}
             onNavigate={closeSidebar}
           />
           <SidebarLink
-            to="/admin/books"
+            to={paths.adminBooks}
             label="Books"
             icon={<span aria-hidden="true">☰</span>}
             onNavigate={closeSidebar}
@@ -122,7 +123,10 @@ export function AdminLayout() {
           </div>
 
           <div className="flex items-center gap-4 text-sm">
-            <Link to="/" className="text-ink no-underline hover:text-accent">
+            <Link
+              to={paths.home}
+              className="text-ink no-underline hover:text-accent"
+            >
               View store
             </Link>
             <span className="text-text">{user?.name}</span>
