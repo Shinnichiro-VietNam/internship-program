@@ -109,9 +109,9 @@ export function MainHeader() {
             aria-label={user ? user.name : 'Login'}
           >
             {user ? <UserAvatar /> : <UserIcon />}
-            {user ? <span className="text-[14px]">{user.name}</span> : null}
+            {user != null && <span className="text-[14px]">{user.name}</span>}
           </Link>
-          {user ? (
+          {user != null && (
             <Link
               to="/admin"
               className="header-admin inline-flex items-center gap-2 hover:text-accent"
@@ -119,7 +119,7 @@ export function MainHeader() {
             >
               Admin
             </Link>
-          ) : null}
+          )}
           <span
             className="header-wish inline-flex hover:text-accent"
             aria-hidden="true"
@@ -136,7 +136,7 @@ export function MainHeader() {
             onClick={openDrawer}
           >
             <CartIcon />
-            {count > 0 ? <CountBadge count={count} /> : null}
+            {count > 0 && <CountBadge count={count} />}
           </button>
         </div>
       </div>
