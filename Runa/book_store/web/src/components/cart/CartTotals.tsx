@@ -3,6 +3,7 @@ import { Button } from '../ui/Button';
 import { formatPrice } from '../../helper/format';
 import { useAuthStore } from '../../stores/authStore';
 import { useCartStore, subtotal } from '../../stores/cartStore';
+import { paths } from '../../constants/paths';
 
 export function CartTotals() {
   const lines = useCartStore((s) => s.lines);
@@ -36,7 +37,7 @@ export function CartTotals() {
         </>
       ) : (
         <Link
-          to="/login"
+          to={paths.login}
           className="block text-center text-accent no-underline"
         >
           Log in to checkout

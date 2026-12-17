@@ -11,11 +11,11 @@ export function PageHeader({ title, description, action }: PageHeaderProps) {
     <div className="flex">
       <div>
         <h1 className="m-0 text-2xl font-semibold">{title}</h1>
-        {description ? (
+        {description && (
           <p className="mt-1 text-sm opacity-70">{description}</p>
-        ) : null}
+        )}
       </div>
-      {action ? <div className="ml-auto">{action}</div> : null}
+      {action && <div className="ml-auto">{action}</div>}
     </div>
   );
 }

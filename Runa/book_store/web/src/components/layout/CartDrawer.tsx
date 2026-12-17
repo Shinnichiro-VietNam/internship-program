@@ -6,6 +6,7 @@ import { useAuthStore } from '../../stores/authStore';
 import { useCartStore, subtotal } from '../../stores/cartStore';
 import { getBookCover } from '../../helper/bookCover';
 import { BookCover } from '../books/BookCover';
+import { paths } from '../../constants/paths';
 
 export function CartDrawer() {
   const lines = useCartStore((s) => s.lines);
@@ -83,7 +84,7 @@ export function CartDrawer() {
                     </div>
                     <div className="min-w-0 flex-1 pr-6">
                       <Link
-                        to={`/books/${line.bookId}`}
+                        to={paths.book(line.bookId)}
                         className="block truncate font-semibold text-ink no-underline hover:text-accent"
                         onClick={closeDrawer}
                       >
@@ -119,7 +120,7 @@ export function CartDrawer() {
             </div>
 
             <Link
-              to="/cart"
+              to={paths.cart}
               className="block no-underline"
               onClick={closeDrawer}
             >
@@ -140,7 +141,7 @@ export function CartDrawer() {
                 </Button>
               ) : (
                 <Link
-                  to="/login"
+                  to={paths.login}
                   className="block text-center text-accent no-underline"
                   onClick={closeDrawer}
                 >

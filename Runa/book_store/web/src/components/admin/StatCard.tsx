@@ -19,7 +19,7 @@ export function StatCard({
 
       <p className="mt-2 text-2xl font-semibold text-white">{value}</p>
 
-      {hint ? <p className="mt-1 text-sm text-white/45">{hint}</p> : null}
+      {hint && <p className="mt-1 text-sm text-white/45">{hint}</p>}
     </div>
   );
 }

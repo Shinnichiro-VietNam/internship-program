@@ -11,6 +11,8 @@ import { Book as BookModel } from '../../models/Book';
 import type { ApiSuccess } from '../../types/api';
 import type { Book, BookListData } from '../../types/book';
 import { parseApiError } from '../../helper/errors';
+import { STATUS, type Status } from '../../constants/status';
+import { paths } from '../../constants/paths';
 
 export function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -18,17 +20,15 @@ export function HomePage() {
   const page = Number(searchParams.get('page')) || 1;
 
   const [books, setBooks] = useState<Book[]>([]);
-  const [status, setStatus] = useState<'loading' | 'empty' | 'error' | 'ready'>(
-    'loading',
-  );
-  const [errorMessage, setErrorMessage] = useState('');
-  const [lastPage, setLastPage] = useState(1);
-  const [total, setTotal] = useState(0);
-  const [retryCount, setRetryCount] = useState(0);
+  const [status, setStatus] = useState<Status>(STATUS.LOADING);
+  const [errorMessage, setErrorMessage] = useState<string>('');
+  const [lastPage, setLastPage] = useState<number>(1);
+  const [total, setTotal] = useState<number>(0);
+  const [retryCount, setRetryCount] = useState<number>(0);
 
   useEffect(() => {
     const load = async () => {
-      setStatus('loading');
+      setStatus(STATUS.LOADING);
       try {
         const response = await BookModel.index<ApiSuccess<BookListData>>({
           page,
@@ -39,10 +39,10 @@ export function HomePage() {
         setBooks(items);
         setLastPage(response.data.last_page);
         setTotal(response.data.total);
-        setStatus(items.length === 0 ? 'empty' : 'ready');
+        setStatus(items.length === 0 ? STATUS.EMPTY : STATUS.READY);
       } catch (error) {
         setErrorMessage(parseApiError(error).message);
-        setStatus('error');
+        setStatus(STATUS.ERROR);
       }
     };
 
@@ -65,7 +65,7 @@ export function HomePage() {
             title={title ? `${total} results for “${title}”` : 'Popular Books'}
             action={
               title ? (
-                <Link to="/" className="ml-6 text-accent no-underline">
+                <Link to={paths.home} className="ml-6 text-accent no-underline">
                   Clear
                 </Link>
               ) : undefined
@@ -81,7 +81,7 @@ export function HomePage() {
             }
             emptyAction={
               title ? undefined : (
-                <Link to="/" className="text-accent no-underline">
+                <Link to={paths.home} className="text-accent no-underline">
                   Home
                 </Link>
               )

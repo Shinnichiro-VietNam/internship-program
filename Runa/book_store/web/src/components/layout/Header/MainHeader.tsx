@@ -15,7 +15,7 @@ import { Input } from '../../forms/Input';
 import { CountBadge } from './CountBadge';
 import { UserAvatar } from './UserAvatar';
 import { useCartStore, itemCount } from '../../../stores/cartStore';
-
+import { paths } from '../../../constants/paths';
 export function MainHeader() {
   const token = useAuthStore((s) => s.token);
   const user = useAuthStore((s) => s.user);
@@ -32,9 +32,9 @@ export function MainHeader() {
     const value = String(form.get('title') ?? '').trim();
 
     if (value) {
-      navigate(`/?title=${encodeURIComponent(value)}`);
+      navigate(`${paths.home}?title=${encodeURIComponent(value)}`);
     } else {
-      navigate('/');
+      navigate(paths.home);
     }
   }
 
@@ -63,7 +63,7 @@ export function MainHeader() {
     <div className="relative z-20 border-b border-border">
       <div className="header-row flex min-h-28.5 items-center">
         <div className="header-logo-col flex shrink-0 items-center">
-          <Link to="/" className="inline-flex items-center">
+          <Link to={paths.home} className="inline-flex items-center">
             <img src={bookoryLogo} alt="Bookory" className="h-auto w-37.5" />
           </Link>
         </div>
@@ -104,22 +104,22 @@ export function MainHeader() {
         </form>
         <div className="header-tools ml-auto flex items-center text-ink">
           <Link
-            to={user ? '/account' : '/login'}
+            to={user ? paths.account : paths.login}
             className="header-account inline-flex items-center gap-2 hover:text-accent"
             aria-label={user ? user.name : 'Login'}
           >
             {user ? <UserAvatar /> : <UserIcon />}
-            {user ? <span className="text-[14px]">{user.name}</span> : null}
+            {user && <span className="text-[14px]">{user.name}</span>}
           </Link>
-          {user?.role === 'admin' ? (
+          {user?.role === 'admin' && (
             <Link
-              to="/admin"
+              to={paths.admin}
               className="header-admin inline-flex items-center gap-2 hover:text-accent"
               aria-label="Admin"
             >
               Admin
             </Link>
-          ) : null}
+          )}
           <span
             className="header-wish inline-flex hover:text-accent"
             aria-hidden="true"
@@ -136,7 +136,7 @@ export function MainHeader() {
             onClick={openDrawer}
           >
             <CartIcon />
-            {count > 0 ? <CountBadge count={count} /> : null}
+            {count > 0 && <CountBadge count={count} />}
           </button>
         </div>
       </div>

@@ -4,6 +4,7 @@ import { StockBadge } from '../ui/StockBadge';
 import { formatPrice } from '../../helper/format';
 import { getBookCover } from '../../helper/bookCover';
 import { BookCover } from '../books/BookCover';
+import { paths } from '../../constants/paths';
 import {
   useCartStore,
   type CartLine as CartLineType,
@@ -39,7 +40,7 @@ export function CartLine({ line }: Props) {
           </div>
           <div className="min-w-0">
             <Link
-              to={`/books/${line.bookId}`}
+              to={paths.book(line.bookId)}
               className="font-semibold text-ink no-underline hover:text-accent"
             >
               {line.title}
