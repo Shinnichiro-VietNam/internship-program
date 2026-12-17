@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { paths } from '../../../../constants/paths';
 import bannerOff from '../../../../assets/images/h3_banner1.jpg';
 import bannerFiction from '../../../../assets/images/h3_banner2.jpg';
 import bannerKids from '../../../../assets/images/h3_banner3.jpg';
@@ -24,7 +25,7 @@ export function PromoCards() {
   return (
     <div className="promo-grid">
       <Link
-        to="/"
+        to={paths.home}
         className="promo-card promo-card-tall promo-card-bottom"
         style={{ background: '#eef6fb' }}
       >
@@ -33,7 +34,7 @@ export function PromoCards() {
       </Link>
 
       <Link
-        to="/"
+        to={paths.home}
         className="promo-card promo-card-wide promo-card-top"
         style={{ background: '#e7f3ef' }}
       >
@@ -45,7 +46,7 @@ export function PromoCards() {
       </Link>
 
       <Link
-        to="/"
+        to={paths.home}
         className="promo-card promo-card-tall promo-card-top"
         style={{ background: '#fdecee' }}
       >

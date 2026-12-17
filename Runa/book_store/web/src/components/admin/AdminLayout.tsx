@@ -4,10 +4,11 @@ import { Auth } from '../../models/Auth';
 import { useAuthStore } from '../../stores/authStore';
 import { SidebarLink } from './SidebarLink';
 import authLogo from '../../assets/icons/auth-logo.svg';
+import { paths } from '../../constants/paths';
 
 export function AdminLayout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const user = useAuthStore((s) => s.user);
   const token = useAuthStore((s) => s.token);
@@ -66,7 +67,7 @@ export function AdminLayout() {
     } finally {
       useAuthStore.getState().setToken(null);
       useAuthStore.getState().setUser(null);
-      navigate('/admin/login');
+      navigate(paths.adminLogin);
     }
   };
 
@@ -89,7 +90,7 @@ export function AdminLayout() {
         aria-label="Admin"
       >
         <div className="flex h-16 shrink-0 items-center justify-between px-4">
-          <Link to="/admin" className="no-underline" onClick={closeSidebar}>
+          <Link to={paths.admin} className="no-underline" onClick={closeSidebar}>
             <img src={authLogo} alt="TailAdmin" className="h-8 w-auto" />
           </Link>
           <button
@@ -107,13 +108,13 @@ export function AdminLayout() {
         </p>
         <nav className="flex flex-col gap-1 p-3">
           <SidebarLink
-            to="/admin"
+            to={paths.admin}
             label="Dashboard"
             icon={<span aria-hidden="true">▣</span>}
             onNavigate={closeSidebar}
           />
           <SidebarLink
-            to="/admin/books"
+            to={paths.adminBooks}
             label="Books"
             icon={<span aria-hidden="true">☰</span>}
             onNavigate={closeSidebar}
@@ -169,7 +170,7 @@ export function AdminLayout() {
               </svg>
             </button>
 
-            {menuOpen ? (
+            {menuOpen && (
               <div
                 role="menu"
                 className="absolute top-full right-0 z-50 mt-3 w-72 rounded-2xl border border-white/10 bg-[#1c2434] p-3 shadow-xl"
@@ -193,7 +194,7 @@ export function AdminLayout() {
                 </div>
                 <div className="my-2 h-px bg-white/10" />
                 <Link
-                  to="/"
+                  to={paths.home}
                   role="menuitem"
                   className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white/80 no-underline hover:bg-white/5"
                   onClick={() => setMenuOpen(false)}
@@ -211,7 +212,7 @@ export function AdminLayout() {
                   Sign out
                 </button>
               </div>
-            ) : null}
+            )}
           </div>
         </header>
 

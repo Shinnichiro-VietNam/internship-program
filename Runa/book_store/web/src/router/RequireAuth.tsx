@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { Auth } from '../models/Auth';
 import { useAuthStore } from '../stores/authStore';
+import { paths } from '../constants/paths';
 
 type RequireAuthProps = {
   redirectTo?: string;
@@ -9,7 +10,7 @@ type RequireAuthProps = {
 };
 
 export function RequireAuth({
-  redirectTo = '/login',
+  redirectTo = paths.login,
   requireAdmin = false,
 }: RequireAuthProps) {
   const token = useAuthStore((s) => s.token);
@@ -52,7 +53,7 @@ export function RequireAuth({
     }
 
     if (!user || user.role !== 'admin') {
-      return <Navigate to="/" replace />;
+      return <Navigate to={paths.home} replace />;
     }
   }
 

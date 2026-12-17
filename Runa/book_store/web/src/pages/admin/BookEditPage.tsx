@@ -10,35 +10,35 @@ import type { ApiSuccess } from '../../types/api';
 import type { Book as BookType } from '../../types/book';
 import { BookForm, type BookFormValues } from './BookForm';
 import axios from 'axios';
+import { paths } from '../../constants/paths';
+import { STATUS, type Status } from '../../constants/status';
 
 export function BookEditPage() {
   const { id } = useParams();
   const [book, setBook] = useState<BookType | null>(null);
-  const [status, setStatus] = useState<
-    'loading' | 'error' | 'notfound' | 'ready'
-  >('loading');
-  const [errorMessage, setErrorMessage] = useState('');
-  const [retryCount, setRetryCount] = useState(0);
+  const [status, setStatus] = useState<Status>(STATUS.LOADING);
+  const [errorMessage, setErrorMessage] = useState<string>('');
+  const [retryCount, setRetryCount] = useState<number>(0);
   const [formError, setFormError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [saved, setSaved] = useState<boolean>(false);
 
   useEffect(() => {
     if (!id) return;
 
     const load = async () => {
-      setStatus('loading');
+      setStatus(STATUS.LOADING);
       try {
         const response = await Book.show<ApiSuccess<BookType>>(id);
         setBook(response.data);
-        setStatus('ready');
+        setStatus(STATUS.READY);
       } catch (error) {
         if (isNotFoundError(error)) {
-          setStatus('notfound');
+          setStatus(STATUS.NOTFOUND);
           return;
         }
         setErrorMessage(parseApiError(error).message);
-        setStatus('error');
+        setStatus(STATUS.ERROR);
       }
     };
 
@@ -90,7 +90,7 @@ export function BookEditPage() {
     }
   };
 
-  if (status === 'loading') {
+  if (status === STATUS.LOADING) {
     return (
       <div className="animate-pulse space-y-4">
         <div className="h-8 w-48 rounded bg-neutral-200" />
@@ -100,12 +100,12 @@ export function BookEditPage() {
     );
   }
 
-  if (status === 'notfound') {
+  if (status === STATUS.NOTFOUND) {
     return (
       <EmptyState
         message="Book not found"
         action={
-          <Link to="/admin/books">
+          <Link to={paths.adminBooks}>
             <Button type="button" variant="secondary">
               Back to books
             </Button>
@@ -115,7 +115,7 @@ export function BookEditPage() {
     );
   }
 
-  if (status === 'error') {
+  if (status === STATUS.ERROR) {
     return (
       <ErrorState
         message={errorMessage}
@@ -139,13 +139,13 @@ export function BookEditPage() {
       <div className="mb-5 flex items-center justify-between gap-4">
         <h1 className="m-0 text-2xl font-semibold text-white">Edit book</h1>
         <p className="m-0 text-sm text-white/50">
-          <Link to="/admin" className="text-white/50 no-underline hover:text-white">
+          <Link to={paths.admin} className="text-white/50 no-underline hover:text-white">
             Home
           </Link>
           <span className="mx-2" aria-hidden="true">
             ›
           </span>
-          <Link to="/admin/books" className="text-white/50 no-underline hover:text-white">
+          <Link to={paths.adminBooks} className="text-white/50 no-underline hover:text-white">
             Books
           </Link>
           <span className="mx-2" aria-hidden="true">
@@ -155,9 +155,9 @@ export function BookEditPage() {
         </p>
       </div>
 
-      {saved ? (
+      {saved && (
         <p className="mb-4 text-sm font-medium text-emerald-400">Saved</p>
-      ) : null}
+      )}
 
       <div>
         <BookForm

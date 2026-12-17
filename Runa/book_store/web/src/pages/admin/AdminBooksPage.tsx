@@ -13,6 +13,8 @@ import { ErrorState } from '../../components/ui/ErrorState';
 import { formatPrice } from '../../helper/format';
 import { parseApiError } from '../../helper/errors';
 import axios from 'axios';
+import { paths } from '../../constants/paths';
+import { STATUS, type Status } from '../../constants/status';
 
 const columns = [
   { key: 'id', header: 'ID' },
@@ -29,19 +31,16 @@ export function AdminBooksPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const title = searchParams.get('title') ?? '';
   const page = Number(searchParams.get('page')) || 1;
-
+  const [status, setStatus] = useState<Status>(STATUS.LOADING);
   const [books, setBooks] = useState<BookType[]>([]);
-  const [status, setStatus] = useState<'loading' | 'empty' | 'error' | 'ready'>(
-    'loading',
-  );
-  const [errorMessage, setErrorMessage] = useState('');
-  const [lastPage, setLastPage] = useState(1);
-  const [total, setTotal] = useState(0);
-  const [retryCount, setRetryCount] = useState(0);
+  const [errorMessage, setErrorMessage] = useState<string>('');
+  const [lastPage, setLastPage] = useState<number>(1);
+  const [total, setTotal] = useState<number>(0);
+  const [retryCount, setRetryCount] = useState<number>(0);
 
   useEffect(() => {
     const load = async () => {
-      setStatus('loading');
+      setStatus(STATUS.LOADING);
       try {
         const response = await Book.index<ApiSuccess<BookListData>>({
           page,
@@ -52,10 +51,10 @@ export function AdminBooksPage() {
         setBooks(items);
         setLastPage(response.data.last_page);
         setTotal(response.data.total);
-        setStatus(items.length === 0 ? 'empty' : 'ready');
+        setStatus(items.length === 0 ? STATUS.EMPTY : STATUS.READY);
       } catch (error) {
         setErrorMessage(parseApiError(error).message);
-        setStatus('error');
+        setStatus(STATUS.ERROR);
       }
     };
 
@@ -102,7 +101,7 @@ export function AdminBooksPage() {
       } else {
         setErrorMessage(parseApiError(error).message);
       }
-      setStatus('error');
+      setStatus(STATUS.ERROR);
     }
   }
 
@@ -111,7 +110,7 @@ export function AdminBooksPage() {
       <div className="mb-5 flex items-center justify-between gap-4">
         <h1 className="m-0 text-2xl font-semibold text-white">Books</h1>
         <p className="m-0 text-sm text-white/50">
-          <Link to="/admin" className="text-white/50 no-underline hover:text-white">
+          <Link to={paths.admin} className="text-white/50 no-underline hover:text-white">
             Home
           </Link>
           <span className="mx-2" aria-hidden="true">
@@ -127,7 +126,7 @@ export function AdminBooksPage() {
             <h2 className="m-0 text-lg font-semibold text-white">Books</h2>
             <p className="mt-1 text-sm text-white/50">All books in the store</p>
           </div>
-          <Link to="/admin/books/new" className="no-underline">
+          <Link to={paths.adminBookNew} className="no-underline">
             <Button type="button" className="admin-add-button">
               + Add book
             </Button>
@@ -161,23 +160,22 @@ export function AdminBooksPage() {
 
         <div className="mt-4">
           <DataTable columns={columns}>
-            {status === 'loading'
-              ? Array.from({ length: 5 }).map((_, i) => (
-                  <tr key={i}>
-                    <td colSpan={6} className="px-4 py-3">
-                      <div className="h-4 animate-pulse rounded bg-white/10" />
-                    </td>
-                  </tr>
-                ))
-              : null}
+            {status === STATUS.LOADING &&
+              Array.from({ length: 5 }).map((_, i) => (
+                <tr key={i}>
+                  <td colSpan={6} className="px-4 py-3">
+                    <div className="h-4 animate-pulse rounded bg-white/10" />
+                  </td>
+                </tr>
+              ))}
 
-            {status === 'empty' ? (
+            {status === STATUS.EMPTY && (
               <tr>
                 <td colSpan={6} className="px-4 py-6">
                   <EmptyState
                     message="No books yet"
                     action={
-                      <Link to="/admin/books/new" className="no-underline">
+                      <Link to={paths.adminBookNew} className="no-underline">
                         <Button
                           type="button"
                           className="admin-add-button"
@@ -189,9 +187,9 @@ export function AdminBooksPage() {
                   />
                 </td>
               </tr>
-            ) : null}
+            )}
 
-            {status === 'error' ? (
+            {status === STATUS.ERROR && (
               <tr>
                 <td colSpan={6} className="px-4 py-6">
                   <ErrorState
@@ -200,10 +198,10 @@ export function AdminBooksPage() {
                   />
                 </td>
               </tr>
-            ) : null}
+            )}
 
-            {status === 'ready'
-              ? books.map((book) => (
+            {status === STATUS.READY &&
+              books.map((book) => (
                   <tr key={book.id}>
                     <td className="px-4 py-3 text-white/50">{book.id}</td>
                     <td className="px-4 py-3">
@@ -226,12 +224,11 @@ export function AdminBooksPage() {
                       <BookRowMenu book={book} onDelete={handleDelete} />
                     </td>
                   </tr>
-                ))
-              : null}
+                ))}
           </DataTable>
         </div>
 
-        {total > 0 && (status === 'ready' || status === 'empty') ? (
+        {total > 0 && (status === STATUS.READY || status === STATUS.EMPTY) && (
           <div className="mt-5 flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="m-0 text-sm text-white/50">
               Showing {from} to {to} of {total}
@@ -243,7 +240,7 @@ export function AdminBooksPage() {
               onChange={changePage}
             />
           </div>
-        ) : null}
+        )}
       </section>
     </div>
   );
@@ -256,7 +253,7 @@ function BookRowMenu({
   book: BookType;
   onDelete: (book: BookType) => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<boolean>(false);
   const [pos, setPos] = useState({ top: 0, left: 0 });
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -297,14 +294,14 @@ function BookRowMenu({
           <circle cx="12.8" cy="8" r="1.3" />
         </svg>
       </button>
-      {open ? (
+      {open && (
         <div
           role="menu"
           className="fixed z-50 w-44 rounded-xl border border-white/10 bg-[#1c2434] py-2 shadow-xl"
           style={{ top: pos.top, left: pos.left }}
         >
           <Link
-            to={`/admin/books/${book.id}/edit`}
+            to={paths.adminBookEdit(book.id)}
             role="menuitem"
             className="block px-4 py-2.5 text-sm text-white no-underline hover:bg-white/5"
             onClick={() => setOpen(false)}
@@ -325,7 +322,7 @@ function BookRowMenu({
             Delete
           </button>
         </div>
-      ) : null}
+      )}
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Input } from '../../components/forms/Input';
 import { FormError } from '../../components/forms/FormError';
 import { Button } from '../../components/ui/Button';
+import { paths } from '../../constants/paths';
 
 export type BookFormValues = {
   title: string;
@@ -92,7 +93,7 @@ export function BookForm({
         isSubmitting,
       }) => (
         <Form noValidate className="admin-book-form space-y-5">
-          {formError ? <FormError messages={[formError]} /> : null}
+          {formError && <FormError messages={[formError]} />}
 
           <section className="rounded-2xl border border-white/10 bg-[#1c2434] p-5 md:p-6">
             <h2 className="m-0 text-base font-semibold text-white">Book details</h2>
@@ -158,7 +159,7 @@ export function BookForm({
           </section>
 
           <div className="flex items-center justify-end gap-3 pt-2">
-            <Link to="/admin/books">
+            <Link to={paths.adminBooks}>
               <Button type="button" variant="secondary" className="admin-form-button admin-form-cancel">
                 Cancel
               </Button>

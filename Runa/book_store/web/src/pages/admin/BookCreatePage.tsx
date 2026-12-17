@@ -5,6 +5,7 @@ import { parseApiError } from '../../helper/errors';
 import { Book } from '../../models/Book';
 import { BookForm, type BookFormValues } from './BookForm';
 import axios from 'axios';
+import { paths } from '../../constants/paths';
 
 const emptyValues: BookFormValues = {
   title: '',
@@ -17,7 +18,7 @@ const emptyValues: BookFormValues = {
 export function BookCreatePage() {
   const navigate = useNavigate();
   const [formError, setFormError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
+  const [submitting, setSubmitting] = useState<boolean>(false);
 
   const handleSubmit = async (
     values: BookFormValues,
@@ -37,7 +38,7 @@ export function BookCreatePage() {
 
     try {
       await Book.store(payload);
-      navigate('/admin/books');
+      navigate(paths.adminBooks);
     } catch (error) {
       if (axios.isAxiosError(error) && error.response?.status === 403) {
         setFormError('You are not allowed to change books.');
@@ -65,13 +66,13 @@ export function BookCreatePage() {
       <div className="mb-5 flex items-center justify-between gap-4">
         <h1 className="m-0 text-2xl font-semibold text-white">Add book</h1>
         <p className="m-0 text-sm text-white/50">
-          <Link to="/admin" className="text-white/50 no-underline hover:text-white">
+          <Link to={paths.admin} className="text-white/50 no-underline hover:text-white">
             Home
           </Link>
           <span className="mx-2" aria-hidden="true">
             ›
           </span>
-          <Link to="/admin/books" className="text-white/50 no-underline hover:text-white">
+          <Link to={paths.adminBooks} className="text-white/50 no-underline hover:text-white">
             Books
           </Link>
           <span className="mx-2" aria-hidden="true">
