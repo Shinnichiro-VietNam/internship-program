@@ -19,7 +19,7 @@ export function TopBar() {
         <div className="flex min-w-0 items-center">
           <a
             href="#store"
-            className="mr-[33px] shrink-0 text-[12px] font-semibold underline hover:text-accent"
+            className="mr-8.25 shrink-0 text-[12px] font-semibold underline hover:text-accent"
             onClick={(event) => event.preventDefault()} //No link to store -> event stop
           >
             Find a Book Store
@@ -35,7 +35,7 @@ export function TopBar() {
             +1 840 - 841 25 69
           </a>
         </div>
-        <div className="flex shrink-0 items-center gap-[6px]">
+        <div className="flex shrink-0 items-center gap-1.5">
           {socials.map(({ label, icon: Icon }) => (
             <a
               key={label}
