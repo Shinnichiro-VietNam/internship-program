@@ -1,3 +1,4 @@
+import type { Role } from '../constants/roles';
 import api from '../plugins/axios';
 import type { ApiSuccess } from '../types/api';
 
@@ -10,7 +11,7 @@ type UserData = {
   id: number;
   name: string;
   email: string;
-  role: string;
+  role: Role;
 };
 
 export class Auth {
