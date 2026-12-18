@@ -6,10 +6,13 @@ import type { BookListData } from '../../types/book';
 import { PageHeader } from '../../components/admin/PageHeader';
 import { StatCard } from '../../components/admin/StatCard';
 import { paths } from '../../constants/paths';
+import { Order } from '../../models/Order';
+import type { OrderListData } from '../../types/order';
 
 export function DashboardPage() {
   const [bookTotal, setBookTotal] = useState<string>('—');
   const [outOfStock, setOutOfStock] = useState<string>('—');
+  const [orderTotal, setOrderTotal] = useState<string>('—');
 
   useEffect(() => {
     const load = async () => {
@@ -26,6 +29,11 @@ export function DashboardPage() {
           (book) => book.stock_qty === 0,
         ).length;
         setOutOfStock(String(count));
+
+        const orderRes = await Order.index<ApiSuccess<OrderListData>>({
+          per_page: 1,
+        });
+        setOrderTotal(String(orderRes.data.total));
       } catch {
         // leave "—" on error
       }
@@ -45,7 +53,7 @@ export function DashboardPage() {
           value={outOfStock}
           hint="Partial count (first 50)"
         />
-        <StatCard label="Orders" value="—" hint="Week 9" />
+        <StatCard label="Orders" value={orderTotal} />
       </div>
 
       <div className="mt-6 rounded-2xl border border-white/10 bg-[#1c2434] p-5">
