@@ -1,38 +1,14 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { DataTable } from '../../components/admin/DataTable';
 import { PageHeader } from '../../components/admin/PageHeader';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { formatPrice } from '../../helper/format';
-
-type OrderStatus = 'pending' | 'paid' | 'cancelled';
-
-type InvoiceLine = {
-  title: string;
-  unit_price: number;
-  quantity: number;
-};
-
-type InvoiceDetail = {
-  id: number;
-  created_at: string;
-  status: OrderStatus;
-  total: number;
-  user: { id: number; name: string; email: string };
-  items: InvoiceLine[];
-};
-
-const SAMPLE_INVOICE: InvoiceDetail = {
-  id: 1,
-  created_at: '2026-12-01T10:10:10',
-  status: 'paid',
-  total: 3000,
-  user: { id: 1, name: 'Hana Oka', email: 'hana@example.com' },
-  items: [
-    { title: 'The Great Gatsby', unit_price: 1000, quantity: 1 },
-    { title: '1984', unit_price: 1000, quantity: 1 },
-    { title: 'To kill a Mockingbird', unit_price: 1000, quantity: 1 },
-  ],
-};
+import { Order } from '../../models/Order';
+import type { ApiSuccess } from '../../types/api';
+import type { InvoiceDetail, OrderStatus } from '../../types/order';
+import { STATUS, type Status } from '../../constants/status';
+import axios from 'axios';
 
 const columns = [
   { key: 'title', header: 'Title' },
@@ -57,9 +33,29 @@ function formatDate(iso: string): string {
 
 export function AdminOrderPage() {
   const { id } = useParams();
-  const order = Number(id) === SAMPLE_INVOICE.id ? SAMPLE_INVOICE : null;
+  const orderId = Number(id);
+  const [status, setStatus] = useState<Status>(STATUS.LOADING);
+  const [order, setOrder] = useState<InvoiceDetail | null>(null);
 
-  if (!order) {
+  useEffect(() => {
+    if (!orderId) return;
+
+    const load = async () => {
+      setStatus(STATUS.LOADING);
+      try {
+        const response = await Order.show<ApiSuccess<InvoiceDetail>>(orderId);
+        setOrder(response.data);
+        setStatus(STATUS.READY);
+      } catch (error) {
+        const code = axios.isAxiosError(error) ? error.response?.status : 0;
+        setStatus(code === 404 ? STATUS.NOTFOUND : STATUS.ERROR);
+      }
+    };
+
+    load();
+  }, [orderId]);
+
+  if (!orderId || status === STATUS.NOTFOUND || status === STATUS.ERROR) {
     return (
       <EmptyState
         className="bg-[#1c2434]"
@@ -71,6 +67,10 @@ export function AdminOrderPage() {
         }
       />
     );
+  }
+
+  if (status === STATUS.LOADING || !order) {
+    return <p className="text-white/70">Loading...</p>;
   }
 
   return (
@@ -97,14 +97,14 @@ export function AdminOrderPage() {
       <section className="mt-6 rounded-2xl border border-white/10 bg-[#1c2434] p-5 md:p-6">
         <DataTable columns={columns}>
           {order.items.map((item) => (
-            <tr key={item.title}>
+            <tr key={item.book_id}>
               <td className="px-4 py-3">{item.title}</td>
               <td className="px-4 py-3 text-right whitespace-nowrap">
                 {formatPrice(item.unit_price)}
               </td>
               <td className="px-4 py-3 text-right">{item.quantity}</td>
               <td className="px-4 py-3 text-right whitespace-nowrap">
-                {formatPrice(item.unit_price * item.quantity)}
+                {formatPrice(item.line_total)}
               </td>
             </tr>
           ))}

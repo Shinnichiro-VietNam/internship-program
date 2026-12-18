@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { BookCover } from '../../components/books/BookCover';
 import { Button } from '../../components/ui/Button';
 import { EmptyState } from '../../components/ui/EmptyState';
@@ -6,10 +7,18 @@ import { formatPrice } from '../../helper/format';
 import { paths } from '../../constants/paths';
 import { getBookCover } from '../../helper/bookCover';
 import { subtotal, useCartStore } from '../../stores/cartStore';
+import { Order } from '../../models/Order';
+import type { ApiSuccess } from '../../types/api';
+import type { InvoiceDetail } from '../../types/order';
+import { parseApiError } from '../../helper/errors';
 
 export function CheckoutPage() {
   const lines = useCartStore((s) => s.lines);
   const total = subtotal(lines);
+  const navigate = useNavigate();
+  const clear = useCartStore((s) => s.clear);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   if (lines.length === 0) {
     return (
@@ -26,12 +35,25 @@ export function CheckoutPage() {
     );
   }
 
-  function handlePlaceOrder() {
+  async function handlePlaceOrder() {
     const items = lines.map((line) => ({
       book_id: line.bookId,
       quantity: line.quantity,
     }));
-    console.log(items);
+
+    setSubmitting(true);
+    setErrorMessage('');
+
+    try {
+      const response = await Order.create<ApiSuccess<InvoiceDetail>>({ items });
+      clear();
+      navigate(paths.order(response.data.id));
+    } catch (error) {
+      const parsed = parseApiError(error);
+      setErrorMessage(parsed.fields?.items?.[0] ?? parsed.message);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -60,11 +82,15 @@ export function CheckoutPage() {
       <section className="h-fit rounded-2xl border border-neutral-200 bg-white p-6">
         <h2 className="m-0 text-xl font-semibold text-ink">Order total</h2>
         <p className="mt-4 text-lg font-semibold">{formatPrice(total)}</p>
+        {errorMessage && (
+          <p className="mt-4 mb-0 text-sm text-red-600">{errorMessage}</p>
+        )}
         <Button
           type="button"
           variant="primary"
           fullWidth
           className="mt-6"
+          disabled={submitting}
           onClick={handlePlaceOrder}
         >
           Place order

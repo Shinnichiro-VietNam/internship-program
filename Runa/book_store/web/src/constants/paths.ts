@@ -11,4 +11,5 @@ export const paths = {
   adminBookEdit: (id: number) => `/admin/books/${id}/edit`,
   book: (id: number) => `/books/${id}`,
   checkout: '/checkout',
+  order: (id: number) => `/orders/${id}`,
 } as const;
