@@ -110,7 +110,10 @@ export function AdminBooksPage() {
       <div className="mb-5 flex items-center justify-between gap-4">
         <h1 className="m-0 text-2xl font-semibold text-white">Books</h1>
         <p className="m-0 text-sm text-white/50">
-          <Link to={paths.admin} className="text-white/50 no-underline hover:text-white">
+          <Link
+            to={paths.admin}
+            className="text-white/50 no-underline hover:text-white"
+          >
             Home
           </Link>
           <span className="mx-2" aria-hidden="true">
@@ -137,7 +140,7 @@ export function AdminBooksPage() {
           className="mt-5 flex flex-wrap items-center gap-3"
           onSubmit={handleSearch}
         >
-          <div className="min-w-[220px] flex-1">
+          <div className="min-w-55 flex-1">
             <Input
               key={title}
               name="title"
@@ -145,7 +148,11 @@ export function AdminBooksPage() {
               defaultValue={title}
             />
           </div>
-          <Button type="submit" variant="secondary" className="admin-square-button">
+          <Button
+            type="submit"
+            variant="secondary"
+            className="admin-square-button"
+          >
             Search
           </Button>
           <Button
@@ -176,10 +183,7 @@ export function AdminBooksPage() {
                     message="No books yet"
                     action={
                       <Link to={paths.adminBookNew} className="no-underline">
-                        <Button
-                          type="button"
-                          className="admin-add-button"
-                        >
+                        <Button type="button" className="admin-add-button">
                           + Add book
                         </Button>
                       </Link>
@@ -205,7 +209,9 @@ export function AdminBooksPage() {
                   <tr key={book.id}>
                     <td className="px-4 py-3 text-white/50">{book.id}</td>
                     <td className="px-4 py-3">
-                      <div className="font-semibold text-white">{book.title}</div>
+                      <div className="font-semibold text-white">
+                        {book.title}
+                      </div>
                       <div className="text-sm text-white/50">{book.author}</div>
                     </td>
                     <td className="px-4 py-3 text-right whitespace-nowrap">
@@ -288,7 +294,13 @@ function BookRowMenu({
           setOpen((value) => !value);
         }}
       >
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="currentColor"
+          aria-hidden="true"
+        >
           <circle cx="3.2" cy="8" r="1.3" />
           <circle cx="8" cy="8" r="1.3" />
           <circle cx="12.8" cy="8" r="1.3" />

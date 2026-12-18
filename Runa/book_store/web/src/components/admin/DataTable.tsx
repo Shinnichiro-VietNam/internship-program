@@ -20,7 +20,7 @@ const alignmentClasses = {
 export function DataTable({ columns, children }: DataTableProps) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[980px] border-collapse">
+      <table className="w-full min-w-245 border-collapse">
         <thead>
           <tr>
             {columns.map((col) => (
@@ -35,7 +35,7 @@ export function DataTable({ columns, children }: DataTableProps) {
             ))}
           </tr>
         </thead>
-        <tbody className="[&>tr>td]:border-b [&>tr>td]:border-white/10 [&>tr:hover]:bg-white/[0.04] [&>tr>td]:text-white/90">
+        <tbody className="[&>tr>td]:border-b [&>tr>td]:border-white/10 [&>tr:hover]:bg-white/4 [&>tr>td]:text-white/90">
           {children}
         </tbody>
       </table>

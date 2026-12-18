@@ -119,12 +119,12 @@ export function AdminLayout() {
             icon={<span aria-hidden="true">☰</span>}
             onNavigate={closeSidebar}
           />
-          {/* Orders: disabled row, not a link */}
-          <div className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-white/35">
-            <span aria-hidden="true">▤</span>
-            <span>Orders</span>
-            <span className="text-xs">Later</span>
-          </div>
+          <SidebarLink
+            to="/admin/orders"
+            label="Orders"
+            icon={<span aria-hidden="true">▤</span>}
+            onNavigate={closeSidebar}
+          />
         </nav>
       </aside>
 
@@ -179,7 +179,9 @@ export function AdminLayout() {
                   <p className="m-0 text-sm font-medium text-white/90">
                     {user?.name}
                   </p>
-                  <p className="m-0 mt-1 text-sm text-white/45">{user?.email}</p>
+                  <p className="m-0 mt-1 text-sm text-white/45">
+                    {user?.email}
+                  </p>
                 </div>
                 <div className="my-2 h-px bg-white/10" />
                 <MenuRow icon="user" label="Edit profile" />
