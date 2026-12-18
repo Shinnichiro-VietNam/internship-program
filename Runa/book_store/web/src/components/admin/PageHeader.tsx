@@ -10,8 +10,10 @@ export function PageHeader({ title, description, action }: PageHeaderProps) {
   return (
     <div className="flex">
       <div>
-        <h1 className="text-2xl font-bold">{title}</h1>
-        {description && <p className="text-sm text-gray-500">{description}</p>}
+        <h1 className="m-0 text-2xl font-semibold">{title}</h1>
+        {description && (
+          <p className="mt-1 text-sm opacity-70">{description}</p>
+        )}
       </div>
       {action && <div className="ml-auto">{action}</div>}
     </div>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Auth\LoginUserAction;
+use App\Actions\Auth\LoginAdminAction;
 use App\Actions\Auth\LogoutUserAction;
 use App\Actions\Auth\RegisterUserAction;
 use App\Http\Requests\Auth\LoginRequest;
@@ -21,6 +22,13 @@ class AuthController extends Controller
     }
 
     public function login(LoginRequest $request, LoginUserAction $action): ResponseData
+    {
+        $token = $action->handle($request->validated());
+
+        return $this->httpOk($token->toArray());
+    }
+
+    public function adminLogin(LoginRequest $request, LoginAdminAction $action): ResponseData
     {
         $token = $action->handle($request->validated());
 

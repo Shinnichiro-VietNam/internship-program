@@ -43,18 +43,18 @@ export const routes: RouteObject[] = [
           </GuestOnly>
         ),
       },
-      {
-        path: 'admin/login',
-        element: (
-          <GuestOnly>
-            <AdminLoginPage />
-          </GuestOnly>
-        ),
-      },
     ],
   },
   {
-    element: <RequireAuth redirectTo="/admin/login" />,
+    path: '/admin/login',
+    element: (
+      <GuestOnly>
+        <AdminLoginPage />
+      </GuestOnly>
+    ),
+  },
+  {
+    element: <RequireAuth redirectTo="/admin/login" requireAdmin />,
     children: [
       {
         path: 'admin',

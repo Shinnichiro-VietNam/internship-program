@@ -48,13 +48,13 @@ export function DashboardPage() {
         <StatCard label="Orders" value="—" hint="Week 9" />
       </div>
 
-      <div className="mt-6 rounded-xl border border-border bg-white p-4">
-        <h2 className="m-0 text-base font-semibold">Quick links</h2>
+      <div className="mt-6 rounded-2xl border border-white/10 bg-[#1c2434] p-5">
+        <h2 className="m-0 text-base font-semibold text-white">Quick links</h2>
         <ul className="mt-3 list-none space-y-2 p-0">
           <li>
             <Link
               to={paths.adminBookNew}
-              className="text-accent no-underline hover:underline"
+              className="text-[#9cb9ff] no-underline hover:underline"
             >
               Add a book
             </Link>
@@ -62,7 +62,7 @@ export function DashboardPage() {
           <li>
             <Link
               to={paths.adminBooks}
-              className="text-accent no-underline hover:underline"
+              className="text-[#9cb9ff] no-underline hover:underline"
             >
               Manage books
             </Link>
@@ -70,7 +70,7 @@ export function DashboardPage() {
           <li>
             <Link
               to={paths.home}
-              className="text-accent no-underline hover:underline"
+              className="text-[#9cb9ff] no-underline hover:underline"
             >
               View store
             </Link>

@@ -171,6 +171,164 @@
   background-color: var(--color-primary-hover);
 }
 
+.admin-sign-in .input-text {
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  font-weight: 400;
+}
+
+.admin-sign-in .input-text:focus,
+.admin-sign-in .input-text.has-error:focus {
+  border: 1px solid #465fff;
+  box-shadow: 0 0 0 4px rgba(70, 95, 255, 0.12);
+}
+
+.admin-sign-in .input-text.has-error {
+  border-color: var(--color-danger);
+}
+
+.admin-sign-in .form-row {
+  margin: 0 0 1.25rem;
+}
+
+.admin-sign-in .form-row label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #344054;
+}
+
+.admin-sign-in .form-error {
+  margin-bottom: 1.25rem;
+  border-radius: 8px;
+}
+
+.admin-sign-in .show-password-input {
+  color: #98a2b3;
+}
+
+.admin-shell .form-row label {
+  color: #e4e7ec;
+  font-weight: 500;
+}
+
+.admin-shell .input-text {
+  border-color: rgba(255, 255, 255, 0.16);
+  background-color: #1c2434;
+  color: #fff;
+}
+
+.admin-shell .input-text:focus,
+.admin-shell .input-text.has-error:focus {
+  border-color: #465fff;
+}
+
+.admin-book-list .input-text {
+  border-radius: 8px;
+  background-color: #101828;
+}
+
+.admin-book-list .form-row {
+  margin: 0;
+}
+
+.admin-book-list .admin-square-button,
+.admin-book-list nav button {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: transparent;
+  color: #fff;
+}
+
+.admin-book-list .admin-add-button {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background-color: #465fff;
+  color: #fff;
+}
+
+.admin-book-list nav.admin-pager button.admin-page-button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: transparent;
+  color: #fff;
+}
+
+.admin-book-list nav.admin-pager button.admin-page-button.is-current {
+  border-color: #465fff;
+  background-color: #465fff;
+  color: #fff;
+}
+
+.admin-book-list nav.admin-pager button.admin-page-button:disabled {
+  opacity: 0.35;
+}
+
+.admin-shell .admin-form-button {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.admin-shell .admin-form-cancel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #1d2939;
+  color: #fff;
+}
+
+.admin-shell .admin-form-submit {
+  background-color: #465fff;
+  color: #fff;
+}
+
+.admin-book-form .form-row {
+  margin: 0;
+}
+
+.admin-book-form .form-row label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #d0d5dd;
+}
+
+.admin-book-form .input-text {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #101828;
+  color: #fff;
+}
+
+.admin-book-form .input-text:focus,
+.admin-book-form .input-text.has-error:focus {
+  border: 1px solid #465fff;
+  box-shadow: 0 0 0 3px rgba(70, 95, 255, 0.16);
+}
+
+.admin-book-form input[type='number'] {
+  appearance: textfield;
+}
+
+.admin-book-form input[type='number']::-webkit-outer-spin-button,
+.admin-book-form input[type='number']::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
 .form-row {
   margin: 0 0 1em;
 }

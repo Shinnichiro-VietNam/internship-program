@@ -16,6 +16,7 @@ import { CountBadge } from './CountBadge';
 import { UserAvatar } from './UserAvatar';
 import { useCartStore, itemCount } from '../../../stores/cartStore';
 import { paths } from '../../../constants/paths';
+import { ROLE } from '../../../constants/roles';
 export function MainHeader() {
   const token = useAuthStore((s) => s.token);
   const user = useAuthStore((s) => s.user);
@@ -111,7 +112,7 @@ export function MainHeader() {
             {user ? <UserAvatar /> : <UserIcon />}
             {user && <span className="text-[14px]">{user.name}</span>}
           </Link>
-          {user && (
+          {user?.role === ROLE.ADMIN && (
             <Link
               to={paths.admin}
               className="header-admin inline-flex items-center gap-2 hover:text-accent"
