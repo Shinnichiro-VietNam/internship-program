@@ -111,7 +111,7 @@ export function MainHeader() {
             {user ? <UserAvatar /> : <UserIcon />}
             {user && <span className="text-[14px]">{user.name}</span>}
           </Link>
-          {user && (
+          {user?.role === 'admin' && (
             <Link
               to={paths.admin}
               className="header-admin inline-flex items-center gap-2 hover:text-accent"

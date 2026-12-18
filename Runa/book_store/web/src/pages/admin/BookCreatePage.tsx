@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import type { FormikHelpers } from 'formik';
-import { PageHeader } from '../../components/admin/PageHeader';
 import { parseApiError } from '../../helper/errors';
 import { Book } from '../../models/Book';
 import { BookForm, type BookFormValues } from './BookForm';
+import axios from 'axios';
 import { paths } from '../../constants/paths';
 
 const emptyValues: BookFormValues = {
@@ -40,6 +40,11 @@ export function BookCreatePage() {
       await Book.store(payload);
       navigate(paths.adminBooks);
     } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 403) {
+        setFormError('You are not allowed to change books.');
+        return;
+      }
+
       const parsed = parseApiError(error);
 
       if (parsed.fields) {
@@ -58,9 +63,26 @@ export function BookCreatePage() {
 
   return (
     <div>
-      <PageHeader title="Add book" description="Books / Add book" />
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <h1 className="m-0 text-2xl font-semibold text-white">Add book</h1>
+        <p className="m-0 text-sm text-white/50">
+          <Link to={paths.admin} className="text-white/50 no-underline hover:text-white">
+            Home
+          </Link>
+          <span className="mx-2" aria-hidden="true">
+            ›
+          </span>
+          <Link to={paths.adminBooks} className="text-white/50 no-underline hover:text-white">
+            Books
+          </Link>
+          <span className="mx-2" aria-hidden="true">
+            ›
+          </span>
+          Add
+        </p>
+      </div>
 
-      <div className="mt-6">
+      <div>
         <BookForm
           initialValues={emptyValues}
           submitLabel="Create book"
