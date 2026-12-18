@@ -12,12 +12,14 @@ export function StatCard({
   className = '',
 }: StatCardProps) {
   return (
-    <div className={`rounded-xl border bg-white p-4 shadow-sm ${className}`}>
-      <p className="text-sm text-lighter">{label}</p>
+    <div
+      className={`rounded-2xl border border-white/10 bg-[#1c2434] p-5 ${className}`}
+    >
+      <p className="text-sm text-white/60">{label}</p>
 
-      <p className="mt-2 text-2xl font-bold">{value}</p>
+      <p className="mt-2 text-2xl font-semibold text-white">{value}</p>
 
-      {hint && <p className="mt-1 text-sm text-lighter">{hint}</p>}
+      {hint && <p className="mt-1 text-sm text-white/45">{hint}</p>}
     </div>
   );
 }

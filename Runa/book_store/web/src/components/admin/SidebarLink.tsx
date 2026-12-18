@@ -17,10 +17,10 @@ export function SidebarLink({ to, icon, label, onNavigate }: SidebarLinkProps) {
       onClick={onNavigate}
       className={({ isActive }) =>
         [
-          'flex items-center gap-2 border-l-2 px-3 py-2 text-sm no-underline transition-colors',
+          'flex items-center gap-2 rounded-lg px-3 py-2 text-sm no-underline transition-colors',
           isActive
-            ? 'border-accent bg-white/10 text-white'
-            : 'border-transparent text-neutral-300 hover:bg-white/5',
+            ? 'bg-[#465fff] text-white'
+            : 'text-white/70 hover:bg-white/5 hover:text-white',
         ].join(' ')
       }
     >

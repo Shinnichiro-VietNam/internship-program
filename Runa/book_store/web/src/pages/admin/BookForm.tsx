@@ -92,11 +92,12 @@ export function BookForm({
         handleBlur,
         isSubmitting,
       }) => (
-        <Form noValidate className="space-y-4">
+        <Form noValidate className="admin-book-form space-y-5">
           {formError && <FormError messages={[formError]} />}
 
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="md:col-span-2">
+          <section className="rounded-2xl border border-white/10 bg-[#1c2434] p-5 md:p-6">
+            <h2 className="m-0 text-base font-semibold text-white">Book details</h2>
+            <div className="mt-5 grid gap-5 md:grid-cols-2">
               <Input
                 label="Title"
                 name="title"
@@ -106,9 +107,6 @@ export function BookForm({
                 onBlur={handleBlur}
                 error={touched.title ? errors.title : undefined}
               />
-            </div>
-
-            <div className="md:col-span-2">
               <Input
                 label="Author"
                 name="author"
@@ -118,35 +116,6 @@ export function BookForm({
                 onBlur={handleBlur}
                 error={touched.author ? errors.author : undefined}
               />
-            </div>
-
-            <div>
-              <Input
-                label="Price"
-                name="price"
-                type="number"
-                required
-                value={values.price}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                error={touched.price ? errors.price : undefined}
-              />
-            </div>
-
-            <div>
-              <Input
-                label="Stock"
-                name="stock_qty"
-                type="number"
-                required
-                value={values.stock_qty}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                error={touched.stock_qty ? errors.stock_qty : undefined}
-              />
-            </div>
-
-            <div>
               <Input
                 label="Published year"
                 name="published_year"
@@ -159,15 +128,47 @@ export function BookForm({
                 }
               />
             </div>
-          </div>
+          </section>
 
-          <div className="flex items-center gap-3">
+          <section className="rounded-2xl border border-white/10 bg-[#1c2434] p-5 md:p-6">
+            <h2 className="m-0 text-base font-semibold text-white">
+              Pricing & availability
+            </h2>
+            <div className="mt-5 grid gap-5 md:grid-cols-2">
+              <Input
+                label="Price"
+                name="price"
+                type="number"
+                required
+                value={values.price}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={touched.price ? errors.price : undefined}
+              />
+              <Input
+                label="Stock"
+                name="stock_qty"
+                type="number"
+                required
+                value={values.stock_qty}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={touched.stock_qty ? errors.stock_qty : undefined}
+              />
+            </div>
+          </section>
+
+          <div className="flex items-center justify-end gap-3 pt-2">
             <Link to={paths.adminBooks}>
-              <Button type="button" variant="secondary">
+              <Button type="button" variant="secondary" className="admin-form-button admin-form-cancel">
                 Cancel
               </Button>
             </Link>
-            <Button type="submit" disabled={isSubmitting || submitting}>
+            <Button
+              type="submit"
+              className="admin-form-button admin-form-submit"
+              disabled={isSubmitting || submitting}
+            >
               {submitLabel}
             </Button>
           </div>
