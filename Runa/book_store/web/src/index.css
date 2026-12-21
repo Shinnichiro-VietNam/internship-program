@@ -366,6 +366,13 @@
   font-size: 12px;
 }
 
+.form-alert {
+  clear: both;
+  margin: 0 0 12px;
+  color: var(--color-danger);
+  font-size: 13px;
+}
+
 .password-input {
   position: relative;
   display: block;

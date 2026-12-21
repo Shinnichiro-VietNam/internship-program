@@ -23,13 +23,13 @@ class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => 'Full name is required.',
-            'name.max' => 'Full name must be 255 characters or fewer.',
-            'email.required' => 'Email address is required.',
-            'email.email' => 'Please provide a valid email address.',
-            'email.unique' => 'This email is already registered.',
+            'name.required' => 'Name is required.',
+            'name.max' => 'Name must be 255 characters or fewer.',
+            'email.required' => 'Email is required.',
+            'email.email' => 'Enter a valid email.',
+            'email.unique' => 'This email is already used.',
             'password.required' => 'Password is required.',
-            'password.min' => 'Please enter at least 8 characters.',
+            'password.min' => 'Password must be at least 8 characters.',
         ];
     }
 }

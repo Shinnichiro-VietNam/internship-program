@@ -22,10 +22,10 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'Email address is required.',
-            'email.email' => 'Please provide a valid email address.',
+            'email.required' => 'Email is required.',
+            'email.email' => 'Enter a valid email.',
             'password.required' => 'Password is required.',
-            'password.min' => 'Please enter at least 8 characters.',
+            'password.min' => 'Password must be at least 8 characters.',
         ];
     }
 }
