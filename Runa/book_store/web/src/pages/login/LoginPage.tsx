@@ -36,7 +36,7 @@ export function LoginPage() {
     setFormError(null);
     try {
       const res = await Auth.login(values);
-      useAuthStore.getState().setToken(res.data.token);
+      useAuthStore.getState().setToken(res.data.token, remember);
       const me = await Auth.me();
       useAuthStore.getState().setUser(me.data);
       navigate(paths.home);
