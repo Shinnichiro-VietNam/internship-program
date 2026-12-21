@@ -44,8 +44,8 @@ function stop(event: { preventDefault: () => void }) {
 export function Footer() {
   return (
     <footer className="bg-dark text-white">
-      <div className="px-7.5 pt-20 pb-17.5 max-[767px]:px-3.75 max-[767px]:pt-15 max-[767px]:pb-12.5">
-        <div className="footer-columns mx-auto max-w-370">
+      <div className="page-container pt-20 pb-17.5 max-[767px]:pt-15 max-[767px]:pb-12.5">
+        <div className="footer-columns">
           <div className="footer-brand">
             <Link to={paths.home} className="mb-8.75 inline-flex">
               <img src={footerLogo} alt="Bookory" className="h-auto w-37.5" />
@@ -105,8 +105,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-border px-7.5 py-11.25 max-[767px]:px-3.75 max-[767px]:py-6.25">
-        <div className="mx-auto flex max-w-370 items-center justify-between gap-4 max-[767px]:flex-col max-[767px]:items-start">
+      <div className="border-t border-border py-11.25 max-[767px]:py-6.25">
+        <div className="page-container flex items-center justify-between gap-4 max-[767px]:flex-col max-[767px]:items-start">
           <p>
             © 2026{' '}
             <a

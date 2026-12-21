@@ -162,6 +162,14 @@ export function MainHeader() {
                   >
                     Account
                   </Link>
+                  <Link
+                    to={paths.orders}
+                    role="menuitem"
+                    className="header-account-action"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    Orders
+                  </Link>
                   <button
                     type="button"
                     role="menuitem"

@@ -19,7 +19,7 @@ const publishers = [
 export function Publishers() {
   return (
     <section className="pb-25" aria-label="Featured Publishers">
-      <div className="mx-auto max-w-370 px-7.5">
+      <div className="page-container">
         <SectionHeader title="Featured Publishers" action={<ViewAllLink />} />
         <ul className="mt-2 flex list-none items-center justify-between gap-7 p-0 max-[900px]:grid max-[900px]:grid-cols-3 max-[900px]:gap-x-4 max-[900px]:gap-y-8 max-sm:grid-cols-2">
           {publishers.map(({ name, src }) => (
