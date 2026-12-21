@@ -1,10 +1,11 @@
 import { create } from 'zustand';
+import type { Role } from '../constants/roles';
 
 type User = {
   id: number;
   name: string;
   email: string;
-  role: string;
+  role: Role;
 };
 
 type AuthState = {

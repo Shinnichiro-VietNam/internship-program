@@ -3,6 +3,7 @@ import { Navigate, Outlet } from 'react-router-dom';
 import { Auth } from '../models/Auth';
 import { useAuthStore } from '../stores/authStore';
 import { paths } from '../constants/paths';
+import { ROLE } from '../constants/roles';
 
 type RequireAuthProps = {
   redirectTo?: string;
@@ -52,7 +53,7 @@ export function RequireAuth({
       return null;
     }
 
-    if (!user || user.role !== 'admin') {
+    if (!user || user.role !== ROLE.ADMIN) {
       return <Navigate to={paths.home} replace />;
     }
   }
