@@ -8,7 +8,7 @@ import { Auth } from '../../models/Auth';
 import { useAuthStore } from '../../stores/authStore';
 import { parseApiError } from '../../helper/errors';
 import { fieldError, simpleAuthMessage } from '../../helper/authErrors';
-import authLogo from '../../assets/icons/auth-logo.svg';
+import bookoryLogo from '../../assets/icons/logo.svg';
 import authGrid from '../../assets/icons/grid-01.svg';
 
 type AdminLoginValues = {
@@ -177,9 +177,9 @@ export function AdminLoginPage() {
           className="pointer-events-none absolute bottom-0 left-0 w-[42%] max-w-70 rotate-180"
         />
         <div className="relative z-10 flex flex-col items-center px-10 text-center">
-          <img src={authLogo} alt="" className="h-12 w-auto" />
+          <img src={bookoryLogo} alt="Bookory" className="h-12 w-auto" />
           <p className="mt-4 max-w-xs text-sm leading-6 text-white/70">
-            Free and Open-Source Tailwind CSS Admin Dashboard Template
+            Manage books and orders for the Bookory store.
           </p>
         </div>
       </aside>

@@ -6,14 +6,21 @@ type SidebarLinkProps = {
   to: string;
   icon: ReactNode;
   label: string;
+  end?: boolean;
   onNavigate?: () => void;
 };
 
-export function SidebarLink({ to, icon, label, onNavigate }: SidebarLinkProps) {
+export function SidebarLink({
+  to,
+  icon,
+  label,
+  end,
+  onNavigate,
+}: SidebarLinkProps) {
   return (
     <NavLink
       to={to}
-      end={to === paths.admin}
+      end={end ?? to === paths.admin}
       onClick={onNavigate}
       className={({ isActive }) =>
         [

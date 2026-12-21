@@ -3,7 +3,7 @@ import { Link, Outlet, useNavigate } from 'react-router-dom';
 import { Auth } from '../../models/Auth';
 import { useAuthStore } from '../../stores/authStore';
 import { SidebarLink } from './SidebarLink';
-import authLogo from '../../assets/icons/auth-logo.svg';
+import bookoryLogo from '../../assets/icons/logo.svg';
 import { paths } from '../../constants/paths';
 
 export function AdminLayout() {
@@ -91,7 +91,7 @@ export function AdminLayout() {
       >
         <div className="flex h-16 shrink-0 items-center justify-between px-4">
           <Link to={paths.admin} className="no-underline" onClick={closeSidebar}>
-            <img src={authLogo} alt="TailAdmin" className="h-8 w-auto" />
+            <img src={bookoryLogo} alt="Bookory" className="h-8 w-auto" />
           </Link>
           <button
             type="button"
@@ -117,6 +117,14 @@ export function AdminLayout() {
             to={paths.adminBooks}
             label="Books"
             icon={<span aria-hidden="true">☰</span>}
+            end
+            onNavigate={closeSidebar}
+          />
+          <SidebarLink
+            to={paths.adminBookNew}
+            label="Add a book"
+            icon={<span aria-hidden="true">＋</span>}
+            end
             onNavigate={closeSidebar}
           />
           <SidebarLink
@@ -184,17 +192,6 @@ export function AdminLayout() {
                   </p>
                 </div>
                 <div className="my-2 h-px bg-white/10" />
-                <MenuRow icon="user" label="Edit profile" />
-                <MenuRow icon="settings" label="Account settings" />
-                <MenuRow icon="support" label="Support" />
-                <div className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white/80">
-                  <MenuIcon name="language" />
-                  <span className="flex-1">Language</span>
-                  <span className="rounded-lg bg-white/10 px-2 py-1 text-xs text-white/70">
-                    EN-US
-                  </span>
-                </div>
-                <div className="my-2 h-px bg-white/10" />
                 <Link
                   to={paths.home}
                   role="menuitem"
@@ -218,8 +215,8 @@ export function AdminLayout() {
           </div>
         </header>
 
-        <main className="flex-1 p-6">
-          <div className="mx-auto max-w-6xl">
+        <main className="flex-1 px-4 py-4 md:px-5 md:py-4">
+          <div className="w-full">
             <Outlet />
           </div>
         </main>
@@ -228,25 +225,10 @@ export function AdminLayout() {
   );
 }
 
-function MenuRow({
-  icon,
-  label,
-}: {
-  icon: 'user' | 'settings' | 'support';
-  label: string;
-}) {
-  return (
-    <div className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white/80">
-      <MenuIcon name={icon} />
-      {label}
-    </div>
-  );
-}
-
 function MenuIcon({
   name,
 }: {
-  name: 'user' | 'settings' | 'support' | 'language' | 'store' | 'signout';
+  name: 'store' | 'signout';
 }) {
   const common = {
     width: 18,
@@ -259,43 +241,6 @@ function MenuIcon({
     strokeLinejoin: 'round' as const,
     'aria-hidden': true,
   };
-
-  if (name === 'user') {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="8" r="3.2" />
-        <path d="M5.5 19.2c1.4-2.8 3.6-4.2 6.5-4.2s5.1 1.4 6.5 4.2" />
-      </svg>
-    );
-  }
-
-  if (name === 'settings') {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="12" r="3" />
-        <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6.1 6.1l1.6 1.6M16.3 16.3l1.6 1.6M17.9 6.1l-1.6 1.6M7.7 16.3l-1.6 1.6" />
-      </svg>
-    );
-  }
-
-  if (name === 'support') {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="12" r="8" />
-        <path d="M12 11v5" />
-        <circle cx="12" cy="8" r="0.6" fill="currentColor" stroke="none" />
-      </svg>
-    );
-  }
-
-  if (name === 'language') {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="12" r="8" />
-        <path d="M4 12h16M12 4c2.2 2.4 3.3 5.1 3.3 8S14.2 17.6 12 20c-2.2-2.4-3.3-5.1-3.3-8S9.8 6.4 12 4z" />
-      </svg>
-    );
-  }
 
   if (name === 'store') {
     return (

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Book } from '../../models/Book';
 import type { ApiSuccess } from '../../types/api';
@@ -22,7 +22,7 @@ const columns = [
   { key: 'price', header: 'Price', align: 'right' as const },
   { key: 'stock', header: 'Stock' },
   { key: 'published', header: 'Published' },
-  { key: 'actions', header: '' },
+  { key: 'actions', header: 'Actions', align: 'right' as const },
 ];
 
 const PER_PAGE = 7;
@@ -227,7 +227,21 @@ export function AdminBooksPage() {
                       {book.published_year ?? '—'}
                     </td>
                     <td className="px-4 py-3">
-                      <BookRowMenu book={book} onDelete={handleDelete} />
+                      <div className="flex items-center justify-end gap-2 whitespace-nowrap">
+                        <Link
+                          to={paths.adminBookEdit(book.id)}
+                          className="inline-flex h-8 items-center rounded-lg border border-white/16 px-3 text-sm text-white no-underline hover:bg-white/10"
+                        >
+                          Edit
+                        </Link>
+                        <button
+                          type="button"
+                          className="inline-flex h-8 items-center rounded-lg border border-[#f97066]/40 px-3 text-sm text-[#f97066] hover:bg-[#f97066]/10"
+                          onClick={() => handleDelete(book)}
+                        >
+                          Delete
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -248,93 +262,6 @@ export function AdminBooksPage() {
           </div>
         )}
       </section>
-    </div>
-  );
-}
-
-function BookRowMenu({
-  book,
-  onDelete,
-}: {
-  book: BookType;
-  onDelete: (book: BookType) => void;
-}) {
-  const [open, setOpen] = useState<boolean>(false);
-  const [pos, setPos] = useState({ top: 0, left: 0 });
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const onPointerDown = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
-
-    document.addEventListener('mousedown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open]);
-
-  return (
-    <div className="relative flex justify-end" ref={rootRef}>
-      <button
-        type="button"
-        aria-label={`Actions for ${book.title}`}
-        aria-expanded={open}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-white/70 hover:bg-white/10"
-        onClick={(event) => {
-          const rect = event.currentTarget.getBoundingClientRect();
-          setPos({ top: rect.bottom + 8, left: rect.right - 176 });
-          setOpen((value) => !value);
-        }}
-      >
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <circle cx="3.2" cy="8" r="1.3" />
-          <circle cx="8" cy="8" r="1.3" />
-          <circle cx="12.8" cy="8" r="1.3" />
-        </svg>
-      </button>
-      {open && (
-        <div
-          role="menu"
-          className="fixed z-50 w-44 rounded-xl border border-white/10 bg-[#1c2434] py-2 shadow-xl"
-          style={{ top: pos.top, left: pos.left }}
-        >
-          <Link
-            to={paths.adminBookEdit(book.id)}
-            role="menuitem"
-            className="block px-4 py-2.5 text-sm text-white no-underline hover:bg-white/5"
-            onClick={() => setOpen(false)}
-          >
-            Edit
-          </Link>
-          <div className="px-4 py-2.5 text-sm text-white/80">Duplicate</div>
-          <div className="my-2 h-px bg-white/15" />
-          <button
-            type="button"
-            role="menuitem"
-            className="block w-full px-4 py-2.5 text-left text-sm text-[#f97066] hover:bg-white/5"
-            onClick={() => {
-              setOpen(false);
-              onDelete(book);
-            }}
-          >
-            Delete
-          </button>
-        </div>
-      )}
     </div>
   );
 }
