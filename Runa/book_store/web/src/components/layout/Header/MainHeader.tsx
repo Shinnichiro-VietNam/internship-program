@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import bookoryLogo from '../../../assets/icons/logo-1.svg';
 import { Auth } from '../../../models/Auth';
@@ -26,6 +26,8 @@ export function MainHeader() {
   const openDrawer = useCartStore((s) => s.openDrawer);
   const lines = useCartStore((s) => s.lines);
   const count = itemCount(lines);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   function handleSearch(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -59,6 +61,37 @@ export function MainHeader() {
     };
     fetchUser();
   }, [token, user]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onPointerDown = (event: MouseEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
+
+  const handleLogout = async () => {
+    try {
+      await Auth.logout();
+    } finally {
+      useAuthStore.getState().setToken(null);
+      useAuthStore.getState().setUser(null);
+      setMenuOpen(false);
+      navigate(paths.login);
+    }
+  };
 
   return (
     <div className="relative z-20 border-b border-border">
@@ -104,14 +137,51 @@ export function MainHeader() {
           />
         </form>
         <div className="header-tools ml-auto flex items-center text-ink">
-          <Link
-            to={user ? paths.account : paths.login}
-            className="header-account inline-flex items-center gap-2 hover:text-accent"
-            aria-label={user ? user.name : 'Login'}
-          >
-            {user ? <UserAvatar /> : <UserIcon />}
-            {user && <span className="text-[14px]">{user.name}</span>}
-          </Link>
+          {user ? (
+            <div className="header-account relative" ref={menuRef}>
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 hover:text-accent"
+                aria-expanded={menuOpen}
+                aria-haspopup="menu"
+                aria-label={user.name}
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                <UserAvatar />
+                <span className="text-[14px]">{user.name}</span>
+              </button>
+              {menuOpen && (
+                <div role="menu" className="header-account-menu">
+                  <p className="header-account-name">{user.name}</p>
+                  <p className="header-account-email">{user.email}</p>
+                  <Link
+                    to={paths.account}
+                    role="menuitem"
+                    className="header-account-action"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    Account
+                  </Link>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="header-account-action"
+                    onClick={handleLogout}
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <Link
+              to={paths.login}
+              className="header-account inline-flex items-center gap-2 hover:text-accent"
+              aria-label="Login"
+            >
+              <UserIcon />
+            </Link>
+          )}
           {user?.role === ROLE.ADMIN && (
             <Link
               to={paths.admin}
