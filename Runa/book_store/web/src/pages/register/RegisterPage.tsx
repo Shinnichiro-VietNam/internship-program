@@ -176,7 +176,7 @@ export function RegisterPage() {
             >
               {isSubmitting ? 'Creating account…' : 'Register'}
             </Button>
-            <p className="mt-[30px] text-center font-light">
+            <p className="mt-7.5 text-center font-light">
               Already have an account?{' '}
               <Link to={paths.login} className="text-accent">
                 Login

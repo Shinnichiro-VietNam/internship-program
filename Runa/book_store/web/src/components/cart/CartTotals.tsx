@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { Button } from '../ui/Button';
 import { formatPrice } from '../../helper/format';
 import { useAuthStore } from '../../stores/authStore';
 import { useCartStore, subtotal } from '../../stores/cartStore';
@@ -27,14 +26,12 @@ export function CartTotals() {
       </div>
 
       {token ? (
-        <>
-          <Button variant="primary" fullWidth disabled>
-            Proceed to checkout
-          </Button>
-          <p className="mt-2 text-center text-sm text-neutral-500">
-            Available next week
-          </p>
-        </>
+        <Link
+          to={paths.checkout}
+          className="inline-flex h-10.5 w-full items-center justify-center rounded-full bg-accent text-[14px] font-semibold text-white no-underline"
+        >
+          Proceed to checkout
+        </Link>
       ) : (
         <Link
           to={paths.login}
