@@ -5,6 +5,7 @@ namespace App\Http\Resources\Book;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 class BookResource extends JsonResource
 {
@@ -18,6 +19,7 @@ class BookResource extends JsonResource
             'stock_qty' => $this->stock_qty,
             'published_year' => $this->published_year,
             'rating' => (float) $this->rating,
+            'cover_url' => $this->cover_path ? Storage::disk('public')->url($this->cover_path) : null,
         ];
     }
 }
