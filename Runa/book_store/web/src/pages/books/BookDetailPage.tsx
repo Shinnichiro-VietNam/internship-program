@@ -112,7 +112,7 @@ export function BookDetailPage() {
   const remaining = book.stock_qty - inCartQty;
   const atMax = inStock && remaining <= 0;
   const canAdd = inStock && !atMax;
-  const src = getBookCover(book.id);
+  const src = book.cover_url ?? getBookCover(book.id);
 
   return (
     <div className="page-container py-8">

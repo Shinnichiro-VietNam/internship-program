@@ -12,6 +12,7 @@ export type BookFormValues = {
   price: number | '';
   stock_qty: number | '';
   published_year: number | '' | null;
+  cover: File | null;
 };
 
 type BookFormProps = {
@@ -91,12 +92,15 @@ export function BookForm({
         handleChange,
         handleBlur,
         isSubmitting,
+        setFieldValue,
       }) => (
         <Form noValidate className="admin-book-form space-y-5">
           {formError && <FormError messages={[formError]} />}
 
           <section className="rounded-2xl border border-white/10 bg-[#1c2434] p-5 md:p-6">
-            <h2 className="m-0 text-base font-semibold text-white">Book details</h2>
+            <h2 className="m-0 text-base font-semibold text-white">
+              Book details
+            </h2>
             <div className="mt-5 grid gap-5 md:grid-cols-2">
               <Input
                 label="Title"
@@ -158,9 +162,27 @@ export function BookForm({
             </div>
           </section>
 
+          <section className="rounded-2xl border border-white/10 bg-[#1c2434] p-5 md:p-6">
+            <h2 className="m-0 text-base font-semibold text-white">
+              Cover image
+            </h2>
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={(e) => {
+                const file = e.currentTarget.files?.[0] ?? null;
+                setFieldValue('cover', file);
+              }}
+            ></input>
+          </section>
+
           <div className="flex items-center justify-end gap-3 pt-2">
             <Link to={paths.adminBooks}>
-              <Button type="button" variant="secondary" className="admin-form-button admin-form-cancel">
+              <Button
+                type="button"
+                variant="secondary"
+                className="admin-form-button admin-form-cancel"
+              >
                 Cancel
               </Button>
             </Link>
