@@ -15,7 +15,9 @@ import { paths } from '../../constants/paths';
 
 const validationSchema = Yup.object({
   name: Yup.string().required('Name is required.'),
-  email: Yup.string().email('Enter a valid email.').required('Email is required.'),
+  email: Yup.string()
+    .email('Enter a valid email.')
+    .required('Email is required.'),
   password: Yup.string()
     .min(8, 'Password must be at least 8 characters.')
     .required('Password is required.'),
@@ -34,7 +36,6 @@ type RegisterValues = {
 export function RegisterPage() {
   const navigate = useNavigate();
   const [formError, setFormError] = useState<string | null>(null);
-  const [role, setRole] = useState<'customer' | 'seller'>('customer');
 
   return (
     <AuthLayout title="Register">
@@ -148,30 +149,6 @@ export function RegisterPage() {
                 errors.password_confirmation,
               )}
             />
-
-            <p className="form-row user-role">
-              <label className="radio">
-                <input
-                  type="radio"
-                  name="role"
-                  value="customer"
-                  checked={role === 'customer'}
-                  onChange={() => setRole('customer')}
-                />
-                I am a customer
-              </label>
-              <br />
-              <label className="radio">
-                <input
-                  type="radio"
-                  name="role"
-                  value="seller"
-                  checked={role === 'seller'}
-                  onChange={() => setRole('seller')}
-                />
-                I am a vendor
-              </label>
-            </p>
 
             {formError && (
               <p className="form-alert" role="alert">
