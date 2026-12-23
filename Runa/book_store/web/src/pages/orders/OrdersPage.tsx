@@ -7,7 +7,11 @@ import { ErrorState } from '../../components/ui/ErrorState';
 import { Pagination } from '../../components/ui/Pagination';
 import { Order } from '../../models/Order';
 import type { ApiSuccess } from '../../types/api';
-import type { InvoiceDetail, OrderListData, OrderStatus } from '../../types/order';
+import type {
+  InvoiceDetail,
+  OrderListData,
+  OrderStatus,
+} from '../../types/order';
 import { formatPrice } from '../../helper/format';
 import { parseApiError } from '../../helper/errors';
 import { STATUS, type Status } from '../../constants/status';
@@ -121,14 +125,22 @@ export function OrdersPage() {
         {status === STATUS.READY && (
           <>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-160 border-collapse text-left">
+              <table className="shop-table w-full min-w-160 border-collapse text-left">
                 <thead>
                   <tr className="border-b border-neutral-200 text-xs tracking-wide text-neutral-500 uppercase">
-                    <th className="px-2 py-3 font-normal whitespace-nowrap">Order</th>
-                    <th className="px-2 py-3 font-normal whitespace-nowrap">Date</th>
+                    <th className="px-2 py-3 font-normal whitespace-nowrap">
+                      Order
+                    </th>
+                    <th className="px-2 py-3 font-normal whitespace-nowrap">
+                      Date
+                    </th>
                     <th className="px-2 py-3 font-normal">Items</th>
-                    <th className="px-2 py-3 font-normal whitespace-nowrap">Status</th>
-                    <th className="px-2 py-3 text-right font-normal whitespace-nowrap">Total</th>
+                    <th className="px-2 py-3 font-normal whitespace-nowrap">
+                      Status
+                    </th>
+                    <th className="px-2 py-3 text-right font-normal whitespace-nowrap">
+                      Total
+                    </th>
                   </tr>
                 </thead>
                 <tbody>

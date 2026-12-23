@@ -5,6 +5,8 @@ import { Input } from '../../components/forms/Input';
 import { FormError } from '../../components/forms/FormError';
 import { Button } from '../../components/ui/Button';
 import { paths } from '../../constants/paths';
+import { useEffect, useState } from 'react';
+import { UploadIcon } from '../../components/icons/UploadIcon';
 
 export type BookFormValues = {
   title: string;
@@ -24,6 +26,7 @@ type BookFormProps = {
   submitLabel: string;
   submitting?: boolean;
   formError?: string | null;
+  currentCoverUrl?: string | null;
 };
 
 const currentYear = new Date().getFullYear();
@@ -66,7 +69,83 @@ export function BookForm({
   submitLabel,
   submitting = false,
   formError = null,
+  currentCoverUrl = null,
 }: BookFormProps) {
+  type CoverDropzoneProps = {
+    file: File | null;
+    currentCoverUrl?: string | null;
+    onChange: (file: File | null) => void;
+  };
+
+  function CoverDropzone({
+    file,
+    currentCoverUrl = null,
+    onChange,
+  }: CoverDropzoneProps) {
+    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+    useEffect(() => {
+      if (!file) {
+        setPreviewUrl(null);
+        return;
+      }
+
+      const objectUrl = URL.createObjectURL(file);
+      setPreviewUrl(objectUrl);
+
+      return () => {
+        URL.revokeObjectURL(objectUrl);
+      };
+    }, [file]);
+
+    const shownUrl = previewUrl ?? currentCoverUrl;
+
+    const handleFiles = (files: FileList | null) => {
+      onChange(files?.[0] ?? null);
+    };
+
+    return (
+      <label
+        className="mt-5 flex min-h-52 cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-white/20 bg-[#111827] px-6 py-8 text-center"
+        onDragOver={(event) => event.preventDefault()}
+        onDrop={(event) => {
+          event.preventDefault();
+          handleFiles(event.dataTransfer.files);
+        }}
+      >
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          className="sr-only"
+          onChange={(event) => handleFiles(event.currentTarget.files)}
+        />
+
+        {shownUrl ? (
+          <img
+            src={shownUrl}
+            alt="Cover preview"
+            className="max-h-40 w-auto rounded-lg object-cover"
+          />
+        ) : (
+          <>
+            <UploadIcon />
+            <p className="m-0 text-sm font-medium text-white">
+              Click to upload or drag and drop
+            </p>
+            <p className="mt-2 mb-0 text-xs text-white/50">
+              JPG, PNG, or WEBP (max 5MB)
+            </p>
+          </>
+        )}
+
+        {shownUrl && (
+          <p className="mt-3 mb-0 text-xs text-white/50">
+            Click or drop a new image to replace
+          </p>
+        )}
+      </label>
+    );
+  }
   const handleSubmit = async (
     values: BookFormValues,
     helpers: FormikHelpers<BookFormValues>,
@@ -166,14 +245,11 @@ export function BookForm({
             <h2 className="m-0 text-base font-semibold text-white">
               Cover image
             </h2>
-            <input
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              onChange={(e) => {
-                const file = e.currentTarget.files?.[0] ?? null;
-                setFieldValue('cover', file);
-              }}
-            ></input>
+            <CoverDropzone
+              file={values.cover}
+              currentCoverUrl={currentCoverUrl}
+              onChange={(file) => setFieldValue('cover', file)}
+            />
           </section>
 
           <div className="flex items-center justify-end gap-3 pt-2">

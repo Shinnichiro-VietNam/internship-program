@@ -171,7 +171,9 @@ export function BookEditPage() {
       </div>
 
       {saved && (
-        <p className="mb-4 text-sm font-medium text-emerald-400">Saved</p>
+        <p className="mb-4 text-sm font-medium text-xl text-emerald-400">
+          Book updated successfully.
+        </p>
       )}
 
       <div>
@@ -181,6 +183,7 @@ export function BookEditPage() {
           submitting={submitting}
           formError={formError}
           onSubmit={handleSubmit}
+          currentCoverUrl={book.cover_url}
         />
       </div>
     </div>
