@@ -171,7 +171,7 @@ export function BookEditPage() {
       </div>
 
       {saved && (
-        <p className="mb-4 text-sm font-medium text-xl text-emerald-400">
+        <p className="mb-4 font-medium text-xl text-emerald-400">
           Book updated successfully.
         </p>
       )}
