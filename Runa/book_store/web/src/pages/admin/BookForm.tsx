@@ -107,17 +107,17 @@ export function BookForm({
     return (
       <label
         className="mt-5 flex min-h-52 cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-white/20 bg-[#111827] px-6 py-8 text-center"
-        onDragOver={(event) => event.preventDefault()}
-        onDrop={(event) => {
-          event.preventDefault();
-          handleFiles(event.dataTransfer.files);
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          handleFiles(e.dataTransfer.files);
         }}
       >
         <input
           type="file"
           accept="image/jpeg,image/png,image/webp"
           className="sr-only"
-          onChange={(event) => handleFiles(event.currentTarget.files)}
+          onChange={(e) => handleFiles(e.currentTarget.files)}
         />
 
         {shownUrl ? (
