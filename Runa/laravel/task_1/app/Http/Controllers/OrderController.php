@@ -2,42 +2,44 @@
 
 namespace App\Http\Controllers;
 
-use App\Actions\Order\CreateOrder;
-use App\Http\Requests\StoreOrderRequest;
-use App\Http\Resources\OrderResource;
+use App\Actions\Order\CreateOrderAction;
+use App\Http\Requests\Order\StoreOrderRequest;
+use App\Http\Resources\Order\OrderResource;
+use App\Http\Responses\ResponseData;
 use App\Models\Order;
+use App\Queries\Order\FindOrderQuery;
+use App\Queries\Order\ListOrdersQuery;
 
 class OrderController extends Controller
 {
-    // 1 注文の一覧を取得
-    public function index()
+    public function index(ListOrdersQuery $query): ResponseData
     {
         $this->authorize('viewAny', Order::class);
 
-        $orders = Order::with('customer')->orderBy('order_id', 'desc')->get();
+        $orders = $query->handle(request()->user());
 
-        return $this->httpOk(OrderResource::collection($orders));
+        return $this->httpOk(OrderResource::collection($orders)->resolve());
     }
 
-    // 2注文の詳細を取得
-    public function show(Order $order)
+    public function show(int $order, FindOrderQuery $query): ResponseData
     {
-        $this->authorize('view', $order);
+        $found = $query->handle($order);
 
-        $order->load(['customer', 'orderItems.book']);
+        if ($found === null) {
+            abort(404);
+        }
 
-        return $this->httpOk(new OrderResource($order));
+        $this->authorize('view', $found);
+
+        return $this->httpOk(new OrderResource($found));
     }
 
-    // 3 注文を作成
-    public function store(StoreOrderRequest $request, CreateOrder $createOrder)
+    public function store(StoreOrderRequest $request, CreateOrderAction $action): ResponseData
     {
         $this->authorize('create', Order::class);
 
-        $order = $createOrder->handle($request->validated());
+        $order = $action->handle($request->user(), $request->validated());
 
-        return $this->httpCreated(new OrderResource($order))
-            ->toResponse($request)
-            ->header('Location', route('orders.show', $order));
+        return $this->httpCreated(new OrderResource($order));
     }
 }
