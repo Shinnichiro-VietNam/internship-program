@@ -22,7 +22,7 @@ export function CheckoutPage() {
 
   if (lines.length === 0) {
     return (
-      <div className="mx-auto max-w-370 px-6 py-16">
+      <div className="page-container py-16">
         <EmptyState
           message="Your cart is empty"
           action={
@@ -57,7 +57,7 @@ export function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto grid max-w-370 gap-8 px-6 py-16 lg:grid-cols-[1fr_20rem]">
+    <div className="page-container grid gap-8 py-16 lg:grid-cols-[1fr_20rem]">
       <ul className="m-0 list-none p-0">
         {lines.map((line) => (
           <li

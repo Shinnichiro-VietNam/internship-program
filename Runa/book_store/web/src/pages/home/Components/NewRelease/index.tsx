@@ -13,7 +13,7 @@ type NewReleaseProps = {
 export function NewRelease({ books }: NewReleaseProps) {
   return (
     <section className="pb-20" aria-label="New Release">
-      <div className="mx-auto max-w-370 px-7.5">
+      <div className="page-container">
         <SplitColumns
           main={
             <>

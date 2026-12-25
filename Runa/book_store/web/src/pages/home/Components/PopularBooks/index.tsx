@@ -64,7 +64,7 @@ export function PopularBooks({
         paused.current = false;
       }}
     >
-      <div className="mx-auto max-w-370 px-7.5">
+      <div className="page-container">
         <SectionHeader title={title} action={action} />
         <div className="overflow-hidden">
           <div

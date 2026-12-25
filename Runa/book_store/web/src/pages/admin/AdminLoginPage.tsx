@@ -4,12 +4,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { Input } from '../../components/forms/Input';
 import { PasswordInput } from '../../components/forms/PasswordInput';
-import { FormError } from '../../components/forms/FormError';
-import { formErrorMessages } from '../../helper/formErrorMessages';
 import { Auth } from '../../models/Auth';
 import { useAuthStore } from '../../stores/authStore';
 import { parseApiError } from '../../helper/errors';
-import authLogo from '../../assets/icons/auth-logo.svg';
+import { fieldError, simpleAuthMessage } from '../../helper/authErrors';
+import bookoryLogo from '../../assets/icons/logo.svg';
 import authGrid from '../../assets/icons/grid-01.svg';
 
 type AdminLoginValues = {
@@ -18,8 +17,10 @@ type AdminLoginValues = {
 };
 
 const validationSchema = Yup.object({
-  email: Yup.string().email('Invalid email').required('Required'),
-  password: Yup.string().min(8, 'At least 8 characters').required('Required'),
+  email: Yup.string().email('Enter a valid email.').required('Email is required.'),
+  password: Yup.string()
+    .min(8, 'Password must be at least 8 characters.')
+    .required('Password is required.'),
 });
 
 export function AdminLoginPage() {
@@ -46,7 +47,7 @@ export function AdminLoginPage() {
         }
         setErrors(fieldErrors);
       } else {
-        setFormError(parsed.message);
+        setFormError(simpleAuthMessage(parsed.message));
       }
     } finally {
       setSubmitting(false);
@@ -105,9 +106,6 @@ export function AdminLoginPage() {
                 submitCount,
               }) => (
                 <Form noValidate>
-                  <FormError
-                    messages={formErrorMessages(errors, submitCount, formError)}
-                  />
                   <Input
                     label="Email"
                     name="email"
@@ -117,7 +115,10 @@ export function AdminLoginPage() {
                     value={values.email}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    error={touched.email ? errors.email : undefined}
+                    error={fieldError(
+                      Boolean(touched.email) || submitCount > 0,
+                      errors.email,
+                    )}
                   />
                   <PasswordInput
                     label="Password"
@@ -127,8 +128,16 @@ export function AdminLoginPage() {
                     value={values.password}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    error={touched.password ? errors.password : undefined}
+                    error={fieldError(
+                      Boolean(touched.password) || submitCount > 0,
+                      errors.password,
+                    )}
                   />
+                  {formError && (
+                    <p className="form-alert" role="alert">
+                      {formError}
+                    </p>
+                  )}
                   <button
                     type="submit"
                     disabled={isSubmitting}
@@ -168,9 +177,9 @@ export function AdminLoginPage() {
           className="pointer-events-none absolute bottom-0 left-0 w-[42%] max-w-70 rotate-180"
         />
         <div className="relative z-10 flex flex-col items-center px-10 text-center">
-          <img src={authLogo} alt="" className="h-12 w-auto" />
+          <img src={bookoryLogo} alt="Bookory" className="h-12 w-auto" />
           <p className="mt-4 max-w-xs text-sm leading-6 text-white/70">
-            Free and Open-Source Tailwind CSS Admin Dashboard Template
+            Manage books and orders for the Bookory store.
           </p>
         </div>
       </aside>

@@ -23,9 +23,9 @@ const columns = [
 ];
 
 const pillClass: Record<OrderStatus, string> = {
-  pending: 'bg-white/10 text-white/70',
-  paid: 'bg-[rgba(130,209,117,0.2)] text-[#82D175]',
-  cancelled: 'bg-[rgba(255,77,79,0.2)] text-[#FF4D4F]',
+  pending: 'bg-[#f5b942]/20 text-[#f5b942]',
+  paid: 'bg-[#3dd68c]/20 text-[#3dd68c]',
+  cancelled: 'bg-[#ff6b6b]/20 text-[#ff6b6b]',
 };
 
 function formatDate(iso: string): string {

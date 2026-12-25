@@ -14,7 +14,9 @@ export function Pagination({
   variant = 'simple',
 }: PaginationProps) {
   if (variant === 'pages') {
-    const pages = Array.from({ length: Math.max(lastPage, 1) }, (_, index) => index + 1);
+    if (lastPage <= 1) return null;
+
+    const pages = Array.from({ length: lastPage }, (_, index) => index + 1);
 
     return (
       <nav className="admin-pager flex items-center gap-2" aria-label="Pagination">

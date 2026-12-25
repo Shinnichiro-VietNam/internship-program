@@ -115,7 +115,7 @@ export function BookDetailPage() {
   const src = getBookCover(book.id);
 
   return (
-    <div className="page-container">
+    <div className="page-container py-8">
       <Breadcrumb
         items={[{ label: 'Home', to: paths.home }, { label: book.title }]}
       />

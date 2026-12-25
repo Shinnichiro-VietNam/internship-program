@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { Auth } from '../../models/Auth';
 import { useAuthStore } from '../../stores/authStore';
@@ -42,13 +42,18 @@ export function AccountPage() {
   };
 
   return (
-    <div className="p-8 max-w-md mx-auto space-y-4">
-      <h1 className="text-2xl font-bold">Account</h1>
-      <p>Name: {user?.name}</p>
-      <p>Email: {user?.email}</p>
-      <Button type="button" onClick={handleLogout}>
-        Logout
-      </Button>
+    <div className="page-container py-16">
+      <div className="max-w-md space-y-4">
+        <h1 className="text-2xl font-bold">Account</h1>
+        <p>Name: {user?.name}</p>
+        <p>Email: {user?.email}</p>
+        <Link to={paths.orders} className="inline-block text-accent no-underline">
+          View orders
+        </Link>
+        <Button type="button" onClick={handleLogout}>
+          Logout
+        </Button>
+      </div>
     </div>
   );
 }

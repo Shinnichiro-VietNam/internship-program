@@ -7,20 +7,23 @@ import { Input } from '../../components/forms/Input';
 import { Button } from '../../components/ui/Button';
 import { PasswordInput } from '../../components/forms/PasswordInput';
 import { PasswordStrength } from '../../components/forms/PasswordStrength';
-import { FormError } from '../../components/forms/FormError';
-import { formErrorMessages } from '../../helper/formErrorMessages';
 import { Auth } from '../../models/Auth';
 import { useAuthStore } from '../../stores/authStore';
 import { parseApiError } from '../../helper/errors';
+import { fieldError, simpleAuthMessage } from '../../helper/authErrors';
 import { paths } from '../../constants/paths';
 
 const validationSchema = Yup.object({
-  name: Yup.string().required('Required'),
-  email: Yup.string().email('Invalid email').required('Required'),
-  password: Yup.string().min(8, 'At least 8 characters').required('Required'),
+  name: Yup.string().required('Name is required.'),
+  email: Yup.string()
+    .email('Enter a valid email.')
+    .required('Email is required.'),
+  password: Yup.string()
+    .min(8, 'Password must be at least 8 characters.')
+    .required('Password is required.'),
   password_confirmation: Yup.string()
-    .required('Required')
-    .oneOf([Yup.ref('password')], 'Passwords must match'),
+    .required('Confirm your password.')
+    .oneOf([Yup.ref('password')], 'Passwords do not match.'),
 });
 
 type RegisterValues = {
@@ -33,7 +36,6 @@ type RegisterValues = {
 export function RegisterPage() {
   const navigate = useNavigate();
   const [formError, setFormError] = useState<string | null>(null);
-  const [role, setRole] = useState<'customer' | 'seller'>('customer');
 
   return (
     <AuthLayout title="Register">
@@ -63,7 +65,7 @@ export function RegisterPage() {
               }
               setErrors(fieldErrors);
             } else {
-              setFormError(parsed.message);
+              setFormError(simpleAuthMessage(parsed.message));
             }
           } finally {
             setSubmitting(false);
@@ -80,9 +82,6 @@ export function RegisterPage() {
           submitCount,
         }) => (
           <Form noValidate>
-            <FormError
-              messages={formErrorMessages(errors, submitCount, formError)}
-            />
             <h2 className="form-title">Register</h2>
             <Input
               label="Full name"
@@ -93,7 +92,10 @@ export function RegisterPage() {
               value={values.name}
               onChange={handleChange}
               onBlur={handleBlur}
-              error={touched.name ? errors.name : undefined}
+              error={fieldError(
+                Boolean(touched.name) || submitCount > 0,
+                errors.name,
+              )}
             />
             <Input
               label="Email address"
@@ -104,7 +106,10 @@ export function RegisterPage() {
               value={values.email}
               onChange={handleChange}
               onBlur={handleBlur}
-              error={touched.email ? errors.email : undefined}
+              error={fieldError(
+                Boolean(touched.email) || submitCount > 0,
+                errors.email,
+              )}
             />
             <PasswordInput
               label="Password"
@@ -114,7 +119,10 @@ export function RegisterPage() {
               value={values.password}
               onChange={handleChange}
               onBlur={handleBlur}
-              error={touched.password ? errors.password : undefined}
+              error={fieldError(
+                Boolean(touched.password) || submitCount > 0,
+                errors.password,
+              )}
             />
             <div className="password-hint-row">
               <p
@@ -136,36 +144,17 @@ export function RegisterPage() {
               value={values.password_confirmation}
               onChange={handleChange}
               onBlur={handleBlur}
-              error={
-                touched.password_confirmation
-                  ? errors.password_confirmation
-                  : undefined
-              }
+              error={fieldError(
+                Boolean(touched.password_confirmation) || submitCount > 0,
+                errors.password_confirmation,
+              )}
             />
 
-            <p className="form-row user-role">
-              <label className="radio">
-                <input
-                  type="radio"
-                  name="role"
-                  value="customer"
-                  checked={role === 'customer'}
-                  onChange={() => setRole('customer')}
-                />
-                I am a customer
-              </label>
-              <br />
-              <label className="radio">
-                <input
-                  type="radio"
-                  name="role"
-                  value="seller"
-                  checked={role === 'seller'}
-                  onChange={() => setRole('seller')}
-                />
-                I am a vendor
-              </label>
-            </p>
+            {formError && (
+              <p className="form-alert" role="alert">
+                {formError}
+              </p>
+            )}
 
             <Button
               type="submit"

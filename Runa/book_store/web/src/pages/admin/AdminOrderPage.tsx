@@ -18,9 +18,9 @@ const columns = [
 ];
 
 const pillClass: Record<OrderStatus, string> = {
-  pending: 'bg-neutral-200 text-neutral-600',
-  paid: 'bg-[rgba(130,209,117,0.2)] text-[#2f7d46]',
-  cancelled: 'bg-[rgba(255,77,79,0.15)] text-[#c4383b]',
+  pending: 'bg-[#f5b942]/20 text-[#f5b942]',
+  paid: 'bg-[#3dd68c]/20 text-[#3dd68c]',
+  cancelled: 'bg-[#ff6b6b]/20 text-[#ff6b6b]',
 };
 
 function formatDate(iso: string): string {
@@ -84,7 +84,7 @@ export function AdminOrderPage() {
         <p className="m-0">{order.user.email}</p>
         <p className="mt-3 mb-0">
           <span
-            className={`inline-block rounded-full px-2.5 py-0.5 text-xs capitalize ${pillClass[order.status]}`}
+            className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${pillClass[order.status]}`}
           >
             {order.status}
           </span>

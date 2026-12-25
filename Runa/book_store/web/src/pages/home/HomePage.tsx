@@ -60,7 +60,7 @@ export function HomePage() {
     <>
       <Hero />
       <section className="pt-17.5 pb-20">
-        <div className="mx-auto max-w-370 px-3.75">
+        <div className="page-container">
           <SectionHeader
             title={title ? `${total} results for “${title}”` : 'Popular Books'}
             action={
