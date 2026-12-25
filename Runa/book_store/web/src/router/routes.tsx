@@ -19,7 +19,6 @@ import { AdminOrdersPage } from '../pages/admin/AdminOrdersPage';
 import { AdminOrderPage } from '../pages/admin/AdminOrderPage';
 import { CheckoutPage } from '../pages/checkout/CheckoutPage';
 import { OrderPage } from '../pages/orders/OrderPage';
-import { OrdersPage } from '../pages/orders/OrdersPage';
 
 export const routes: RouteObject[] = [
   {
@@ -33,7 +32,6 @@ export const routes: RouteObject[] = [
         children: [
           { path: 'account', element: <AccountPage /> },
           { path: 'checkout', element: <CheckoutPage /> },
-          { path: 'orders', element: <OrdersPage /> },
           { path: 'orders/:id', element: <OrderPage /> },
         ],
       },
