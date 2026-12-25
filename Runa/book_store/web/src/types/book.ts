@@ -6,6 +6,7 @@ export type Book = {
   stock_qty: number;
   published_year: number | null;
   rating?: number;
+  cover_url?: string | null;
 };
 export type BookListData = {
   items: Book[];

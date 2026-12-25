@@ -65,7 +65,7 @@ export function CheckoutPage() {
             className="flex items-center gap-4 border-b border-neutral-200 py-4"
           >
             <div className="w-16 shrink-0">
-              <BookCover src={getBookCover(line.bookId)} />
+              <BookCover src={line.coverUrl ?? getBookCover(line.bookId)} />
             </div>
             <div className="min-w-0 flex-1">
               <p className="m-0 font-semibold text-ink">{line.title}</p>

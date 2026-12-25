@@ -13,7 +13,9 @@ import { fieldError, simpleAuthMessage } from '../../helper/authErrors';
 import { paths } from '../../constants/paths';
 
 const validationSchema = Yup.object({
-  email: Yup.string().email('Enter a valid email.').required('Email is required.'),
+  email: Yup.string()
+    .email('Enter a valid email.')
+    .required('Email is required.'),
   password: Yup.string()
     .min(8, 'Password must be at least 8 characters.')
     .required('Password is required.'),
@@ -74,6 +76,11 @@ export function LoginPage() {
         }) => (
           <Form noValidate>
             <h2 className="form-title">Login</h2>
+            {formError && (
+              <p className="form-alert" role="alert">
+                {formError}
+              </p>
+            )}
             <Input
               label="Email address"
               name="email"
@@ -115,12 +122,6 @@ export function LoginPage() {
             <p className="lost_password">
               <a href="#">Lost your password?</a>
             </p>
-
-            {formError && (
-              <p className="form-alert" role="alert">
-                {formError}
-              </p>
-            )}
 
             <Button
               type="submit"

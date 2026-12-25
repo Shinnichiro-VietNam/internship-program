@@ -73,7 +73,7 @@ export function CartDrawer() {
           ) : (
             <ul className="m-0 flex list-none flex-col gap-4 pt-3.5 pr-7.5 pb-3.75 pl-3.75">
               {lines.map((line) => {
-                const src = getBookCover(line.bookId);
+                const src = line.coverUrl ?? getBookCover(line.bookId);
                 return (
                   <li
                     key={line.bookId}
