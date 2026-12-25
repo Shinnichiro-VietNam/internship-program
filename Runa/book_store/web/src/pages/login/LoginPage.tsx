@@ -6,16 +6,17 @@ import { AuthLayout } from '../../components/layout/AuthLayout';
 import { Input } from '../../components/forms/Input';
 import { Button } from '../../components/ui/Button';
 import { PasswordInput } from '../../components/forms/PasswordInput';
-import { FormError } from '../../components/forms/FormError';
-import { formErrorMessages } from '../../helper/formErrorMessages';
 import { Auth } from '../../models/Auth';
 import { useAuthStore } from '../../stores/authStore';
 import { parseApiError } from '../../helper/errors';
+import { fieldError, simpleAuthMessage } from '../../helper/authErrors';
 import { paths } from '../../constants/paths';
 
 const validationSchema = Yup.object({
-  email: Yup.string().email('Invalid email').required('Required'),
-  password: Yup.string().min(8, 'At least 8 characters').required('Required'),
+  email: Yup.string().email('Enter a valid email.').required('Email is required.'),
+  password: Yup.string()
+    .min(8, 'Password must be at least 8 characters.')
+    .required('Password is required.'),
 });
 
 type LoginValues = {
@@ -35,7 +36,7 @@ export function LoginPage() {
     setFormError(null);
     try {
       const res = await Auth.login(values);
-      useAuthStore.getState().setToken(res.data.token);
+      useAuthStore.getState().setToken(res.data.token, remember);
       const me = await Auth.me();
       useAuthStore.getState().setUser(me.data);
       navigate(paths.home);
@@ -48,7 +49,7 @@ export function LoginPage() {
         }
         setErrors(fieldErrors);
       } else {
-        setFormError(parsed.message);
+        setFormError(simpleAuthMessage(parsed.message));
       }
     } finally {
       setSubmitting(false);
@@ -60,7 +61,6 @@ export function LoginPage() {
       <Formik
         initialValues={{ email: '', password: '' }}
         validationSchema={validationSchema}
-        validateOnMount
         onSubmit={handleSubmit}
       >
         {({
@@ -69,14 +69,10 @@ export function LoginPage() {
           touched,
           handleChange,
           handleBlur,
-          isValid,
           isSubmitting,
           submitCount,
         }) => (
           <Form noValidate>
-            <FormError
-              messages={formErrorMessages(errors, submitCount, formError)}
-            />
             <h2 className="form-title">Login</h2>
             <Input
               label="Email address"
@@ -87,7 +83,10 @@ export function LoginPage() {
               value={values.email}
               onChange={handleChange}
               onBlur={handleBlur}
-              error={touched.email ? errors.email : undefined}
+              error={fieldError(
+                Boolean(touched.email) || submitCount > 0,
+                errors.email,
+              )}
             />
             <PasswordInput
               label="Password"
@@ -97,7 +96,10 @@ export function LoginPage() {
               value={values.password}
               onChange={handleChange}
               onBlur={handleBlur}
-              error={touched.password ? errors.password : undefined}
+              error={fieldError(
+                Boolean(touched.password) || submitCount > 0,
+                errors.password,
+              )}
             />
 
             <label className="rememberme" htmlFor="rememberme">
@@ -114,11 +116,17 @@ export function LoginPage() {
               <a href="#">Lost your password?</a>
             </p>
 
+            {formError && (
+              <p className="form-alert" role="alert">
+                {formError}
+              </p>
+            )}
+
             <Button
               type="submit"
               size="lg"
               fullWidth
-              disabled={!isValid || isSubmitting}
+              disabled={isSubmitting}
               className="auth-submit clear-both"
             >
               {isSubmitting ? 'Logging in…' : 'Log in'}

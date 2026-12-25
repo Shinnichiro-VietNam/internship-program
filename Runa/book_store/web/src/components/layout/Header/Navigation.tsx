@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { ChevronIcon } from '../../icons/ChevronIcon';
 import { paths } from '../../../constants/paths';
+import { useAuthStore } from '../../../stores/authStore';
 
 const pageItems = [
   'All Authors',
@@ -11,12 +12,20 @@ const pageItems = [
 ];
 
 type MenuId =
-  'home' | 'shop' | 'cart' | 'vendor' | 'pages' | 'blog' | 'contact';
+  | 'home'
+  | 'shop'
+  | 'cart'
+  | 'orders'
+  | 'vendor'
+  | 'pages'
+  | 'blog'
+  | 'contact';
 
 const menuClass: Record<MenuId, string> = {
   home: 'header-menu-parent',
   shop: 'header-menu-parent',
   cart: 'header-menu-parent',
+  orders: 'header-menu-parent',
   vendor: 'header-menu-parent',
   pages: 'header-menu-parent header-menu-pages',
   blog: 'header-menu-parent',
@@ -28,12 +37,14 @@ type MenuItem = {
   label: string;
   to?: string;
   caret: boolean;
+  end?: boolean;
 };
 
 const menu: MenuItem[] = [
   { id: 'home', label: 'Home', to: paths.home, caret: false },
   { id: 'shop', label: 'Shop', caret: false },
   { id: 'cart', label: 'Cart', to: paths.cart, caret: false },
+  { id: 'orders', label: 'Orders', to: paths.orders, caret: false, end: false },
   { id: 'vendor', label: 'Vendor', caret: false },
   { id: 'pages', label: 'Pages', caret: true },
   { id: 'blog', label: 'Blog', caret: false },
@@ -47,7 +58,7 @@ function MenuLink({ item }: { item: MenuItem }) {
     return (
       <NavLink
         to={item.to}
-        end
+        end={item.end ?? true}
         className={({ isActive }) =>
           isActive ? 'text-accent' : 'text-ink hover:text-accent'
         }
@@ -90,11 +101,16 @@ function NavItem({ item }: { item: MenuItem }) {
 }
 
 export function Navigation() {
+  const token = useAuthStore((s) => s.token);
+  const items = token
+    ? menu
+    : menu.filter((item) => item.id !== 'orders');
+
   return (
     <nav className="border-b border-border bg-background" aria-label="Main">
-      <div className="px-7.5">
-        <ul className="header-menu mx-auto flex max-w-370 items-center justify-center">
-          {menu.map((item) => (
+      <div className="page-container">
+        <ul className="header-menu flex items-center justify-center">
+          {items.map((item) => (
             <NavItem key={item.id} item={item} />
           ))}
         </ul>

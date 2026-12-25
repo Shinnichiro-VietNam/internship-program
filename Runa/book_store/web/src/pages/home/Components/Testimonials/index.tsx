@@ -109,7 +109,7 @@ export function Testimonials() {
         paused.current = false;
       }}
     >
-      <div className="mx-auto max-w-370 px-7.5">
+      <div className="page-container">
         <SectionHeader
           title="What Client Says"
           action={

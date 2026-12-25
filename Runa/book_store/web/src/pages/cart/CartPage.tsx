@@ -13,7 +13,7 @@ export function CartPage() {
   return (
     <div>
       <div className="w-full bg-mist">
-        <section className="page-container flex w-full max-w-370 flex-col items-center justify-center  text-center md:px-7.5 lg:h-50 lg:flex-row lg:justify-between lg:text-left">
+        <section className="page-container flex w-full flex-col items-start justify-center py-8 text-left lg:h-50 lg:flex-row lg:items-center lg:justify-between lg:py-0">
           <h1 className="mb-2.5 text-[40px] font-semibold text-ink lg:mb-0 lg:text-[64px]">
             Cart
           </h1>
@@ -23,7 +23,7 @@ export function CartPage() {
         </section>
       </div>
 
-      <div className="mx-auto max-w-370 md:px-7.5 mt-15 mb-10">
+      <div className="page-container mt-15 mb-10">
         {lines.length === 0 ? (
           <div className="py-16 text-center">
             <div className="mb-7.5 pb-4.5 pt-5.75 px-7.5">

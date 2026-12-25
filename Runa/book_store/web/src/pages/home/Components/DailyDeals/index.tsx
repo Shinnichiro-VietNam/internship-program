@@ -11,7 +11,7 @@ type DailyDealsProps = {
 export function DailyDeals({ books }: DailyDealsProps) {
   return (
     <section className="pb-20" aria-label="Daily Deals">
-      <div className="mx-auto max-w-370 px-3.75">
+      <div className="page-container">
         <SectionHeader title="Daily Deals" />
         <SplitColumns
           columns="grid-cols-[minmax(0,1fr)_270px]"

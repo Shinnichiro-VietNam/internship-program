@@ -4,11 +4,12 @@ namespace App\Queries\Order;
 
 use App\Models\Order;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Http\Request;
 
 final class ListOrdersQuery
 {
-    public function handle(User $user): Collection
+    public function paginate(Request $request, User $user): LengthAwarePaginator
     {
         $query = Order::query()->with(['user', 'items.book'])->latest('id');
 
@@ -16,6 +17,9 @@ final class ListOrdersQuery
             $query->where('user_id', $user->id);
         }
 
-        return $query->get();
+        $perPage = (int) $request->query('per_page', 15);
+        $perPage = min(max($perPage, 1), 50);
+
+        return $query->paginate($perPage);
     }
 }

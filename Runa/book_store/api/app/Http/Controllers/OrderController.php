@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\PaginationResource;
+use Illuminate\Http\Request;
 use App\Actions\Order\CreateOrderAction;
 use App\Http\Requests\Order\StoreOrderRequest;
 use App\Http\Resources\Order\OrderResource;
@@ -12,13 +14,13 @@ use App\Queries\Order\ListOrdersQuery;
 
 class OrderController extends Controller
 {
-    public function index(ListOrdersQuery $query): ResponseData
+    public function index(Request $request, ListOrdersQuery $query): ResponseData
     {
         $this->authorize('viewAny', Order::class);
-
-        $orders = $query->handle(request()->user());
-
-        return $this->httpOk(OrderResource::collection($orders)->resolve());
+        $orders = $query->paginate($request, $request->user());
+        return $this->httpOk(
+            (new PaginationResource($orders, OrderResource::class))->resolve()
+        );
     }
 
     public function show(int $order, FindOrderQuery $query): ResponseData
