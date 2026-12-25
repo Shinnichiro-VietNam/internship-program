@@ -8,11 +8,11 @@ import { getBookCover } from '../../helper/bookCover';
 import { paths } from '../../constants/paths';
 
 type BookCardProps = {
-  book: Book & { cover?: string; rating?: number };
+  book: Book;
 };
 
 export function BookCard({ book }: BookCardProps) {
-  const src = book.cover ?? getBookCover(book.id);
+  const src = book.cover_url ?? getBookCover(book.id);
   const price = formatPrice(book.price);
 
   return (

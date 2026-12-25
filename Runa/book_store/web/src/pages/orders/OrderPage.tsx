@@ -101,13 +101,15 @@ export function OrderPage() {
         </p>
         <p className="mt-0 text-lg font-semibold">{formatPrice(order.total)}</p>
         <div className="mt-8 overflow-x-auto">
-          <table className="w-full min-w-120 border-collapse">
+          <table className="shop-table w-full min-w-120 border-collapse">
             <thead>
               <tr className="border-b border-neutral-200 text-left">
                 <th className="py-3">Title</th>
                 <th className="py-3 text-right whitespace-nowrap">Price</th>
                 <th className="py-3 text-right whitespace-nowrap">Quantity</th>
-                <th className="py-3 text-right whitespace-nowrap">Line Total</th>
+                <th className="py-3 text-right whitespace-nowrap">
+                  Line Total
+                </th>
               </tr>
             </thead>
             <tbody>

@@ -8,6 +8,7 @@ export type CartLine = {
   price: number;
   stockQty: number;
   quantity: number;
+  coverUrl: string | null;
 };
 
 type CartState = {
@@ -50,6 +51,7 @@ export const useCartStore = create<CartState>((set, get) => ({
       lines[index] = {
         ...line,
         quantity: nextQty,
+        coverUrl: book.cover_url ?? null,
       };
     } else {
       const stockQty = book.stock_qty;
@@ -61,6 +63,7 @@ export const useCartStore = create<CartState>((set, get) => ({
         price: book.price,
         stockQty,
         quantity: Math.min(quantity, stockQty),
+        coverUrl: book.cover_url ?? null,
       });
     }
     writeCart(lines);

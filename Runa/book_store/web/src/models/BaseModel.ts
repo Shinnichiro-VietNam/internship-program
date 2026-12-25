@@ -1,7 +1,7 @@
-import api from "../plugins/axios";
+import api from '../plugins/axios';
 
 export class BaseModel {
-  static baseUrl = "";
+  static baseUrl = '';
 
   static async index<T>(params?: Record<string, any>): Promise<T> {
     const response = await api.get<T>(`/${this.baseUrl}`, { params });

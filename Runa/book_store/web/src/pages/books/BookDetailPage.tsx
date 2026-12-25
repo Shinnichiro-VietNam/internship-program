@@ -112,7 +112,7 @@ export function BookDetailPage() {
   const remaining = book.stock_qty - inCartQty;
   const atMax = inStock && remaining <= 0;
   const canAdd = inStock && !atMax;
-  const src = getBookCover(book.id);
+  const src = book.cover_url ?? getBookCover(book.id);
 
   return (
     <div className="page-container py-8">
@@ -302,7 +302,7 @@ export function BookDetailPage() {
           {tab === 'description' ? (
             <p className="mt-6 text-neutral-500">No description yet.</p>
           ) : (
-            <table className="border border-neutral-200 max-w-212.5 mx-auto w-full">
+            <table className="shop-table border border-neutral-200 max-w-212.5 mx-auto w-full">
               <tbody>
                 <tr className="border-b border-neutral-200 text-[14px]">
                   <th className="text-left border-r border-neutral-200">
