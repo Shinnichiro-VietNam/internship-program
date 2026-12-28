@@ -8,6 +8,14 @@ export type InvoiceRow = {
   user: { id: number; name: string; email: string };
 };
 
+export type OrderListData = {
+  items: InvoiceRow[];
+  current_page: number;
+  last_page: number;
+  per_page: number;
+  total: number;
+};
+
 export type InvoiceLine = {
   book_id: number;
   title: string;
@@ -23,12 +31,4 @@ export type InvoiceDetail = {
   total: number;
   user: { id: number; name: string; email: string };
   items: InvoiceLine[];
-};
-
-export type OrderListData = {
-  items: InvoiceDetail[];
-  current_page: number;
-  last_page: number;
-  per_page: number;
-  total: number;
 };
