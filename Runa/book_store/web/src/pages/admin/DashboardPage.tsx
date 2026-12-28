@@ -4,6 +4,7 @@ import type { ApiSuccess } from '../../types/api';
 import type { BookListData } from '../../types/book';
 import { PageHeader } from '../../components/admin/PageHeader';
 import { StatCard } from '../../components/admin/StatCard';
+import { paths } from '../../constants/paths';
 import { Order } from '../../models/Order';
 import type { OrderListData } from '../../types/order';
 
@@ -52,6 +53,36 @@ export function DashboardPage() {
           hint="Partial count (first 50)"
         />
         <StatCard label="Orders" value={orderTotal} />
+      </div>
+
+      <div className="mt-6 rounded-2xl border border-white/10 bg-[#1c2434] p-5">
+        <h2 className="m-0 text-base font-semibold text-white">Quick links</h2>
+        <ul className="mt-3 list-none space-y-2 p-0">
+          <li>
+            <Link
+              to={paths.adminBookNew}
+              className="text-[#9cb9ff] no-underline hover:underline"
+            >
+              Add a book
+            </Link>
+          </li>
+          <li>
+            <Link
+              to={paths.adminBooks}
+              className="text-[#9cb9ff] no-underline hover:underline"
+            >
+              Manage books
+            </Link>
+          </li>
+          <li>
+            <Link
+              to={paths.home}
+              className="text-[#9cb9ff] no-underline hover:underline"
+            >
+              View store
+            </Link>
+          </li>
+        </ul>
       </div>
     </div>
   );
