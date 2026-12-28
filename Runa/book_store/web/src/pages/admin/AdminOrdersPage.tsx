@@ -95,7 +95,7 @@ export function AdminOrdersPage() {
           {status === STATUS.EMPTY && (
             <tr>
               <td colSpan={5} className="px-4 py-6">
-                <EmptyState message="No orders yet" />
+                <EmptyState className="text-white/80" message="No orders yet" />
               </td>
             </tr>
           )}
