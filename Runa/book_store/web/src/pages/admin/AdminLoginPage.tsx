@@ -10,6 +10,7 @@ import { parseApiError } from '../../helper/errors';
 import { fieldError, simpleAuthMessage } from '../../helper/authErrors';
 import bookoryLogo from '../../assets/icons/logo.svg';
 import authGrid from '../../assets/icons/grid-01.svg';
+import { paths } from '../../constants/paths';
 
 type AdminLoginValues = {
   email: string;
@@ -17,7 +18,9 @@ type AdminLoginValues = {
 };
 
 const validationSchema = Yup.object({
-  email: Yup.string().email('Enter a valid email.').required('Email is required.'),
+  email: Yup.string()
+    .email('Enter a valid email.')
+    .required('Email is required.'),
   password: Yup.string()
     .min(8, 'Password must be at least 8 characters.')
     .required('Password is required.'),
@@ -35,9 +38,9 @@ export function AdminLoginPage() {
     try {
       const res = await Auth.adminLogin(values);
       useAuthStore.getState().setToken(res.data.token);
+      navigate(paths.admin);
       const me = await Auth.me();
       useAuthStore.getState().setUser(me.data);
-      navigate('/admin');
     } catch (err) {
       const parsed = parseApiError(err);
       if (parsed.fields) {
