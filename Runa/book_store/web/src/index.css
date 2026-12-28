@@ -377,23 +377,6 @@
   color: var(--color-ink);
 }
 
-.user-role label.radio {
-  display: block;
-  margin: 0 0 5px;
-  font-size: 14px;
-  font-weight: 300;
-  line-height: 28px;
-  color: var(--color-ink);
-  cursor: pointer;
-}
-
-.user-role input[type='radio'] {
-  width: 13px;
-  height: 13px;
-  margin: 0 8px 0 0;
-  accent-color: #1a73e8;
-}
-
 .field-error {
   display: block;
   margin-top: 4px;
