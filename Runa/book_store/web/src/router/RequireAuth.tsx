@@ -5,9 +5,7 @@ import { Auth } from '../models/Auth';
 import { useAuthStore } from '../stores/authStore';
 import { paths } from '../constants/paths';
 import { ROLE } from '../constants/roles';
-import { ErrorState } from '../components/ui/ErrorState';
 import { parseApiError } from '../helper/errors';
-import { AdminLayout } from '../components/admin/AdminLayout';
 
 type RequireAuthProps = {
   redirectTo?: string;
@@ -22,7 +20,6 @@ export function RequireAuth({
   const user = useAuthStore((s) => s.user);
   const needsUser = requireAdmin && !!token && !user;
   const [userLoadError, setUserLoadError] = useState<string | null>(null);
-  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     if (!needsUser) return;
@@ -57,7 +54,7 @@ export function RequireAuth({
     return () => {
       cancelled = true;
     };
-  }, [needsUser, retryCount]);
+  }, [needsUser]);
 
   if (!token) {
     return <Navigate to={redirectTo} replace />;
@@ -69,14 +66,7 @@ export function RequireAuth({
     }
 
     if (userLoadError) {
-      return (
-        <AdminLayout>
-          <ErrorState
-            message={userLoadError}
-            onRetry={() => setRetryCount((count) => count + 1)}
-          />
-        </AdminLayout>
-      );
+      return <Outlet />;
     }
 
     if (needsUser) {
