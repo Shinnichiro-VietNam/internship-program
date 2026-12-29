@@ -9,7 +9,7 @@ export type InvoiceRow = {
 };
 
 export type OrderListData = {
-  items: InvoiceRow[];
+  items: InvoiceDetail[];
   current_page: number;
   last_page: number;
   per_page: number;
