@@ -42,7 +42,7 @@ export function CartPage() {
           <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
             <div>
               <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left">
+                <table className="shop-table w-full border-collapse text-left">
                   <thead>
                     <tr className="border-b border-neutral-200 text-xs tracking-wide text-neutral-500 uppercase">
                       <th className="px-2 py-3 font-normal" />

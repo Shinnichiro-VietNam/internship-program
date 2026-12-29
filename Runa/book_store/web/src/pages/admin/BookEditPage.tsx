@@ -55,17 +55,25 @@ export function BookEditPage() {
     setSaved(false);
     setSubmitting(true);
 
-    const payload = {
-      title: values.title,
-      author: values.author,
-      price: values.price,
-      stock_qty: values.stock_qty,
-      published_year:
-        values.published_year === '' ? null : values.published_year,
-    };
+    const formData = new FormData();
+    formData.append('title', values.title);
+    formData.append('author', values.author);
+    formData.append('price', String(values.price));
+    formData.append('stock_qty', String(values.stock_qty));
+
+    if (values.published_year !== '' && values.published_year !== null) {
+      formData.append('published_year', String(values.published_year));
+    }
+
+    if (values.cover) {
+      formData.append('cover', values.cover);
+    }
 
     try {
-      const response = await Book.update<ApiSuccess<BookType>>(id, payload);
+      const response = await Book.updateWithCover<ApiSuccess<BookType>>(
+        id,
+        formData,
+      );
       setBook(response.data);
       setSaved(true);
     } catch (error) {
@@ -132,6 +140,7 @@ export function BookEditPage() {
     price: book.price,
     stock_qty: book.stock_qty,
     published_year: book.published_year ?? '',
+    cover: null,
   };
 
   return (
@@ -139,13 +148,19 @@ export function BookEditPage() {
       <div className="mb-5 flex items-center justify-between gap-4">
         <h1 className="m-0 text-2xl font-semibold text-white">Edit book</h1>
         <p className="m-0 text-sm text-white/50">
-          <Link to={paths.admin} className="text-white/50 no-underline hover:text-white">
+          <Link
+            to={paths.admin}
+            className="text-white/50 no-underline hover:text-white"
+          >
             Home
           </Link>
           <span className="mx-2" aria-hidden="true">
             ›
           </span>
-          <Link to={paths.adminBooks} className="text-white/50 no-underline hover:text-white">
+          <Link
+            to={paths.adminBooks}
+            className="text-white/50 no-underline hover:text-white"
+          >
             Books
           </Link>
           <span className="mx-2" aria-hidden="true">
@@ -156,7 +171,9 @@ export function BookEditPage() {
       </div>
 
       {saved && (
-        <p className="mb-4 text-sm font-medium text-emerald-400">Saved</p>
+        <p className="mb-4 font-medium text-xl text-emerald-400">
+          Book updated successfully.
+        </p>
       )}
 
       <div>
@@ -166,6 +183,7 @@ export function BookEditPage() {
           submitting={submitting}
           formError={formError}
           onSubmit={handleSubmit}
+          currentCoverUrl={book.cover_url}
         />
       </div>
     </div>

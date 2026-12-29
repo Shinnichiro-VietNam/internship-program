@@ -13,6 +13,7 @@ const emptyValues: BookFormValues = {
   price: '',
   stock_qty: '',
   published_year: '',
+  cover: null,
 };
 
 export function BookCreatePage() {
@@ -27,17 +28,22 @@ export function BookCreatePage() {
     setFormError(null);
     setSubmitting(true);
 
-    const payload = {
-      title: values.title,
-      author: values.author,
-      price: values.price,
-      stock_qty: values.stock_qty,
-      published_year:
-        values.published_year === '' ? null : values.published_year,
-    };
+    const formData = new FormData();
+    formData.append('title', values.title);
+    formData.append('author', values.author);
+    formData.append('price', String(values.price));
+    formData.append('stock_qty', String(values.stock_qty));
+
+    if (values.published_year !== '' && values.published_year !== null) {
+      formData.append('published_year', String(values.published_year));
+    }
+
+    if (values.cover) {
+      formData.append('cover', values.cover);
+    }
 
     try {
-      await Book.store(payload);
+      await Book.storeWithCover(formData);
       navigate(paths.adminBooks);
     } catch (error) {
       if (axios.isAxiosError(error) && error.response?.status === 403) {
@@ -66,13 +72,19 @@ export function BookCreatePage() {
       <div className="mb-5 flex items-center justify-between gap-4">
         <h1 className="m-0 text-2xl font-semibold text-white">Add book</h1>
         <p className="m-0 text-sm text-white/50">
-          <Link to={paths.admin} className="text-white/50 no-underline hover:text-white">
+          <Link
+            to={paths.admin}
+            className="text-white/50 no-underline hover:text-white"
+          >
             Home
           </Link>
           <span className="mx-2" aria-hidden="true">
             ›
           </span>
-          <Link to={paths.adminBooks} className="text-white/50 no-underline hover:text-white">
+          <Link
+            to={paths.adminBooks}
+            className="text-white/50 no-underline hover:text-white"
+          >
             Books
           </Link>
           <span className="mx-2" aria-hidden="true">

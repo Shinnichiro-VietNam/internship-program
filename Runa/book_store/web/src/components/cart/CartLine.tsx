@@ -17,7 +17,7 @@ type Props = {
 export function CartLine({ line }: Props) {
   const remove = useCartStore((s) => s.remove);
   const setQuantity = useCartStore((s) => s.setQuantity);
-  const src = getBookCover(line.bookId);
+  const src = line.coverUrl ?? getBookCover(line.bookId);
 
   return (
     <tr className="border-b border-neutral-200">

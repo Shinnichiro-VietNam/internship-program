@@ -19,10 +19,10 @@ import { STATUS, type Status } from '../../constants/status';
 const columns = [
   { key: 'id', header: 'ID' },
   { key: 'title', header: 'Title' },
-  { key: 'price', header: 'Price', align: 'right' as const },
+  { key: 'price', header: 'Price' },
   { key: 'stock', header: 'Stock' },
   { key: 'published', header: 'Published' },
-  { key: 'actions', header: 'Actions', align: 'right' as const },
+  { key: 'actions', header: 'Actions' },
 ];
 
 const PER_PAGE = 7;
@@ -180,6 +180,7 @@ export function AdminBooksPage() {
               <tr>
                 <td colSpan={6} className="px-4 py-6">
                   <EmptyState
+                    className="text-white/80"
                     message="No books yet"
                     action={
                       <Link to={paths.adminBookNew} className="no-underline">
@@ -206,45 +207,43 @@ export function AdminBooksPage() {
 
             {status === STATUS.READY &&
               books.map((book) => (
-                  <tr key={book.id}>
-                    <td className="px-4 py-3 text-white/50">{book.id}</td>
-                    <td className="px-4 py-3">
-                      <div className="font-semibold text-white">
-                        {book.title}
-                      </div>
-                      <div className="text-sm text-white/50">{book.author}</div>
-                    </td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap">
-                      {formatPrice(book.price)}
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <div className="flex items-center gap-2 whitespace-nowrap">
-                        <StockBadge stockQty={book.stock_qty} />
-                        <span>{book.stock_qty}</span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      {book.published_year ?? '—'}
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center justify-end gap-2 whitespace-nowrap">
-                        <Link
-                          to={paths.adminBookEdit(book.id)}
-                          className="inline-flex h-8 items-center rounded-lg border border-white/16 px-3 text-sm text-white no-underline hover:bg-white/10"
-                        >
-                          Edit
-                        </Link>
-                        <button
-                          type="button"
-                          className="inline-flex h-8 items-center rounded-lg border border-[#f97066]/40 px-3 text-sm text-[#f97066] hover:bg-[#f97066]/10"
-                          onClick={() => handleDelete(book)}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                <tr key={book.id}>
+                  <td className="px-4 py-3 text-white/50">{book.id}</td>
+                  <td className="px-4 py-3">
+                    <div className="font-semibold text-white">{book.title}</div>
+                    <div className="text-sm text-white/50">{book.author}</div>
+                  </td>
+                  <td className="px-4 py-3 whitespace-nowrap">
+                    {formatPrice(book.price)}
+                  </td>
+                  <td className="px-4 py-3 whitespace-nowrap">
+                    <div className="flex items-center gap-2 whitespace-nowrap">
+                      <StockBadge stockQty={book.stock_qty} />
+                      <span>{book.stock_qty}</span>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 whitespace-nowrap">
+                    {book.published_year ?? '—'}
+                  </td>
+                  <td className="px-4 py-3 whitespace-nowrap">
+                    <div className="inline-flex items-center gap-2">
+                      <Link
+                        to={paths.adminBookEdit(book.id)}
+                        className="inline-flex h-8 items-center rounded-lg border border-white/16 px-3 text-sm text-white no-underline hover:bg-white/10"
+                      >
+                        Edit
+                      </Link>
+                      <button
+                        type="button"
+                        className="inline-flex h-8 items-center rounded-lg border border-[#f97066]/40 px-3 text-sm text-[#f97066] hover:bg-[#f97066]/10"
+                        onClick={() => handleDelete(book)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
           </DataTable>
         </div>
 

@@ -1916,7 +1916,10 @@
 .share-linkedin {background: #0077B5}
 .share-pinterest {background: #E60023}
 
-table, th, td {
+
+.shop-table,
+.shop-table th,
+.shop-table td {
   padding: 1em 1.41575em;
   text-align: left;
   vertical-align: top;

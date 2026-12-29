@@ -19,6 +19,7 @@ class StoreBookRequest extends FormRequest
             'price'          => 'sometimes|numeric|gt:0',
             'stock_qty'      => 'sometimes|integer|min:0',
             'published_year' => 'nullable|integer',
+            'cover'          => ['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
         ];
     }
 }
