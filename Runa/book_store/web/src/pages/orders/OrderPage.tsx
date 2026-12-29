@@ -57,8 +57,8 @@ export function OrderPage() {
         <EmptyState
           message="Order not found"
           action={
-            <Link to={paths.home} className="text-accent no-underline">
-              Back to the store
+            <Link to={paths.orders} className="text-accent no-underline">
+              Back to orders
             </Link>
           }
         />
