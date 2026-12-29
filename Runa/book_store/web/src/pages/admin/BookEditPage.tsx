@@ -60,10 +60,12 @@ export function BookEditPage() {
     formData.append('author', values.author);
     formData.append('price', String(values.price));
     formData.append('stock_qty', String(values.stock_qty));
-
-    if (values.published_year !== '' && values.published_year !== null) {
-      formData.append('published_year', String(values.published_year));
-    }
+    formData.append(
+      'published_year',
+      values.published_year === '' || values.published_year === null
+        ? ''
+        : String(values.published_year),
+    );
 
     if (values.cover) {
       formData.append('cover', values.cover);
