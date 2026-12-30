@@ -2,12 +2,27 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Order } from '../../models/Order';
 import type { ApiSuccess } from '../../types/api';
-import type { InvoiceDetail } from '../../types/order';
+import type { InvoiceDetail, OrderStatus } from '../../types/order';
+import { Breadcrumb } from '../../components/ui/Breadcrumb';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { formatPrice } from '../../helper/format';
 import { paths } from '../../constants/paths';
 import { STATUS, type Status } from '../../constants/status';
 import axios from 'axios';
+
+const pillClass: Record<OrderStatus, string> = {
+  pending: 'bg-amber-100 text-amber-800',
+  paid: 'bg-green-100 text-green-800',
+  cancelled: 'bg-red-100 text-red-700',
+};
+
+function formatDate(iso: string): string {
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  }).format(new Date(iso));
+}
 
 export function OrderPage() {
   const { id } = useParams();
@@ -42,8 +57,8 @@ export function OrderPage() {
         <EmptyState
           message="Order not found"
           action={
-            <Link to={paths.home} className="text-accent no-underline">
-              Back to the store
+            <Link to={paths.orders} className="text-accent no-underline">
+              Back to orders
             </Link>
           }
         />

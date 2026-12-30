@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, Outlet, useNavigate } from 'react-router-dom';
 import { Auth } from '../../models/Auth';
 import { useAuthStore } from '../../stores/authStore';
@@ -6,7 +6,11 @@ import { SidebarLink } from './SidebarLink';
 import bookoryLogo from '../../assets/icons/logo.svg';
 import { paths } from '../../constants/paths';
 
-export function AdminLayout() {
+type AdminLayoutProps = {
+  children?: ReactNode;
+};
+
+export function AdminLayout({ children }: AdminLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -19,8 +23,13 @@ export function AdminLayout() {
   useEffect(() => {
     const loadUser = async () => {
       if (!token || user) return;
-      const res = await Auth.me();
-      useAuthStore.getState().setUser(res.data);
+
+      try {
+        const res = await Auth.me();
+        useAuthStore.getState().setUser(res.data);
+      } catch {
+        // Do nothing
+      }
     };
     loadUser();
   }, [token, user]);
@@ -90,7 +99,11 @@ export function AdminLayout() {
         aria-label="Admin"
       >
         <div className="flex h-16 shrink-0 items-center justify-between px-4">
-          <Link to={paths.admin} className="no-underline" onClick={closeSidebar}>
+          <Link
+            to={paths.admin}
+            className="no-underline"
+            onClick={closeSidebar}
+          >
             <img src={bookoryLogo} alt="Bookory" className="h-8 w-auto" />
           </Link>
           <button
@@ -159,7 +172,7 @@ export function AdminLayout() {
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#465fff] text-sm font-semibold">
                 {user?.name?.charAt(0) ?? 'A'}
               </span>
-              <span>{user?.name}</span>
+              <span>{user?.name ?? 'Admin'}</span>
               <svg
                 width="16"
                 height="16"
@@ -216,20 +229,14 @@ export function AdminLayout() {
         </header>
 
         <main className="flex-1 px-4 py-4 md:px-5 md:py-4">
-          <div className="w-full">
-            <Outlet />
-          </div>
+          <div className="w-full">{children ?? <Outlet />}</div>
         </main>
       </div>
     </div>
   );
 }
 
-function MenuIcon({
-  name,
-}: {
-  name: 'store' | 'signout';
-}) {
+function MenuIcon({ name }: { name: 'store' | 'signout' }) {
   const common = {
     width: 18,
     height: 18,

@@ -1,9 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
+import axios from 'axios';
 import { Auth } from '../models/Auth';
 import { useAuthStore } from '../stores/authStore';
 import { paths } from '../constants/paths';
 import { ROLE } from '../constants/roles';
+import { parseApiError } from '../helper/errors';
 
 type RequireAuthProps = {
   redirectTo?: string;
@@ -17,6 +19,7 @@ export function RequireAuth({
   const token = useAuthStore((s) => s.token);
   const user = useAuthStore((s) => s.user);
   const needsUser = requireAdmin && !!token && !user;
+  const [userLoadError, setUserLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!needsUser) return;
@@ -28,12 +31,21 @@ export function RequireAuth({
         const res = await Auth.me();
         if (!cancelled) {
           useAuthStore.getState().setUser(res.data);
+          setUserLoadError(null);
         }
-      } catch {
-        if (!cancelled) {
+      } catch (error) {
+        if (cancelled) return;
+
+        const unauthorized =
+          axios.isAxiosError(error) && error.response?.status === 401;
+
+        if (unauthorized) {
           useAuthStore.getState().setToken(null);
           useAuthStore.getState().setUser(null);
+          return;
         }
+
+        setUserLoadError(parseApiError(error).message);
       }
     };
 
@@ -49,13 +61,19 @@ export function RequireAuth({
   }
 
   if (requireAdmin) {
+    if (user?.role === ROLE.ADMIN) {
+      return <Outlet />;
+    }
+
+    if (userLoadError) {
+      return <Outlet />;
+    }
+
     if (needsUser) {
       return null;
     }
 
-    if (!user || user.role !== ROLE.ADMIN) {
-      return <Navigate to={paths.home} replace />;
-    }
+    return <Navigate to={paths.home} replace />;
   }
 
   return <Outlet />;
