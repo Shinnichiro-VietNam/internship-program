@@ -29,6 +29,11 @@ final class CreateOrderAction
                         'items' => 'One of the selected books does not exist.',
                     ]);
                 }
+                if ($book === null || ! $book->is_active) {
+                    throw ValidationException::withMessages([
+                        'items' => 'One of the selected books is not available.',
+                    ]);
+                }
                 if ($item['quantity'] > $book->stock_qty) {
                     throw ValidationException::withMessages([
                         'items' => "Not enough stock for {$book->title}.",

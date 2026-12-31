@@ -20,12 +20,16 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/books', [BookController::class, 'store']);
     Route::put('/books/{book}', [BookController::class, 'update']);
+    Route::patch('/books/{book}', [BookController::class, 'update']);
     Route::delete('/books/{book}', [BookController::class, 'destroy']);
 
 
     Route::get('/orders', [OrderController::class, 'index']);
     Route::post('/orders', [OrderController::class, 'store']);
     Route::get('/orders/{order}', [OrderController::class, 'show']);
+
+    Route::get('/admin/books', [BookController::class, 'adminIndex']);
+    Route::get('/admin/books/{book}', [BookController::class, 'adminShow']);
 });
 
 Route::get('/books', [BookController::class, 'index']);

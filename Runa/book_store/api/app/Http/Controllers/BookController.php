@@ -15,6 +15,8 @@ use App\Actions\Book\CreateBookAction;
 use App\Actions\Book\UpdateBookAction;
 use Illuminate\Http\Request;
 use App\Actions\Book\DeleteBookAction;
+use App\Queries\Book\ListBooksForAdminQuery;
+use App\Queries\Book\FindBookForAdminQuery;
 
 class BookController extends Controller
 {
@@ -54,7 +56,7 @@ class BookController extends Controller
     public function update(
         UpdateBookRequest $request,
         int $book,
-        FindBookQuery $query,
+        FindBookForAdminQuery $query,
         UpdateBookAction $update,
     ): ResponseData {
         $found = $query->handle($book);
@@ -72,7 +74,7 @@ class BookController extends Controller
 
     public function destroy(
         int $book,
-        FindBookQuery $query,
+        FindBookForAdminQuery $query,
         DeleteBookAction $delete,
     ): ResponseData {
         $found = $query->handle($book);
@@ -86,5 +88,29 @@ class BookController extends Controller
         $delete->handle($found);
 
         return $this->httpNoContent();
+    }
+
+    public function adminIndex(Request $request, ListBooksForAdminQuery $query): ResponseData
+    {
+        $this->authorize('viewAdmin', Book::class);
+
+        $books = $query->paginate($request);
+
+        return $this->httpOk(
+            (new PaginationResource($books, BookResource::class))->resolve()
+        );
+    }
+
+    public function adminShow(int $book, FindBookForAdminQuery $query): ResponseData
+    {
+        $found = $query->handle($book);
+
+        if ($found === null) {
+            abort(404);
+        }
+
+        $this->authorize('update', $found);
+
+        return $this->httpOk(new BookResource($found));
     }
 }

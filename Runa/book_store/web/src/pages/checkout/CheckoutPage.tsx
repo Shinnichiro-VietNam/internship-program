@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BookCover } from '../../components/books/BookCover';
 import { Button } from '../../components/ui/Button';
@@ -17,12 +17,28 @@ export function CheckoutPage() {
   const total = subtotal(lines);
   const navigate = useNavigate();
   const clear = useCartStore((s) => s.clear);
+  const notice = useCartStore((s) => s.notice);
+  const sync = useCartStore((s) => s.sync);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+
+  useEffect(() => {
+    void sync();
+  }, [sync]);
 
   if (lines.length === 0) {
     return (
       <div className="page-container py-16">
+        {notice && (
+          <div className="mb-6 flex justify-center">
+            <p
+              className="w-fit max-w-full rounded-lg bg-[#fff4e5] px-4 py-3 text-center text-sm leading-6 text-ink"
+              role="status"
+            >
+              {notice}
+            </p>
+          </div>
+        )}
         <EmptyState
           message="Your cart is empty"
           action={
@@ -58,6 +74,16 @@ export function CheckoutPage() {
 
   return (
     <div className="page-container grid gap-8 py-16 lg:grid-cols-[1fr_20rem]">
+      {notice && (
+        <div className="mb-6 flex justify-center lg:col-span-2">
+          <p
+            className="w-fit max-w-full rounded-lg bg-[#fff4e5] px-4 py-3 text-center text-sm leading-6 text-ink"
+            role="status"
+          >
+            {notice}
+          </p>
+        </div>
+      )}
       <ul className="m-0 list-none p-0">
         {lines.map((line) => (
           <li

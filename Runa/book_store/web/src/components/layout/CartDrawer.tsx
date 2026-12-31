@@ -15,6 +15,13 @@ export function CartDrawer() {
   const remove = useCartStore((s) => s.remove);
   const token = useAuthStore((s) => s.token);
   const total = subtotal(lines);
+  const notice = useCartStore((s) => s.notice);
+  const sync = useCartStore((s) => s.sync);
+
+  useEffect(() => {
+    if (!isDrawerOpen) return;
+    void sync();
+  }, [isDrawerOpen, sync]);
 
   useEffect(() => {
     if (!isDrawerOpen) return;
@@ -66,6 +73,14 @@ export function CartDrawer() {
         </div>
 
         <div className="flex-1 overflow-y-auto">
+          {notice && (
+            <p
+              className="mx-4 mt-4 mb-2 rounded-lg bg-[#fff4e5] px-4 py-3 text-center text-sm leading-6 text-ink"
+              role="status"
+            >
+              {notice}
+            </p>
+          )}
           {lines.length === 0 ? (
             <p className="m-6.25 text-center text-neutral-500 text-[18px]">
               No products in the cart.
@@ -136,9 +151,15 @@ export function CartDrawer() {
 
             <div className="mt-3 uppercase">
               {token ? (
-                <Button variant="primary" fullWidth uppercase disabled>
-                  Checkout
-                </Button>
+                <Link
+                  to={paths.checkout}
+                  className="block no-underline"
+                  onClick={closeDrawer}
+                >
+                  <Button variant="primary" fullWidth uppercase>
+                    Checkout
+                  </Button>
+                </Link>
               ) : (
                 <Link
                   to={paths.login}

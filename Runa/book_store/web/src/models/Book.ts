@@ -26,4 +26,24 @@ export class Book extends BaseModel {
     });
     return response.data;
   }
+
+  static async adminIndex<T>(params?: Record<string, unknown>): Promise<T> {
+    const response = await api.get<T>('/admin/books', { params });
+    return response.data;
+  }
+
+  static async adminShow<T>(id: number | string): Promise<T> {
+    const response = await api.get<T>(`/admin/books/${id}`);
+    return response.data;
+  }
+
+  static async setActive<T>(
+    id: number | string,
+    isActive: boolean,
+  ): Promise<T> {
+    const response = await api.patch<T>(`/books/${id}`, {
+      is_active: isActive,
+    });
+    return response.data;
+  }
 }

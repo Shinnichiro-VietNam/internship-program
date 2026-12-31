@@ -42,7 +42,7 @@ export function AdminBooksPage() {
     const load = async () => {
       setStatus(STATUS.LOADING);
       try {
-        const response = await Book.index<ApiSuccess<BookListData>>({
+        const response = await Book.adminIndex<ApiSuccess<BookListData>>({
           page,
           per_page: PER_PAGE,
           ...(title ? { title } : {}),
@@ -87,6 +87,28 @@ export function AdminBooksPage() {
 
   const from = total === 0 ? 0 : (page - 1) * PER_PAGE + 1;
   const to = Math.min(page * PER_PAGE, total);
+
+  async function handleToggleActive(book: BookType) {
+    const nextActive = !book.is_active;
+    const ok = window.confirm(
+      nextActive
+        ? `Resume selling ${book.title}?`
+        : `Stop selling ${book.title}?`,
+    );
+    if (!ok) return;
+
+    try {
+      await Book.setActive(book.id, nextActive);
+      setRetryCount((c) => c + 1);
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 403) {
+        setErrorMessage('You are not allowed to change books.');
+      } else {
+        setErrorMessage(parseApiError(error).message);
+      }
+      setStatus(STATUS.ERROR);
+    }
+  }
 
   async function handleDelete(book: BookType) {
     const ok = window.confirm(`Delete ${book.title}?`);
@@ -239,6 +261,17 @@ export function AdminBooksPage() {
                         onClick={() => handleDelete(book)}
                       >
                         Delete
+                      </button>
+                      <button
+                        type="button"
+                        className={`inline-flex h-8 items-center rounded-lg border px-3 text-sm ${
+                          book.is_active
+                            ? 'border-[#fdb022]/40 text-[#fdb022] hover:bg-[#fdb022]/10'
+                            : 'border-emerald-400/40 text-emerald-400 hover:bg-emerald-400/10'
+                        }`}
+                        onClick={() => handleToggleActive(book)}
+                      >
+                        {book.is_active ? 'Stop selling' : 'Resume selling'}
                       </button>
                     </div>
                   </td>

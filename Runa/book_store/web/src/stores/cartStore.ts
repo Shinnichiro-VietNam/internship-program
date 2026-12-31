@@ -1,5 +1,8 @@
 import { create } from 'zustand';
 import type { Book } from '../types/book';
+import { Book as BookModel } from '../models/Book';
+import type { ApiSuccess } from '../types/api';
+import { isNotFoundError } from '../helper/errors';
 
 export type CartLine = {
   bookId: number;
@@ -20,6 +23,8 @@ type CartState = {
   clear: () => void;
   openDrawer: () => void;
   closeDrawer: () => void;
+  sync: () => Promise<void>;
+  notice: string;
 };
 
 function readCart(): CartLine[] {
@@ -40,6 +45,7 @@ function writeCart(lines: CartLine[]) {
 export const useCartStore = create<CartState>((set, get) => ({
   lines: readCart(),
   isDrawerOpen: false,
+  notice: '',
 
   add: (book, quantity) => {
     const lines = [...get().lines];
@@ -90,6 +96,50 @@ export const useCartStore = create<CartState>((set, get) => ({
 
   openDrawer: () => set({ isDrawerOpen: true }),
   closeDrawer: () => set({ isDrawerOpen: false }),
+  sync: async () => {
+    const current = get().lines;
+    if (current.length === 0) {
+      set({ notice: '' });
+      return;
+    }
+
+    const nextLines: CartLine[] = [];
+    let removed = false;
+    for (const line of current) {
+      try {
+        const response = await BookModel.show<ApiSuccess<Book>>(line.bookId);
+        const book = response.data;
+        if (book.stock_qty <= 0) {
+          removed = true;
+          continue;
+        }
+        nextLines.push({
+          bookId: book.id,
+          title: book.title,
+          author: book.author,
+          price: book.price,
+          stockQty: book.stock_qty,
+          quantity: Math.min(line.quantity, book.stock_qty),
+          coverUrl: book.cover_url ?? null,
+        });
+      } catch (error) {
+        if (isNotFoundError(error)) {
+          removed = true;
+          continue;
+        }
+        // API is down don't remove cart
+        return;
+      }
+    }
+
+    writeCart(nextLines);
+    set({
+      lines: nextLines,
+      notice: removed
+        ? 'Some books are no longer available and were removed from your cart.'
+        : '',
+    });
+  },
 }));
 
 export function lineCount(lines: CartLine[]) {

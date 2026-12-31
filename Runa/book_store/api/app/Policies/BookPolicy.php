@@ -38,4 +38,8 @@ class BookPolicy
         return $user->isAdmin();
     }
 
+    public function viewAdmin(User $user): bool
+    {
+        return $user->isAdmin();
+    }
 }

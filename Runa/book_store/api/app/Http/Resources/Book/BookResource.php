@@ -21,6 +21,7 @@ class BookResource extends JsonResource
             'published_year' => $this->published_year,
             'rating' => (float) $this->rating,
             'cover_url' => $this->cover_path ? Storage::disk('public')->url($this->cover_path) : null,
+            'is_active' => $this->is_active,
         ];
     }
 }
