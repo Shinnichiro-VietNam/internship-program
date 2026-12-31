@@ -42,7 +42,7 @@ export function AdminBooksPage() {
     const load = async () => {
       setStatus(STATUS.LOADING);
       try {
-        const response = await Book.index<ApiSuccess<BookListData>>({
+        const response = await Book.adminIndex<ApiSuccess<BookListData>>({
           page,
           per_page: PER_PAGE,
           ...(title ? { title } : {}),
