@@ -29,7 +29,7 @@ export function BookEditPage() {
     const load = async () => {
       setStatus(STATUS.LOADING);
       try {
-        const response = await Book.show<ApiSuccess<BookType>>(id);
+        const response = await Book.adminShow<ApiSuccess<BookType>>(id);
         setBook(response.data);
         setStatus(STATUS.READY);
       } catch (error) {

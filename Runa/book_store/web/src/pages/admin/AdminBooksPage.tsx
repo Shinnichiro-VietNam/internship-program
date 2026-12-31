@@ -88,12 +88,17 @@ export function AdminBooksPage() {
   const from = total === 0 ? 0 : (page - 1) * PER_PAGE + 1;
   const to = Math.min(page * PER_PAGE, total);
 
-  async function handleDelete(book: BookType) {
-    const ok = window.confirm(`Delete ${book.title}?`);
+  async function handleToggleActive(book: BookType) {
+    const nextActive = !book.is_active;
+    const ok = window.confirm(
+      nextActive
+        ? `Resume selling ${book.title}?`
+        : `Stop selling ${book.title}?`,
+    );
     if (!ok) return;
 
     try {
-      await Book.destroy(book.id);
+      await Book.setActive(book.id, nextActive);
       setRetryCount((c) => c + 1);
     } catch (error) {
       if (axios.isAxiosError(error) && error.response?.status === 403) {
@@ -236,9 +241,9 @@ export function AdminBooksPage() {
                       <button
                         type="button"
                         className="inline-flex h-8 items-center rounded-lg border border-[#f97066]/40 px-3 text-sm text-[#f97066] hover:bg-[#f97066]/10"
-                        onClick={() => handleDelete(book)}
+                        onClick={() => handleToggleActive(book)}
                       >
-                        Delete
+                        {book.is_active ? 'Stop selling' : 'Resume selling'}
                       </button>
                     </div>
                   </td>
