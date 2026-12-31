@@ -15,12 +15,12 @@ export function DashboardPage() {
   useEffect(() => {
     const load = async () => {
       try {
-        const totalRes = await Book.index<ApiSuccess<BookListData>>({
+        const totalRes = await Book.adminIndex<ApiSuccess<BookListData>>({
           per_page: 1,
         });
         setBookTotal(String(totalRes.data.total));
 
-        const stockRes = await Book.index<ApiSuccess<BookListData>>({
+        const stockRes = await Book.adminIndex<ApiSuccess<BookListData>>({
           per_page: 50,
         });
         const count = stockRes.data.items.filter(

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
 import { Breadcrumb } from '../../components/ui/Breadcrumb';
 import { Button } from '../../components/ui/Button';
 import { CartLine } from '../../components/cart/CartLine';
@@ -9,6 +10,12 @@ import { paths } from '../../constants/paths';
 
 export function CartPage() {
   const lines = useCartStore((s) => s.lines);
+  const notice = useCartStore((s) => s.notice);
+  const sync = useCartStore((s) => s.sync);
+
+  useEffect(() => {
+    void sync();
+  }, [sync]);
 
   return (
     <div>
@@ -24,6 +31,7 @@ export function CartPage() {
       </div>
 
       <div className="page-container mt-15 mb-10">
+        {notice && <p className="mb-6 text-center text-ink">{notice}</p>}
         {lines.length === 0 ? (
           <div className="py-16 text-center">
             <div className="mb-7.5 pb-4.5 pt-5.75 px-7.5">

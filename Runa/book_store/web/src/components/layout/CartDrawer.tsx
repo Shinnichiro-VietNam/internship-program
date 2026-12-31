@@ -136,9 +136,15 @@ export function CartDrawer() {
 
             <div className="mt-3 uppercase">
               {token ? (
-                <Button variant="primary" fullWidth uppercase disabled>
-                  Checkout
-                </Button>
+                <Link
+                  to={paths.checkout}
+                  className="block no_underline"
+                  onClick={closeDrawer}
+                >
+                  <Button variant="primary" fullWidth uppercase>
+                    Checkout
+                  </Button>
+                </Link>
               ) : (
                 <Link
                   to={paths.login}
