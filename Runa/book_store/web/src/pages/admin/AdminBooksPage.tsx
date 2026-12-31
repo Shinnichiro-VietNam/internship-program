@@ -110,6 +110,23 @@ export function AdminBooksPage() {
     }
   }
 
+  async function handleDelete(book: BookType) {
+    const ok = window.confirm(`Delete ${book.title}?`);
+    if (!ok) return;
+
+    try {
+      await Book.destroy(book.id);
+      setRetryCount((c) => c + 1);
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 403) {
+        setErrorMessage('You are not allowed to change books.');
+      } else {
+        setErrorMessage(parseApiError(error).message);
+      }
+      setStatus(STATUS.ERROR);
+    }
+  }
+
   return (
     <div>
       <div className="mb-5 flex items-center justify-between gap-4">
@@ -241,6 +258,17 @@ export function AdminBooksPage() {
                       <button
                         type="button"
                         className="inline-flex h-8 items-center rounded-lg border border-[#f97066]/40 px-3 text-sm text-[#f97066] hover:bg-[#f97066]/10"
+                        onClick={() => handleDelete(book)}
+                      >
+                        Delete
+                      </button>
+                      <button
+                        type="button"
+                        className={`inline-flex h-8 items-center rounded-lg border px-3 text-sm ${
+                          book.is_active
+                            ? 'border-[#fdb022]/40 text-[#fdb022] hover:bg-[#fdb022]/10'
+                            : 'border-emerald-400/40 text-emerald-400 hover:bg-emerald-400/10'
+                        }`}
                         onClick={() => handleToggleActive(book)}
                       >
                         {book.is_active ? 'Stop selling' : 'Resume selling'}
