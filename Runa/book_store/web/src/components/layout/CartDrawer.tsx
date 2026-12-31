@@ -15,6 +15,13 @@ export function CartDrawer() {
   const remove = useCartStore((s) => s.remove);
   const token = useAuthStore((s) => s.token);
   const total = subtotal(lines);
+  const notice = useCartStore((s) => s.notice);
+  const sync = useCartStore((s) => s.sync);
+
+  useEffect(() => {
+    if (!isDrawerOpen) return;
+    void sync();
+  }, [isDrawerOpen, sync]);
 
   useEffect(() => {
     if (!isDrawerOpen) return;
@@ -66,6 +73,7 @@ export function CartDrawer() {
         </div>
 
         <div className="flex-1 overflow-y-auto">
+          {notice && <p className="mb-6 text-center text-ink">{notice}</p>}
           {lines.length === 0 ? (
             <p className="m-6.25 text-center text-neutral-500 text-[18px]">
               No products in the cart.
