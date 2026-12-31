@@ -138,7 +138,7 @@ export function CartDrawer() {
               {token ? (
                 <Link
                   to={paths.checkout}
-                  className="block no_underline"
+                  className="block no-underline"
                   onClick={closeDrawer}
                 >
                   <Button variant="primary" fullWidth uppercase>
