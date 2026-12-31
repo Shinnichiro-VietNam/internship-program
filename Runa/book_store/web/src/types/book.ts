@@ -7,6 +7,7 @@ export type Book = {
   published_year: number | null;
   rating?: number;
   cover_url?: string | null;
+  is_active: boolean;
 };
 export type BookListData = {
   items: Book[];

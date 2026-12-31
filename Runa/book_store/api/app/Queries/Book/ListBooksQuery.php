@@ -21,7 +21,7 @@ final class ListBooksQuery
 
     public function paginate(Request $request): LengthAwarePaginator
     {
-        $query = Book::query();
+        $query = Book::query()->where('is_active', true);
 
         $query = $this->filterByTitle->apply($query, $request->query('title'));
         $query = $this->filterByAuthor->apply($query, $request->query('author'));

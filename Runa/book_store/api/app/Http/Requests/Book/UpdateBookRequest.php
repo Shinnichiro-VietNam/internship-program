@@ -24,6 +24,7 @@ class UpdateBookRequest extends FormRequest
                 'stock_qty'      => 'required|integer|min:0',
                 'published_year' => 'nullable|integer',
                 'cover'          => ['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
+                'is_active'      => 'sometimes|boolean',
             ];
         }
 
@@ -34,6 +35,7 @@ class UpdateBookRequest extends FormRequest
             'stock_qty'      => 'sometimes|integer|min:0',
             'published_year' => 'nullable|integer',
             'cover'          => ['nullable','image','mimes:jpg,jpeg,png,webp','max:5120'],
+            'is_active'      => 'sometimes|boolean',
         ];
     }
 

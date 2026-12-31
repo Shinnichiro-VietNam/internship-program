@@ -8,6 +8,6 @@ final class FindBookQuery
 {
     public function handle(int $id): ?Book
     {
-        return Book::find($id);
+        return Book::query()->where('is_active', true)->find($id);
     }
 }
