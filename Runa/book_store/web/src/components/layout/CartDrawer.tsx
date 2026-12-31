@@ -73,7 +73,14 @@ export function CartDrawer() {
         </div>
 
         <div className="flex-1 overflow-y-auto">
-          {notice && <p className="mb-6 text-center text-ink">{notice}</p>}
+          {notice && (
+            <p
+              className="mx-4 mt-4 mb-2 rounded-lg bg-[#fff4e5] px-4 py-3 text-center text-sm leading-6 text-ink"
+              role="status"
+            >
+              {notice}
+            </p>
+          )}
           {lines.length === 0 ? (
             <p className="m-6.25 text-center text-neutral-500 text-[18px]">
               No products in the cart.
